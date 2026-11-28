@@ -1,6 +1,6 @@
 # Změny
 
-## Připravuje se
+## 1.0.0-beta.4 – 2026-11-28
 
 ### Zátěž počítače – změřeno a popsáno předem
 - Nový skript `nastroje/zmer_zatez.py` měří, jak moc aplikace zatěžuje počítač: přepis (Nejpřesnější, Rychlá,

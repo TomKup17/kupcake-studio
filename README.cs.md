@@ -16,7 +16,7 @@ s časovou osou po slovech, živý náhled v přehrávači mpv a vypálení do v
 
 ## Beta verze
 
-Tohle je **veřejná testovací verze** (`1.0.0-beta.3`). Aplikace je funkční, ale **může obsahovat chyby**
+Tohle je **veřejná testovací verze** (`1.0.0-beta.4`). Aplikace je funkční, ale **může obsahovat chyby**
 a některé funkce se ještě mohou změnit. Při prvním spuštění se ukáže úvodní okno s tímto upozorněním –
 pokračuje se až po zaškrtnutí „Rozumím“ (znovu se ukáže jen u nové hlavní verze, např. přechod na 1.0).
 
@@ -256,13 +256,15 @@ produktů jsou ochranné známky svých vlastníků. Jsou použité jen k popisu
 kupcake.studio s nimi není spojená, není jimi schválená ani podporovaná. Kodeky H.264, H.265 a AAC mohou v některých
 zemích podléhat patentovým licencím.
 
-## Co umí (verze 1.0.0-beta.3)
+## Co umí (verze 1.0.0-beta.4)
 
 - projekty `.kupcake` (Soubor → Uložit projekt, Ctrl+S / Ctrl+O, Nedávné projekty, dvojklik na soubor),
   upozornění na neuložené změny, automatické uložení každé 2 minuty a obnova po pádu (`projekt.py`),
 - přepis řeči na GPU s časy jednotlivých slov, jazyk řeči automaticky nebo ručně (100 jazyků);
   během přepisu a exportu velká obrazovka s plnícím se cupcakem, skutečným průběhem, odhadem času
   a tlačítkem Zrušit (`prekryti.py`, průběh i na hlavním panelu Windows),
+- po přepisu uvolní paměť grafické karty (Nastavení → Uvolnit paměť grafické karty po přepisu) a předem řekne,
+  co přepis a export vytíží; změřená čísla jsou v sekci [Zátěž počítače](#zátěž-počítače),
 - funguje i bez grafické karty: `hardware.py` vybere GPU (float16 / int8_float16 podle volné VRAM) nebo procesor,
   při nedostatku VRAM přejde na procesor; přesnost přepisu large-v3 / large-v3-turbo / medium (`model.py`),
   odhad doby před přepisem; test bez GPU: `set KUPCAKE_CPU=1` a pak `run_dev.bat`,

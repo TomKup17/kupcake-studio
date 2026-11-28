@@ -17,7 +17,7 @@ FFmpeg (NVENC).
 
 ## Beta version
 
-This is a **public test version** (`1.0.0-beta.3`). The app works, but it **may contain bugs** and some
+This is a **public test version** (`1.0.0-beta.4`). The app works, but it **may contain bugs** and some
 features may still change. On first launch a welcome window shows this notice – you continue only after
 ticking **"I understand"** (it shows again only for a new major version, e.g. the move to 1.0).
 
@@ -267,13 +267,16 @@ mentioned here are trademarks of their respective owners. They are used only to 
 kupcake.studio is not affiliated with, endorsed by or sponsored by any of them. The H.264, H.265 and AAC
 codecs may be subject to patent licences in some countries.
 
-## Features (version 1.0.0-beta.3)
+## Features (version 1.0.0-beta.4)
 
 - `.kupcake` projects (File → Save project, Ctrl+S / Ctrl+O, Recent projects, double-click the file),
   unsaved-changes warning, automatic save every 2 minutes and recovery after a crash (`projekt.py`),
 - speech transcription on the GPU with per-word timing, speech language detected automatically or chosen
   manually (100 languages); during transcription and export a full-screen overlay with a filling cupcake,
   real progress, time estimate and a Cancel button (`prekryti.py`, progress also on the Windows taskbar),
+- frees graphics card memory after transcription (Settings → Free graphics card memory after transcription)
+  and says in advance what transcription and export will load; measured numbers are in
+  [Hardware load](#hardware-load),
 - works without a graphics card too: `hardware.py` picks the GPU (float16 / int8_float16 depending on free
   VRAM) or the CPU, and falls back to the CPU when VRAM runs out; transcription accuracy large-v3 /
   large-v3-turbo / medium (`model.py`), time estimate before transcription; testing without a GPU:
