@@ -1,5 +1,15 @@
 # Změny
 
+## Neuvydáno – změny po 1.0.0-beta.4
+
+### Dokumentace: bezpečnost pro počítač
+- Sekce Zátěž počítače v README má novou podsekci **Je to pro počítač bezpečné?** (anglicky **Is it safe for my
+  computer?**): ochrany v hardwaru, do čeho aplikace nezasahuje, co obvykle znamenají potíže při zátěži a co zkusit.
+- Oprava: README uvádělo, že aplikace nezasahuje do režimu spánku. Při přehrávání náhledu ale přehrávač (mpv)
+  dočasně brání uspání počítače a zhasnutí obrazovky; README to teď popisuje. Chování aplikace se nezměnilo.
+- Podmínky použití (`TERMS.cs.md`, `TERMS.md`, `installer/PODMINKY.txt`) mají v části Bez záruky větu o již
+  existujících vadách hardwaru, chlazení a napájení s odkazem na novou podsekci.
+
 ## 1.0.0-beta.4 – 2026-11-28
 
 ### Zátěž počítače – změřeno a popsáno předem

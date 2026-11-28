@@ -159,8 +159,9 @@ ProRes z tříminutového videa 1080p má 4,6 GB.
 
 **Co aplikace nedělá** (ověřeno v kódu a v `installer/*.iss`):
 
-- nemění nastavení napájení, režim spánku, takty, napětí, otáčky ventilátorů ani ovladače a nemění prioritu
-  procesů; grafickou kartu a procesor používá jen přes běžné knihovny (CUDA, FFmpeg),
+- nemění nastavení napájení, takty, napětí, výkonové limity, otáčky ventilátorů ani ovladače a nemění prioritu
+  procesů; grafickou kartu a procesor používá jen přes běžné knihovny (CUDA, FFmpeg, mpv). Jen při přehrávání
+  náhledu přehrávač (mpv) dočasně brání uspání počítače a zhasnutí obrazovky; s pauzou to skončí,
 - nespouští se po startu Windows – instalátor nepřidává položku Po spuštění, službu ani naplánovanou úlohu
   (jen zástupce, volitelně položku v nabídce pravého tlačítka a příponu `.kupcake`),
 - po zavření okna nic neběží na pozadí – žádná ikona v oznamovací oblasti, žádný pomocný proces; zavření okna
@@ -189,6 +190,37 @@ jejich chlazení a ochranu řídí počítač, ne aplikace.
 - **Nastavení → Přepis počítat na → Jen procesor** nechá grafickou kartu volnou (třeba pro hru), ale procesor
   poběží 2–3 minuty skoro naplno,
 - delší video = úměrně delší zátěž; před přepisem aplikace ukáže odhad doby.
+
+### Je to pro počítač bezpečné?
+
+Přepis a export zatěžují počítač stejným druhem práce jako hraní her nebo render videa. Procesor i grafická
+karta mají ochranu přímo v hardwaru: při vysoké teplotě samy zpomalí a v krajním případě se počítač vypne.
+Výkonové limity hlídá ovladač grafické karty a BIOS.
+
+Aplikace do těchto ochran a limitů nezasahuje (ověřeno v kódu a v instalátorech):
+
+- stav grafické karty přes NVML (knihovna ovladače NVIDIA) jen čte, nic v ní nenastavuje,
+- nemění takty, napětí, výkonové limity, otáčky ventilátorů ani nastavení napájení Windows,
+- nemění prioritu procesů,
+- nespouští se po startu Windows a po zavření nic neběží na pozadí.
+
+Jediný zásah do napájení je dočasný: při přehrávání náhledu přehrávač (mpv) brání uspání počítače a zhasnutí
+obrazovky. S pauzou to skončí a uložené nastavení napájení se nemění.
+
+Když se počítač při přepisu nebo exportu vypíná, restartuje nebo přehřívá nebo aplikace padá, ukazuje to obvykle
+na zanesené chlazení, starou teplovodivou pastu, slabý nebo vadný zdroj, nestabilní přetaktování nebo
+podvoltování, případně na zakryté větráky notebooku. Aplikace takový problém zátěží odhalí, ale nezpůsobí. Když
+padá jen aplikace a ostatní náročné programy běží v pořádku, může jít i o chybu v ní – nahlas ji přes **Nápověda →
+Nahlásit chybu**.
+
+Co zkusit:
+
+- zvolit přesnost **Rychlá** a vypnout **oddělení hlasu**,
+- přesunout zátěž jinam: potíže při exportu na procesoru → export přes **Grafická karta (NVENC)**; potíže při
+  přepisu na grafické kartě → **Nastavení → Přepis počítat na → Jen procesor**,
+- vyčistit chlazení a větráky,
+- vrátit takty a napětí na výchozí hodnoty,
+- notebook dát na tvrdou podložku a zapojit do zásuvky.
 
 ## Instalace
 

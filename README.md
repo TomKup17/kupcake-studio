@@ -165,8 +165,10 @@ per minute). An export can be large: ProRes from a three-minute 1080p video is 4
 
 **What the app does not do** (verified in the code and in `installer/*.iss`):
 
-- it does not change power settings, sleep mode, clock speeds, voltages, fan speeds or drivers, and it does not
-  change process priority; it uses the graphics card and CPU only through standard libraries (CUDA, FFmpeg),
+- it does not change power settings, clock speeds, voltages, power limits, fan speeds or drivers, and it does not
+  change process priority; it uses the graphics card and CPU only through standard libraries (CUDA, FFmpeg, mpv).
+  Only during preview playback the player (mpv) temporarily keeps the computer from going to sleep and the screen
+  from turning off; pausing ends it,
 - it does not start with Windows – the installer adds no startup entry, service or scheduled task (only
   shortcuts, optionally a right-click menu item and the `.kupcake` file type),
 - nothing runs in the background after you close the window – no tray icon, no helper process; closing the
@@ -198,6 +200,38 @@ by the app.
 - **Settings → Run transcription on → CPU only** leaves the graphics card free (for a game, say), but the CPU
   will run at close to full load for 2–3 minutes,
 - a longer video means proportionally longer load; the app shows a time estimate before transcription.
+
+### Is it safe for my computer?
+
+Transcription and export load the computer with the same kind of work as playing games or rendering video. The
+CPU and the graphics card have protection built into the hardware: at high temperature they slow themselves
+down, and in an extreme case the computer shuts down. Power limits are enforced by the graphics driver and the
+BIOS.
+
+The app does not interfere with these protections and limits (verified in the code and in the installers):
+
+- it only reads the state of the graphics card through NVML (an NVIDIA driver library) and sets nothing in it,
+- it does not change clock speeds, voltages, power limits, fan speeds or Windows power settings,
+- it does not change process priority,
+- it does not start with Windows, and nothing runs in the background after you close it.
+
+The only effect on power management is temporary: during preview playback the player (mpv) keeps the computer
+from going to sleep and the screen from turning off. Pausing ends it, and the saved power settings do not change.
+
+If the computer shuts down, restarts or overheats during transcription or export, or the app crashes, it usually
+points to clogged cooling, old thermal paste, a weak or faulty power supply, unstable overclocking or
+undervolting, or covered laptop fans. The load from the app reveals such a problem but does not cause it. If only
+the app crashes and other demanding programs run fine, it may also be a bug in the app – report it via **Help →
+Report a bug**.
+
+What to try:
+
+- choose **Fast** accuracy and turn off **voice separation**,
+- move the load elsewhere: trouble when exporting on the CPU → export with **Graphics card (NVENC)**; trouble
+  when transcribing on the graphics card → **Settings → Run transcription on → CPU only**,
+- clean the cooling and the fans,
+- return clock speeds and voltages to their defaults,
+- put a laptop on a hard surface and plug it in.
 
 ## Installation
 

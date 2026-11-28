@@ -34,6 +34,10 @@ a výsledek si před zveřejněním zkontroluj.
 Přepis a export zatěžují grafickou kartu, procesor, paměť a disk. Jak moc a co po nich zůstává v paměti,
 popisuje se změřenými čísly sekce [Zátěž počítače](README.cs.md#zátěž-počítače) v README.
 
+Aplikace využívá výkon počítače běžným způsobem, nezasahuje do ochran a nastavení hardwaru a poskytovatel
+v rozsahu, v jakém to zákon dovoluje, neodpovídá za projevy již existujících vad hardwaru, chlazení nebo
+napájení (podrobně [Je to pro počítač bezpečné?](README.cs.md#je-to-pro-počítač-bezpečné) v README).
+
 V rozsahu, v jakém to zákon dovoluje, poskytovatel neodpovídá za škodu způsobenou používáním aplikace nebo
 tím, že ji používat nejde. Nic v těchto podmínkách nevylučuje ani neomezuje odpovědnost a práva, která podle
 zákona vyloučit nebo omezit nelze (například zákonná práva spotřebitele).

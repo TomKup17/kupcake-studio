@@ -36,6 +36,11 @@ Transcription and export load the graphics card, CPU, memory and disk. How much,
 afterwards, is described with measured numbers in the [Hardware load](README.md#hardware-load) section of
 the README.
 
+The app uses the computer's performance in an ordinary way, does not interfere with hardware protections and
+settings, and, to the extent permitted by law, the provider is not liable for the effects of already existing
+defects in the hardware, cooling or power supply (details in
+[Is it safe for my computer?](README.md#is-it-safe-for-my-computer) in the README).
+
 To the extent permitted by law, the provider is not liable for damage caused by using the app or by being
 unable to use it. Nothing in these terms excludes or limits liability or rights that cannot be excluded or
 limited under the applicable law (for example mandatory consumer rights).
