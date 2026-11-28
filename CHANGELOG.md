@@ -1,6 +1,6 @@
 # Změny
 
-## Neuvydáno – změny po 1.0.0-beta.5
+## 1.0.0-beta.6 – 2026-11-29
 
 ### Okno jde během přepisu a exportu ovládat
 - Dosud překrytí s průběhem zamklo celé okno: nešlo minimalizovat, přesunout ani zavřít křížkem. Teď zůstává
