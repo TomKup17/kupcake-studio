@@ -8,6 +8,8 @@
   jeho velikost a zavřít křížkem (po dotazu se práce zruší a aplikace skončí). Editor zůstává po dobu práce zamčený.
 - Oprava: Alt+F4 překrytí jen skrylo – práce běžela dál a editor se odemkl. Teď se chová jako křížek.
 - Esc zruší práci (po dotazu), i když má fokus hlavní okno.
+- README uvádí, že minimalizovanou aplikaci Windows zpomaluje (přepis při měření asi o 40 % delší); aplikace do
+  toho nezasahuje.
 
 ## 1.0.0-beta.5 – 2026-11-28
 

@@ -165,7 +165,9 @@ ProRes z tříminutového videa 1080p má 4,6 GB.
 - nespouští se po startu Windows – instalátor nepřidává položku Po spuštění, službu ani naplánovanou úlohu
   (jen zástupce, volitelně položku v nabídce pravého tlačítka a příponu `.kupcake`),
 - po zavření okna nic neběží na pozadí – žádná ikona v oznamovací oblasti, žádný pomocný proces; během
-  přepisu a exportu jde okno minimalizovat a práce běží dál (průběh je vidět na hlavním panelu); práci zruší
+  přepisu a exportu jde okno minimalizovat a práce běží dál (průběh je vidět na hlavním panelu). Minimalizovanou
+  aplikaci Windows zpomaluje: přepis trval při měření asi o 40 % déle (76–80 s místo 54 s), export změřený není.
+  Práci zruší
   tlačítko Zrušit nebo Esc, křížek nebo Alt+F4 po dotazu práci zruší a aplikaci zavře,
 - v klidu grafickou kartu ani procesor nevytěžuje; knihovny přepisu načte hned po spuštění (jen RAM), modely
   až při přepisu.

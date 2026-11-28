@@ -172,8 +172,9 @@ per minute). An export can be large: ProRes from a three-minute 1080p video is 4
 - it does not start with Windows – the installer adds no startup entry, service or scheduled task (only
   shortcuts, optionally a right-click menu item and the `.kupcake` file type),
 - nothing runs in the background after you close the window – no tray icon, no helper process; during
-  transcription and export you can minimize the window and the work continues (progress shows on the taskbar);
-  the Cancel button or Esc stops the work, and the close button or Alt+F4 asks first, then cancels the work and
+  transcription and export you can minimize the window and the work continues (progress shows on the taskbar).
+  Windows slows a minimized app down: transcription took about 40% longer in the measurement (76–80 s instead of
+  54 s); export has not been measured. The Cancel button or Esc stops the work, and the close button or Alt+F4 asks first, then cancels the work and
   closes the app,
 - when idle it does not load the graphics card or CPU; it loads the transcription libraries right after start
   (RAM only) and the models only when transcribing.
