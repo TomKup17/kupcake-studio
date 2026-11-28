@@ -87,7 +87,7 @@ runs – that's a Windows feature, not the app.
 | System | Windows 10 or 11, 64-bit | Windows 11 |
 | CPU | 4 cores (x64) | 8 or more cores |
 | Memory | 8 GB RAM | 16 GB RAM |
-| Graphics card | – (transcription and export run on the CPU, much slower) | NVIDIA with 6 GB VRAM or more, current driver (CUDA 12) |
+| Graphics card | – (transcription and export run on the CPU, much slower) | NVIDIA with 8 GB VRAM or more, current driver (CUDA 12) |
 | Disk space | app about 7 GB + model 1.5–3 GB | 15 GB free (more models, exports) |
 | Internet | for installing with the small installer and for the first transcription (model download) | – |
 
@@ -139,12 +139,14 @@ size (0.4–1.3 GB) similar values can be expected – that is an estimate.
 
 | Accuracy | float16 | int8_float16 | CPU (int8) |
 |---|---|---|---|
-| Most accurate | 6 GB of free VRAM or more | 4–6 GB | less than 4 GB, or no NVIDIA card |
+| Most accurate | 6.5 GB of free VRAM or more | 4–6.5 GB | less than 4 GB, or no NVIDIA card |
 | Fast, Economical | 3.5 GB or more | 2.5–3.5 GB | less than 2.5 GB, or no NVIDIA card |
 
-The threshold covers only the transcription model. With precise timing the peak is 6.1 GB, so on a card with
-exactly 6 GB free the timing may not fit – the app then computes it on the CPU. If the graphics card runs out
-of memory during transcription, it finishes on the CPU and the app tells you.
+The 6.5 GB threshold for Most accurate covers the whole transcription including precise timing (measured peak
+6.1 GB) plus a margin. The other thresholds cover only the transcription model: precise timing needs another
+2.1 GB, so at the lower end of a band it may not fit (for example Fast with timing adds up to 4.5 GB) – the app
+then computes it on the CPU. If the graphics card runs out of memory during transcription, it finishes on the
+CPU and the app tells you.
 
 **What stays in memory after transcription.** By default (Settings → **Free graphics card memory after
 transcription**, on) the app drops the models after transcription – also after an error or a cancel. Measured:

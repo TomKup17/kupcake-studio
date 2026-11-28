@@ -118,6 +118,19 @@ class TestOdhad(unittest.TestCase):
                 self.assertGreater(hardware.odhad_s(60, "jiny", zarizeni, compute), 0)
 
 
+class TestPrahy(unittest.TestCase):
+    def test_float16_az_nad_zmerenou_spickou_celeho_prepisu(self):
+        """Celý přepis Nejpřesnější + přesné časování má změřenou špičku 6,1 GB VRAM (docs/MERENI_ZATEZE.md)."""
+        def volba(volna):
+            hw = hardware.Hardware(gpu="NVIDIA Test", vram_celkem=12, vram_volna=volna, cuda=True)
+            return hardware.volba("large-v3", "auto", hw)
+        self.assertGreater(hardware.PRAHY["large-v3"][0], 6.1)
+        self.assertEqual(volba(6.1), ("cuda", "int8_float16"))
+        self.assertEqual(volba(6.5), ("cuda", "float16"))
+        self.assertEqual(volba(4.0), ("cuda", "int8_float16"))
+        self.assertEqual(volba(3.9), ("cpu", "int8"))
+
+
 class TestUpozorneni(unittest.TestCase):
     def setUp(self):
         i18n.nastav("cs")

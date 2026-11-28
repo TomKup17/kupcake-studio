@@ -82,7 +82,7 @@ to je funkce Windows, ne aplikace.
 | Systém | Windows 10 nebo 11, 64bit | Windows 11 |
 | Procesor | 4 jádra (x64) | 8 a více jader |
 | Paměť | 8 GB RAM | 16 GB RAM |
-| Grafická karta | – (přepis i export poběží na procesoru, výrazně pomaleji) | NVIDIA s 6 GB VRAM a víc, aktuální ovladač (CUDA 12) |
+| Grafická karta | – (přepis i export poběží na procesoru, výrazně pomaleji) | NVIDIA s 8 GB VRAM a víc, aktuální ovladač (CUDA 12) |
 | Místo na disku | aplikace asi 7 GB + model 1,5–3 GB | 15 GB volného místa (víc modelů, exporty) |
 | Internet | při instalaci malým instalátorem a při prvním přepisu (stažení modelu) | – |
 
@@ -133,12 +133,13 @@ jazyky než češtinu změřené nejsou; podle velikosti souborů (0,4–1,3 GB)
 
 | Přesnost | float16 | int8_float16 | procesor (int8) |
 |---|---|---|---|
-| Nejpřesnější | 6 GB volné VRAM a víc | 4–6 GB | méně než 4 GB, nebo bez karty NVIDIA |
+| Nejpřesnější | 6,5 GB volné VRAM a víc | 4–6,5 GB | méně než 4 GB, nebo bez karty NVIDIA |
 | Rychlá, Úsporná | 3,5 GB a víc | 2,5–3,5 GB | méně než 2,5 GB, nebo bez karty NVIDIA |
 
-Práh se týká jen modelu přepisu. S přesným časováním je špička 6,1 GB, takže na kartě s volnými právě 6 GB
-se časování nemusí vejít – aplikace ho pak dopočítá na procesoru. Když grafické kartě dojde paměť při přepisu,
-doběhne na procesoru a aplikace to oznámí.
+Práh 6,5 GB pro Nejpřesnější počítá s celým přepisem včetně přesného časování (změřená špička 6,1 GB)
+a s rezervou. Ostatní prahy počítají jen s modelem přepisu: přesné časování potřebuje dalších 2,1 GB, takže se
+u spodní hranice pásma nemusí vejít (například Rychlá s časováním vychází součtem na 4,5 GB) – aplikace ho pak
+dopočítá na procesoru. Když grafické kartě dojde paměť při přepisu, doběhne na procesoru a aplikace to oznámí.
 
 **Co zůstane v paměti po přepisu.** Ve výchozím nastavení (Nastavení → **Uvolnit paměť grafické karty po
 přepisu**, zapnuto) aplikace po přepisu – i po chybě a po zrušení – modely zahodí. Změřeno: z 6,1 GB VRAM se

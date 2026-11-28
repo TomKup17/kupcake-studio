@@ -5,7 +5,7 @@
 GPU: NVIDIA s CUDA – název a volná VRAM přes NVML (knihovna ovladače NVIDIA, bez načítání PyTorch),
 použitelnost CUDA podle CTranslate2. Procesor: název z registru Windows.
 
-Volba (Whisper large-v3): NVIDIA s ≥ 6 GB volné VRAM → float16, 4–6 GB → int8_float16, méně nebo bez
+Volba (Whisper large-v3): NVIDIA s ≥ 6,5 GB volné VRAM → float16, 4–6,5 GB → int8_float16, méně nebo bez
 NVIDIA → procesor (int8). Menší modely (turbo, medium) potřebují méně VRAM. Uživatel může výpočet vynutit
 na procesor (Nastavení → Přepis počítat na), pro testy i proměnnými prostředí:
   KUPCAKE_CPU=1        – jako by žádná NVIDIA GPU nebyla (přepis, zarovnání i export na procesoru),
@@ -15,8 +15,9 @@ import ctypes
 import os
 from dataclasses import dataclass
 
-# model → (min. volná VRAM pro float16, min. pro int8_float16) v GB
-PRAHY = {"large-v3": (6.0, 4.0), "turbo": (3.5, 2.5), "medium": (3.5, 2.5)}
+# model → (min. volná VRAM pro float16, min. pro int8_float16) v GB. large-v3 float16: celý přepis s přesným
+# časováním má změřenou špičku 6,1 GB (docs/MERENI_ZATEZE.md), proto práh 6,5 GB – s rezervou nad ní.
+PRAHY = {"large-v3": (6.5, 4.0), "turbo": (3.5, 2.5), "medium": (3.5, 2.5)}
 # rychlost přepisu jako násobek reálného času – změřeno na RTX 4070 SUPER a i7-12700KF (20 vláken),
 # 60 s souvislé řeči (150 slov), beam 5; na jiném hardwaru jen odhad (procesor se škáluje podle vláken)
 RYCHLOST = {
