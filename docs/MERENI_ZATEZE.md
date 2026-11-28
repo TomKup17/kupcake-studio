@@ -32,8 +32,11 @@ Počítač těsně před měřením, bez měřené práce (ostatní běžící p
 | Přepis – Úsporná (medium) | gpu float16 | 7,2 s | 26,3× | 2344 | 2143 | 210 | 1705 | 804 | 786 | 19 / 30 % | 66 / 86 % | 110 W | 52 °C |
 | Přesné časování (wav2vec2) | gpu | 1,0 s | 182,2× | 2145 | 2068 | 152 | 2113 | 1182 | 1182 | 8 / 11 % | 46 / 76 % | 143 W | 55 °C |
 | Oddělení hlasu (Demucs) | gpu | 3,3 s | 56,5× | 951 | 951 | 227 | 1869 | 1522 | 1522 | 58 / 66 % | 64 / 92 % | 153 W | 54 °C |
-| Celý přepis: Nejpřesnější + přesné časování (výchozí) | gpu | 19,1 s | 9,9× | 6070 | 6067 | 245 | 3147 | 1710 | 1702 | 12 / 25 % | 45 / 96 % | 130 W | 55 °C |
-| Celý přepis: Nejpřesnější + časování + oddělení hlasu | gpu | 22,4 s | 8,4× | 5877 | 5846 | 234 | 4499 | 2117 | 2110 | 20 / 64 % | 49 / 99 % | 154 W | 60 °C |
+| Celý přepis: Nejpřesnější + přesné časování (výchozí) | gpu | 19,0 s | 10,0× | 4282 | 2167 | 252 | 3167 | 1690 | 1690 | 14 / 32 % | 47 / 96 % | 143 W | 61 °C |
+| Celý přepis: Rychlá + přesné časování | gpu | 11,7 s | 16,2× | 2419 | 1996 | 255 | 2650 | 1694 | 1694 | 12 / 28 % | 26 / 96 % | 129 W | 62 °C |
+| Celý přepis: Úsporná + přesné časování | gpu | 14,4 s | 13,1× | 2291 | 2227 | 247 | 2644 | 1694 | 1694 | 12 / 23 % | 39 / 96 % | 131 W | 70 °C |
+| Celý přepis: Nejpřesnější + časování + oddělení hlasu | gpu | 22,2 s | 8,5× | 4341 | 1773 | 245 | 4412 | 2094 | 2094 | 20 / 66 % | 50 / 96 % | 156 W | 69 °C |
+| Celý přepis: Nejpřesnější + časování, modely držet v paměti (uvolňování vypnuté) | gpu | 18,6 s | 10,2× | 6065 | 6065 | 245 | 3193 | 1710 | 1703 | 13 / 30 % | 47 / 98 % | 134 W | 64 °C |
 | Přepis large-v3 zrušený v průběhu | gpu float16 | 3,8 s | – | 4275 | 4083 | 179 | 3190 | 804 | 787 | 14 / 25 % | 63 / 89 % | 128 W | 54 °C |
 
 U jednotlivých kroků je doba čistá práce bez načítání, u celého přepisu všechno dohromady. Načítání (jednou, u zapnutého uvolňování paměti před každým přepisem):
@@ -77,6 +80,9 @@ Kvalita Vysoká, původní rozlišení a fps, zvuk AAC, titulky vypálené do ob
 | Přepis – Nejpřesnější (large-v3) | gpu int8_float16 | 10,1 s | 18,8× | 2419 | 2160 | 176 | 3405 | 806 | 788 | 15 / 26 % | 67 / 93 % | 115 W | 61 °C |
 | Přepis – Rychlá (turbo) | gpu int8_float16 | 3,3 s | 57,9× | 1395 | 1267 | 179 | 1864 | 804 | 786 | 18 / 29 % | 42 / 91 % | 114 W | 62 °C |
 | Přepis – Úsporná (medium) | gpu int8_float16 | 7,3 s | 25,8× | 1363 | 1203 | 179 | 1899 | 805 | 788 | 16 / 26 % | 59 / 76 % | 102 W | 63 °C |
+| Celý přepis: Nejpřesnější + přesné časování (výchozí) | gpu-int8 | 21,8 s | 8,7× | 2451 | 2161 | 245 | 3185 | 1709 | 1709 | 13 / 27 % | 37 / 100 % | 128 W | 60 °C |
+| Celý přepis: Rychlá + přesné časování | gpu-int8 | 12,3 s | 15,3× | 2051 | 2051 | 245 | 2656 | 1708 | 1708 | 12 / 24 % | 22 / 100 % | 114 W | 58 °C |
+| Celý přepis: Úsporná + přesné časování | gpu-int8 | 16,4 s | 11,5× | 2285 | 2285 | 247 | 2650 | 1712 | 1712 | 13 / 24 % | 33 / 88 % | 108 W | 57 °C |
 
 U jednotlivých kroků je doba čistá práce bez načítání, u celého přepisu všechno dohromady. Načítání (jednou, u zapnutého uvolňování paměti před každým přepisem):
 
@@ -99,8 +105,10 @@ Počítač těsně před měřením, bez měřené práce (ostatní běžící p
 | Přepis – Úsporná (medium) | cpu int8 | 60,8 s | 3,1× | 0 | 0 | 0 | 1764 | 1010 | 184 | 92 / 98 % | 0 / 0 % | 21 W | 42 °C |
 | Přesné časování (wav2vec2) | cpu | 12,8 s | 14,7× | 0 | 0 | 0 | 2285 | 2257 | 1078 | 62 / 66 % | 0 / 0 % | 21 W | 42 °C |
 | Oddělení hlasu (Demucs) | cpu | 48,9 s | 3,9× | 0 | 0 | 0 | 2300 | 2058 | 2016 | 62 / 69 % | 0 / 0 % | 21 W | 42 °C |
-| Celý přepis: Nejpřesnější + přesné časování (výchozí) | cpu | 121,4 s | 1,6× | 0 | 0 | 0 | 3970 | 3941 | 1179 | 84 / 97 % | 0 / 0 % | 21 W | 42 °C |
-| Celý přepis: Nejpřesnější + časování + oddělení hlasu | cpu | 171,7 s | 1,1× | 16 | 4 | 4 | 5299 | 5218 | 2343 | 80 / 96 % | 0 / 18 % | 21 W | 42 °C |
+| Celý přepis: Nejpřesnější + přesné časování (výchozí) | cpu | 122,8 s | 1,5× | 0 | 0 | 0 | 3088 | 2331 | 1152 | 83 / 97 % | 0 / 5 % | 22 W | 39 °C |
+| Celý přepis: Rychlá + přesné časování | cpu | 59,1 s | 3,2× | 0 | 0 | 0 | 2358 | 2318 | 1138 | 76 / 97 % | 0 / 13 % | 21 W | 40 °C |
+| Celý přepis: Úsporná + přesné časování | cpu | 81,1 s | 2,3× | 0 | 0 | 0 | 2377 | 2339 | 1159 | 80 / 96 % | 0 / 2 % | 21 W | 41 °C |
+| Celý přepis: Nejpřesnější + časování + oddělení hlasu | cpu | 171,7 s | 1,1× | 0 | 0 | 0 | 5166 | 3616 | 2413 | 79 / 96 % | 0 / 2 % | 21 W | 42 °C |
 
 U jednotlivých kroků je doba čistá práce bez načítání, u celého přepisu všechno dohromady. Načítání (jednou, u zapnutého uvolňování paměti před každým přepisem):
 

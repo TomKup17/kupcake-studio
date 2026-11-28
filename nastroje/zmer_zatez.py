@@ -7,7 +7,7 @@ a docs/MERENI_ZATEZE.json – z nich vychází sekce „Zátěž počítače“ 
 Spouští vývojář, ne aplikace:  .venv\\Scripts\\python.exe -X utf8 nastroje\\zmer_zatez.py video.mp4 --jazyk cs
   --rezimy gpu,cpu     jednou s grafickou kartou, jednou s KUPCAKE_CPU=1 (vše na procesoru); gpu-int8 = přepis
                        v úsporné přesnosti int8_float16 (předstíraná malá volná VRAM, KUPCAKE_VRAM_GB)
-  --pridat             výsledky přidat k uloženému JSON (nahradí jen měřené režimy)
+  --pridat             výsledky přidat k uloženému JSON (nahradí jen znovu změřené fáze)
   --faze a,b           jen vybrané fáze (viz FAZE)
   --jen-zprava         nic neměřit, jen znovu sestavit MERENI_ZATEZE.md z uloženého JSON
 
@@ -40,12 +40,14 @@ MB = 2**20
 INTERVAL = 0.1
 PRESNOSTI = ("large-v3", "turbo", "medium")
 EXPORTY = ("h264_nvenc", "hevc_nvenc", "libx264", "libx265", "prores", "pruhledne")
-FAZE = (["pozadi"] + [f"prepis:{m}" for m in PRESNOSTI] + ["casovani", "demucs", "cely", "cely_hlas", "zruseni"]
+FAZE = (["pozadi"] + [f"prepis:{m}" for m in PRESNOSTI] + ["casovani", "demucs", "cely", "cely:turbo", "cely:medium", "cely_hlas", "cely_drzet",
+                                                       "zruseni"]
         + [f"export:{k}" for k in EXPORTY] + ["editor"])
 # s KUPCAKE_CPU=1 se neopakuje to, co na grafické kartě nezávisí (export na procesoru, editor)
-JEN_GPU = {"zruseni", "export:h264_nvenc", "export:hevc_nvenc", "export:libx264", "export:libx265",
+JEN_GPU = {"zruseni", "cely_drzet", "export:h264_nvenc", "export:hevc_nvenc", "export:libx264", "export:libx265",
            "export:prores", "export:pruhledne", "editor"}
-USPORNE_GB = {"prepis:large-v3": "4.5", "prepis:turbo": "3.0", "prepis:medium": "3.0"}  # mezi prahy hardware.PRAHY
+USPORNE_GB = {"prepis:large-v3": "4.5", "prepis:turbo": "3.0", "prepis:medium": "3.0",
+              "cely": "4.5", "cely:turbo": "3.0", "cely:medium": "3.0"}  # mezi prahy hardware.PRAHY
 V_IZOLACI = ("export:", "editor")  # fáze, které zapisují do složek aplikace → běží v dočasném profilu
 
 
@@ -403,13 +405,14 @@ def faze_demucs(mer, a):
     return {"po": po, "po_uvolneni": po_uvolneni, "extra": extra}
 
 
-def faze_cely(mer, a, oddelit_hlas):
-    """Celý přepis tak, jak ho spouští aplikace (prepis.prepis): Nejpřesnější + přesné časování, volitelně
-    i oddělení hlasu. Modely jednotlivých kroků jsou v paměti současně – odtud špička celého přepisu."""
+def faze_cely(mer, a, oddelit_hlas, klic="large-v3", uvolnovat=True):
+    """Celý přepis tak, jak ho spouští aplikace (prepis.prepis): přepis + přesné časování, volitelně i oddělení
+    hlasu. uvolnovat=True (výchozí nastavení aplikace) zahodí model každého kroku, jakmile dopracuje;
+    False = modely zůstávají v paměti zároveň (vypnuté „Uvolnit paměť grafické karty po přepisu“)."""
     import prepis
     _bez_stahovani()
     with mer.usek("cely"):
-        vys = prepis.prepis(a.video, a.jazyk, presne=True, oddelit_hlas=oddelit_hlas, model="large-v3")
+        vys = prepis.prepis(a.video, a.jazyk, presne=True, oddelit_hlas=oddelit_hlas, model=klic, uvolnovat=uvolnovat)
     extra = {"zarizeni": vys["zarizeni"], "delka_s": len(vys["audio"]) / prepis.SAMPLE_RATE,
              "slov": len(vys["slova"]), "zarovnano": vys["zarovnano"], "varovani": vys["varovani"]}
     del vys
@@ -527,7 +530,8 @@ def jedna(a):
             vys.update(faze_export(mer, a, co))
         else:
             vys.update({"casovani": faze_casovani, "demucs": faze_demucs, "editor": faze_editor,
-                        "cely": lambda m, x: faze_cely(m, x, False), "cely_hlas": lambda m, x: faze_cely(m, x, True),
+                        "cely": lambda m, x: faze_cely(m, x, False, co or "large-v3"), "cely_hlas": lambda m, x: faze_cely(m, x, True),
+                        "cely_drzet": lambda m, x: faze_cely(m, x, False, uvolnovat=False),
                         "pozadi": faze_pozadi}[druh](mer, a))
     except Preskoceno as e:
         vys["preskoceno"] = str(e)
@@ -649,12 +653,14 @@ def tabulka(hlavicka, radky):
 NAZVY = {"prepis:large-v3": "Přepis – Nejpřesnější (large-v3)", "prepis:turbo": "Přepis – Rychlá (turbo)",
          "prepis:medium": "Přepis – Úsporná (medium)", "casovani": "Přesné časování (wav2vec2)",
          "demucs": "Oddělení hlasu (Demucs)", "cely": "Celý přepis: Nejpřesnější + přesné časování (výchozí)",
-         "cely_hlas": "Celý přepis: Nejpřesnější + časování + oddělení hlasu", "zruseni": "Přepis large-v3 zrušený v průběhu",
+         "cely:turbo": "Celý přepis: Rychlá + přesné časování", "cely:medium": "Celý přepis: Úsporná + přesné časování",
+         "cely_hlas": "Celý přepis: Nejpřesnější + časování + oddělení hlasu",
+         "cely_drzet": "Celý přepis: Nejpřesnější + časování, modely držet v paměti (uvolňování vypnuté)", "zruseni": "Přepis large-v3 zrušený v průběhu",
          "export:h264_nvenc": "H.264 – grafická karta (h264_nvenc)", "export:hevc_nvenc": "H.265 – grafická karta (hevc_nvenc)",
          "export:libx264": "H.264 – procesor (libx264)", "export:libx265": "H.265 – procesor (libx265)",
          "export:prores": "MOV ProRes 422 HQ (prores_ks)", "export:pruhledne": "Průhledné titulky ProRes 4444"}
 HLAVNI = {"prepis": "prepis", "zruseni": "prepis", "casovani": "casovani", "demucs": "demucs", "export": "export",
-          "cely": "cely", "cely_hlas": "cely"}
+          "cely": "cely", "cely_hlas": "cely", "cely_drzet": "cely"}
 
 
 def zprava(data):
@@ -671,7 +677,8 @@ def zprava(data):
     for rezim, nadpis in (("gpu", "Na grafické kartě"),
                           ("gpu-int8", "Na grafické kartě s málo volnou VRAM – úsporná přesnost výpočtu int8_float16"),
                           ("cpu", "Jen na procesoru (`KUPCAKE_CPU=1`)")):
-        zmerene = {f: _sluc(b) for f, b in data["mereni"].get(rezim, {}).items() if b}
+        zmerene = {f: _sluc(b) for f, b in sorted(data["mereni"].get(rezim, {}).items(),
+                                                  key=lambda x: FAZE.index(x[0]) if x[0] in FAZE else 99) if b}
         if not zmerene:
             continue
         r += [f"## {nadpis}", ""]
@@ -785,7 +792,9 @@ def main():
         data = zmer(a)
         if a.pridat and surova.exists():
             nova, data = data, json.loads(surova.read_text(encoding="utf-8"))
-            data["mereni"].update(nova["mereni"])
+            for rezim, faze in nova["mereni"].items():  # nahradí jen znovu změřené fáze
+                data["mereni"].setdefault(rezim, {}).update(faze)
+            data["datum_doplneni"] = nova["datum"]
         surova.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
     text = zprava(data)
     vystup.write_text(text, encoding="utf-8", newline="\n")

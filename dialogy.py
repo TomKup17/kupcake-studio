@@ -34,6 +34,29 @@ def uvolnit_pamet():
     return str(i18n.nastaveni().value("prepis/uvolnit_pamet", "true")).lower() == "true"
 
 
+def zapis_nacteni_knihoven():
+    """Poznamená, že PyTorch (přesné časování, Demucs) se od startu počítače už jednou načetl z disku."""
+    import sys
+    import time
+    if "torch" in sys.modules:
+        uloz_prepis("prepis/knihovny_nacteny", str(int(time.time())))
+
+
+def prvni_po_startu():
+    """Bude to první načtení PyTorch od zapnutí počítače? Pak se knihovny čtou z disku a přepis trvá déle, než
+    říká odhad (změřeno jednou: 42,9 s místo 4,6 s, docs/MERENI_ZATEZE.md). Jen vodítko pro upozornění –
+    po probuzení z hibernace nebo s rychlým spuštěním Windows se nemusí trefit."""
+    import sys
+    import hardware
+    if "torch" in sys.modules:
+        return False
+    try:
+        naposledy = float(i18n.nastaveni().value("prepis/knihovny_nacteny", 0) or 0)
+    except (TypeError, ValueError):
+        naposledy = 0.0
+    return naposledy < hardware.start_pocitace()
+
+
 def uloz_prepis(klic, hodnota):
     s = i18n.nastaveni()
     s.setValue(klic, hodnota)
@@ -63,6 +86,8 @@ def popis_prepisu(model, delka, presne, hw=None, oddelit_hlas=False):
                                                                         hw.vlakna, nacteny, oddelit_hlas)))
     # zátěž předem: co poběží skoro naplno a jestli modely po přepisu zůstanou v paměti
     text += "\n" + t(f"zatez.{'gpu' if zarizeni == 'cuda' else 'cpu'}.{'uvolni' if uvolnit_pamet() else 'drzi'}")
+    if (presne or oddelit_hlas) and prvni_po_startu():
+        text += "\n" + t("zatez.prvni_po_startu")
     if not modely.je_stazen(model):  # stažený, jen ještě neověřený model se nestahuje – jen ověří
         text += "\n" + t("presnost.stahne_se", velikost=f"{modely.velikost(model) / 1e9:.1f} GB")
     return text

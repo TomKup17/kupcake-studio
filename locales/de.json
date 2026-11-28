@@ -492,6 +492,7 @@
   "zatez.gpu.drzi": "Die Transkription lastet die Grafikkarte stark aus (in Spitzen fast voll); die Modelle bleiben bis zum Schließen der App in ihrem Speicher.",
   "zatez.cpu.uvolni": "Die CPU läuft fast unter Volllast; die Modelle werden nach der Transkription aus dem Speicher freigegeben.",
   "zatez.cpu.drzi": "Die CPU läuft fast unter Volllast; die Modelle bleiben bis zum Schließen der App im Speicher.",
+  "zatez.prvni_po_startu": "Die erste Transkription nach dem Einschalten des Computers kann länger dauern als geschätzt (bei der Messung 38 s länger) – die Bibliotheken werden von der Festplatte geladen.",
   "akce.zpetna_vazba": "Fehler melden / Feedback…",
   "aktualizace.nadpis": "kupcake.studio {verze} ist verfügbar",
   "aktualizace.text": "Eine neue Version steht zum Download bereit.",

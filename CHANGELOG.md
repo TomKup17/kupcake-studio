@@ -19,6 +19,10 @@
 ### Paměť grafické karty se po přepisu uvolní
 - Dosud zůstávaly modely (Whisper, přesné časování, Demucs) načtené v paměti až do zavření aplikace – po celém
   přepisu to bylo změřených 6,1 GB VRAM.
+- Během přepisu teď aplikace model každého kroku zahodí, jakmile dopracuje (oddělení hlasu → přepis → časování).
+  Modely tak nejsou v paměti zároveň: špička celého přepisu Nejpřesnější s časováním klesla z 6,1 GB na 4,3 GB
+  VRAM (Rychlá 2,4 GB, Úsporná 2,3 GB), na procesoru ze 4,0 GB na 3,1 GB RAM. Doba přepisu se nezměnila.
+  S vypnutým uvolňováním se model přepisu před časováním zahodí, jen když by se časování na kartu nevešlo.
 - Nové **Nastavení → Uvolnit paměť grafické karty po přepisu**, ve výchozím stavu zapnuté. Po přepisu – i po
   chybě a po zrušení – a po „Znovu zarovnat výběr“ aplikace modely zahodí a vrátí paměť (`prepis.uvolni_pamet`).
   Změřeno: vrátí se všechno kromě 0,2–0,3 GB (pracovní kontext CUDA drží grafická karta do zavření aplikace).
@@ -27,8 +31,8 @@
 
 ### Práh pro plnou přesnost výpočtu
 - Nejpřesnější přepis se ve float16 počítá až od **6,5 GB** volné VRAM (dřív 6 GB); mezi 4 a 6,5 GB se použije
-  úsporný výpočet int8_float16 (stejný model, 2,4 GB místo 4,5 GB). Důvod: celý přepis s přesným časováním má
-  změřenou špičku 6,1 GB, takže se s volnými 6 GB časování nemuselo vejít.
+  úsporný výpočet int8_float16 (stejný model, 2,4 GB místo 4,5 GB). Důvod: s vypnutým uvolňováním má celý
+  přepis s přesným časováním změřenou špičku 6,1 GB.
 - Doporučená grafická karta v README je proto NVIDIA s 8 GB VRAM (dřív 6 GB).
 
 ### Upozornění na zátěž v aplikaci
@@ -39,6 +43,8 @@
 - Texty jsou ve všech pěti jazycích.
 
 ### Odhad doby přepisu
+- Dialog přepisu upozorní, když jde o první načtení knihoven od zapnutí počítače: přepis pak trvá déle, než říká
+  odhad (při měření načtení PyTorch 42,9 s místo 4,6 s).
 - Odhad počítá s načtením modelu podle zvolené přesnosti (změřené hodnoty místo dosavadních 7 s / 6 s) a s načtením
   modelu přesného časování; když je model ještě v paměti z minula, načtení se nepočítá.
 - Odhad nově zahrnuje oddělení hlasu a mění se hned po zaškrtnutí volby v dialogu (dřív s ním nepočítal vůbec).

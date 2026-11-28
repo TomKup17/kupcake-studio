@@ -492,6 +492,7 @@
   "zatez.gpu.drzi": "La transcripción carga mucho la tarjeta gráfica (casi al máximo en los picos); los modelos permanecen en su memoria hasta cerrar la aplicación.",
   "zatez.cpu.uvolni": "El procesador trabajará casi al máximo; los modelos se liberan de la memoria tras la transcripción.",
   "zatez.cpu.drzi": "El procesador trabajará casi al máximo; los modelos permanecen en la memoria hasta cerrar la aplicación.",
+  "zatez.prvni_po_startu": "La primera transcripción tras encender el ordenador puede tardar más de lo estimado (38 s más en la medición): las bibliotecas se cargan desde el disco.",
   "akce.zpetna_vazba": "Informar de un error / Comentarios…",
   "aktualizace.nadpis": "Ya está disponible kupcake.studio {verze}",
   "aktualizace.text": "Hay una nueva versión lista para descargar.",

@@ -959,19 +959,19 @@
     {
      "faze": "cely",
      "zaklad": {
-      "vram_mb": 2547.40625,
-      "ram_mb": 43.01953125,
-      "ram_soukroma_mb": 34.03125
+      "vram_mb": 1504.83984375,
+      "ram_mb": 43.30859375,
+      "ram_soukroma_mb": 34.29296875
      },
      "po": {
-      "vram_mb": 6069.94921875,
-      "ram_mb": 1709.578125,
-      "ram_soukroma_mb": 8912.61328125
+      "vram_mb": 2156.48046875,
+      "ram_mb": 1689.58203125,
+      "ram_soukroma_mb": 4978.484375
      },
      "po_uvolneni": {
-      "vram_mb": 246.44921875,
-      "ram_mb": 1702.3515625,
-      "ram_soukroma_mb": 3289.296875
+      "vram_mb": 238.44921875,
+      "ram_mb": 1689.60546875,
+      "ram_soukroma_mb": 3274.46484375
      },
      "extra": {
       "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
@@ -982,53 +982,53 @@
      },
      "useky": {
       "cely": {
-       "s": 19.313229199993657,
-       "vram_spicka_mb": 6069.94921875,
-       "ram_spicka_mb": 3146.6171875,
-       "ram_soukroma_spicka_mb": 8924.171875,
-       "cpu_prumer": 12.410559081537777,
-       "cpu_spicka": 22.48175182481752,
-       "cpu_procesu": 7.447129815041352,
-       "gpu_prumer": 44.0,
+       "s": 18.685392599989427,
+       "vram_spicka_mb": 4274.51171875,
+       "ram_spicka_mb": 3166.86328125,
+       "ram_soukroma_spicka_mb": 6017.01953125,
+       "cpu_prumer": 12.724006850745646,
+       "cpu_spicka": 30.95599393019727,
+       "cpu_procesu": 7.923134299039763,
+       "gpu_prumer": 47.53529411764706,
        "gpu_spicka": 96,
        "koder_spicka": 0,
-       "prikon_prumer_w": 79.03824277456647,
-       "prikon_spicka_w": 129.682,
+       "prikon_prumer_w": 80.26327647058824,
+       "prikon_spicka_w": 127.683,
        "teplota_max_c": 55
       },
       "uvolneni": {
-       "s": 0.11428069999965373,
-       "vram_spicka_mb": 6069.94921875,
-       "ram_spicka_mb": 1709.578125,
-       "ram_soukroma_spicka_mb": 8887.4453125,
-       "cpu_prumer": 8.450704225352112,
-       "cpu_spicka": 8.450704225352112,
-       "cpu_procesu": 4.101742463963034,
+       "s": 0.08071389999531675,
+       "vram_spicka_mb": 2154.44921875,
+       "ram_spicka_mb": 1689.60546875,
+       "ram_soukroma_spicka_mb": 4953.69140625,
+       "cpu_prumer": 15.384615384615385,
+       "cpu_spicka": 15.384615384615385,
+       "cpu_procesu": 4.8396248976033265,
        "gpu_prumer": 0.0,
        "gpu_spicka": 0,
        "koder_spicka": 0,
-       "prikon_prumer_w": 44.797333333333334,
-       "prikon_spicka_w": 47.438,
-       "teplota_max_c": 41
+       "prikon_prumer_w": 45.656666666666666,
+       "prikon_spicka_w": 46.977,
+       "teplota_max_c": 42
       }
      }
     },
     {
      "faze": "cely",
      "zaklad": {
-      "vram_mb": 2544.84375,
-      "ram_mb": 43.16015625,
-      "ram_soukroma_mb": 34.19140625
+      "vram_mb": 1498.15234375,
+      "ram_mb": 43.25,
+      "ram_soukroma_mb": 34.24609375
      },
      "po": {
-      "vram_mb": 6063.07421875,
-      "ram_mb": 1709.625,
-      "ram_soukroma_mb": 8911.31640625
+      "vram_mb": 2177.94921875,
+      "ram_mb": 1689.6796875,
+      "ram_soukroma_mb": 4980.03125
      },
      "po_uvolneni": {
-      "vram_mb": 243.07421875,
-      "ram_mb": 1702.40234375,
-      "ram_soukroma_mb": 3289.76171875
+      "vram_mb": 265.76171875,
+      "ram_mb": 1689.703125,
+      "ram_soukroma_mb": 3277.00390625
      },
      "extra": {
       "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
@@ -1039,34 +1039,34 @@
      },
      "useky": {
       "cely": {
-       "s": 18.889052400001674,
-       "vram_spicka_mb": 6063.07421875,
-       "ram_spicka_mb": 3067.11328125,
-       "ram_soukroma_spicka_mb": 8922.875,
-       "cpu_prumer": 10.935043442283822,
-       "cpu_spicka": 25.25399129172714,
-       "cpu_procesu": 7.535780354973624,
-       "gpu_prumer": 45.24260355029586,
-       "gpu_spicka": 96,
+       "s": 19.295157700005802,
+       "vram_spicka_mb": 4281.51171875,
+       "ram_spicka_mb": 3091.421875,
+       "ram_soukroma_spicka_mb": 6020.1328125,
+       "cpu_prumer": 15.012557725026332,
+       "cpu_spicka": 32.30769230769231,
+       "cpu_procesu": 7.790166959866558,
+       "gpu_prumer": 45.90909090909091,
+       "gpu_spicka": 93,
        "koder_spicka": 0,
-       "prikon_prumer_w": 80.14184615384615,
-       "prikon_spicka_w": 128.739,
-       "teplota_max_c": 55
+       "prikon_prumer_w": 79.56444886363637,
+       "prikon_spicka_w": 143.41,
+       "teplota_max_c": 61
       },
       "uvolneni": {
-       "s": 0.10945790000550915,
-       "vram_spicka_mb": 6063.07421875,
-       "ram_spicka_mb": 1709.625,
-       "ram_soukroma_spicka_mb": 8887.8984375,
-       "cpu_prumer": 5.095541401273885,
-       "cpu_spicka": 5.095541401273885,
-       "cpu_procesu": 3.5687236826244555,
+       "s": 0.08418069999606814,
+       "vram_spicka_mb": 2181.69921875,
+       "ram_spicka_mb": 1689.703125,
+       "ram_soukroma_spicka_mb": 4956.23828125,
+       "cpu_prumer": 5.737704918032787,
+       "cpu_spicka": 5.737704918032787,
+       "cpu_procesu": 5.568378500320074,
        "gpu_prumer": 0.0,
        "gpu_spicka": 0,
        "koder_spicka": 0,
-       "prikon_prumer_w": 45.349,
-       "prikon_spicka_w": 45.349,
-       "teplota_max_c": 43
+       "prikon_prumer_w": 45.625,
+       "prikon_spicka_w": 45.625,
+       "teplota_max_c": 45
       }
      }
     }
@@ -1075,19 +1075,19 @@
     {
      "faze": "cely_hlas",
      "zaklad": {
-      "vram_mb": 2542.90625,
-      "ram_mb": 43.046875,
-      "ram_soukroma_mb": 34.078125
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.17578125,
+      "ram_soukroma_mb": 34.171875
      },
      "po": {
-      "vram_mb": 5877.01171875,
-      "ram_mb": 2123.109375,
-      "ram_soukroma_mb": 9109.19140625
+      "vram_mb": 1773.01171875,
+      "ram_mb": 2093.48046875,
+      "ram_soukroma_mb": 4967.18359375
      },
      "po_uvolneni": {
       "vram_mb": 245.01171875,
-      "ram_mb": 2115.8828125,
-      "ram_soukroma_mb": 3685.1953125
+      "ram_mb": 2093.48046875,
+      "ram_soukroma_mb": 3685.69921875
      },
      "extra": {
       "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
@@ -1098,53 +1098,53 @@
      },
      "useky": {
       "cely": {
-       "s": 22.77074310000171,
-       "vram_spicka_mb": 5877.01171875,
-       "ram_spicka_mb": 4437.921875,
-       "ram_soukroma_spicka_mb": 9299.32421875,
-       "cpu_prumer": 19.96291718170581,
-       "cpu_spicka": 64.20454545454545,
-       "cpu_procesu": 15.765158538017719,
-       "gpu_prumer": 48.858536585365854,
-       "gpu_spicka": 99,
+       "s": 22.323007899991353,
+       "vram_spicka_mb": 4341.01171875,
+       "ram_spicka_mb": 4401.3671875,
+       "ram_soukroma_spicka_mb": 7635.5234375,
+       "cpu_prumer": 20.494440170641305,
+       "cpu_spicka": 66.37554585152839,
+       "cpu_procesu": 16.23535128526028,
+       "gpu_prumer": 50.20197044334975,
+       "gpu_spicka": 96,
        "koder_spicka": 0,
-       "prikon_prumer_w": 89.10641463414633,
-       "prikon_spicka_w": 153.312,
-       "teplota_max_c": 59
+       "prikon_prumer_w": 91.95941871921181,
+       "prikon_spicka_w": 156.333,
+       "teplota_max_c": 69
       },
       "uvolneni": {
-       "s": 0.10929769999347627,
-       "vram_spicka_mb": 5877.01171875,
-       "ram_spicka_mb": 2123.109375,
-       "ram_soukroma_spicka_mb": 9109.19140625,
-       "cpu_prumer": 11.764705882352942,
-       "cpu_spicka": 11.764705882352942,
-       "cpu_procesu": 5.0035362137779815,
+       "s": 0.08089539999491535,
+       "vram_spicka_mb": 1773.01171875,
+       "ram_spicka_mb": 2093.48046875,
+       "ram_soukroma_spicka_mb": 4967.18359375,
+       "cpu_prumer": 4.545454545454546,
+       "cpu_spicka": 4.545454545454546,
+       "cpu_procesu": 5.794519837091641,
        "gpu_prumer": 0.0,
        "gpu_spicka": 0,
        "koder_spicka": 0,
-       "prikon_prumer_w": 52.523,
-       "prikon_spicka_w": 68.319,
-       "teplota_max_c": 44
+       "prikon_prumer_w": 56.51433333333333,
+       "prikon_spicka_w": 73.235,
+       "teplota_max_c": 53
       }
      }
     },
     {
      "faze": "cely_hlas",
      "zaklad": {
-      "vram_mb": 2542.90625,
-      "ram_mb": 43.21875,
-      "ram_soukroma_mb": 34.265625
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.3359375,
+      "ram_soukroma_mb": 34.31640625
      },
      "po": {
-      "vram_mb": 5814.26171875,
-      "ram_mb": 2111.3984375,
-      "ram_soukroma_mb": 9056.12109375
+      "vram_mb": 1773.01171875,
+      "ram_mb": 2094.28125,
+      "ram_soukroma_mb": 4969.49609375
      },
      "po_uvolneni": {
-      "vram_mb": 222.26171875,
-      "ram_mb": 2104.171875,
-      "ram_soukroma_mb": 3672.328125
+      "vram_mb": 245.01171875,
+      "ram_mb": 2094.28125,
+      "ram_soukroma_mb": 3688.46484375
      },
      "extra": {
       "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
@@ -1155,34 +1155,34 @@
      },
      "useky": {
       "cely": {
-       "s": 22.01301660000172,
-       "vram_spicka_mb": 5814.26171875,
-       "ram_spicka_mb": 4499.078125,
-       "ram_soukroma_spicka_mb": 9287.44921875,
-       "cpu_prumer": 20.16120441714306,
-       "cpu_spicka": 64.05135520684736,
-       "cpu_procesu": 16.40719586791988,
-       "gpu_prumer": 49.42929292929293,
-       "gpu_spicka": 96,
+       "s": 22.028625500010094,
+       "vram_spicka_mb": 4341.01171875,
+       "ram_spicka_mb": 4411.828125,
+       "ram_soukroma_spicka_mb": 7625.46875,
+       "cpu_prumer": 19.69917343644684,
+       "cpu_spicka": 62.60162601626016,
+       "cpu_procesu": 16.285627988901787,
+       "gpu_prumer": 50.025,
+       "gpu_spicka": 95,
        "koder_spicka": 0,
-       "prikon_prumer_w": 89.62502020202021,
-       "prikon_spicka_w": 154.001,
-       "teplota_max_c": 60
+       "prikon_prumer_w": 91.731045,
+       "prikon_spicka_w": 155.407,
+       "teplota_max_c": 65
       },
       "uvolneni": {
-       "s": 0.11288500000955537,
-       "vram_spicka_mb": 5814.26171875,
-       "ram_spicka_mb": 2111.3984375,
-       "ram_soukroma_spicka_mb": 9056.12109375,
-       "cpu_prumer": 9.67741935483871,
-       "cpu_spicka": 9.67741935483871,
-       "cpu_procesu": 5.536608051974095,
+       "s": 0.07925330000580288,
+       "vram_spicka_mb": 1773.01171875,
+       "ram_spicka_mb": 2094.28125,
+       "ram_soukroma_spicka_mb": 4969.49609375,
+       "cpu_prumer": 10.465116279069768,
+       "cpu_spicka": 10.465116279069768,
+       "cpu_procesu": 4.928816843858851,
        "gpu_prumer": 0.0,
        "gpu_spicka": 0,
        "koder_spicka": 0,
-       "prikon_prumer_w": 47.832,
-       "prikon_spicka_w": 47.832,
-       "teplota_max_c": 43
+       "prikon_prumer_w": 47.206,
+       "prikon_spicka_w": 47.206,
+       "teplota_max_c": 48
       }
      }
     }
@@ -1945,6 +1945,354 @@
        "prikon_prumer_w": 22.252466666666667,
        "prikon_spicka_w": 24.255,
        "teplota_max_c": 44
+      }
+     }
+    }
+   ],
+   "cely:turbo": [
+    {
+     "faze": "cely:turbo",
+     "zaklad": {
+      "vram_mb": 1498.52734375,
+      "ram_mb": 43.00390625,
+      "ram_soukroma_mb": 33.96484375
+     },
+     "po": {
+      "vram_mb": 2006.01171875,
+      "ram_mb": 1693.984375,
+      "ram_soukroma_mb": 4808.30078125
+     },
+     "po_uvolneni": {
+      "vram_mb": 265.69921875,
+      "ram_mb": 1694.0078125,
+      "ram_soukroma_mb": 3287.98828125
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 11.880736000006436,
+       "vram_spicka_mb": 2419.01171875,
+       "ram_spicka_mb": 2649.5390625,
+       "ram_soukroma_spicka_mb": 4848.32421875,
+       "cpu_prumer": 14.419216847647252,
+       "cpu_spicka": 27.842565597667637,
+       "cpu_procesu": 7.535833638585311,
+       "gpu_prumer": 26.30188679245283,
+       "gpu_spicka": 96,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 59.391603773584905,
+       "prikon_spicka_w": 125.256,
+       "teplota_max_c": 62
+      },
+      "uvolneni": {
+       "s": 0.07823149999603629,
+       "vram_spicka_mb": 2005.69921875,
+       "ram_spicka_mb": 1694.0078125,
+       "ram_soukroma_spicka_mb": 4782.8828125,
+       "cpu_prumer": 5.405405405405405,
+       "cpu_spicka": 5.405405405405405,
+       "cpu_procesu": 4.99319327917516,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 45.779333333333334,
+       "prikon_spicka_w": 48.62,
+       "teplota_max_c": 48
+      }
+     }
+    },
+    {
+     "faze": "cely:turbo",
+     "zaklad": {
+      "vram_mb": 1519.21484375,
+      "ram_mb": 43.37890625,
+      "ram_soukroma_mb": 34.31640625
+     },
+     "po": {
+      "vram_mb": 1985.01171875,
+      "ram_mb": 1693.7578125,
+      "ram_soukroma_mb": 4808.921875
+     },
+     "po_uvolneni": {
+      "vram_mb": 245.01171875,
+      "ram_mb": 1693.78125,
+      "ram_soukroma_mb": 3289.109375
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 11.480418899998767,
+       "vram_spicka_mb": 2419.01171875,
+       "ram_spicka_mb": 2644.01171875,
+       "ram_soukroma_spicka_mb": 4848.96875,
+       "cpu_prumer": 10.476514635806671,
+       "cpu_spicka": 19.23641703377386,
+       "cpu_procesu": 7.560427520637711,
+       "gpu_prumer": 26.61764705882353,
+       "gpu_spicka": 96,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 61.02950980392157,
+       "prikon_spicka_w": 129.207,
+       "teplota_max_c": 62
+      },
+      "uvolneni": {
+       "s": 0.0776454000006197,
+       "vram_spicka_mb": 1985.01171875,
+       "ram_spicka_mb": 1693.78125,
+       "ram_soukroma_spicka_mb": 4784.00390625,
+       "cpu_prumer": 7.6923076923076925,
+       "cpu_spicka": 7.6923076923076925,
+       "cpu_procesu": 5.0308839930875795,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 61.4885,
+       "prikon_spicka_w": 73.946,
+       "teplota_max_c": 50
+      }
+     }
+    }
+   ],
+   "cely:medium": [
+    {
+     "faze": "cely:medium",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.3046875,
+      "ram_soukroma_mb": 34.28515625
+     },
+     "po": {
+      "vram_mb": 2227.01171875,
+      "ram_mb": 1694.60546875,
+      "ram_soukroma_mb": 5046.64453125
+     },
+     "po_uvolneni": {
+      "vram_mb": 247.01171875,
+      "ram_mb": 1694.62890625,
+      "ram_soukroma_mb": 3237.296875
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 14.45476750000671,
+       "vram_spicka_mb": 2259.01171875,
+       "ram_spicka_mb": 2644.3125,
+       "ram_soukroma_spicka_mb": 5058.20703125,
+       "cpu_prumer": 11.472037247577283,
+       "cpu_spicka": 22.303206997084548,
+       "cpu_procesu": 7.755875353923746,
+       "gpu_prumer": 39.323076923076925,
+       "gpu_spicka": 86,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 70.31493076923077,
+       "prikon_spicka_w": 116.936,
+       "teplota_max_c": 64
+      },
+      "uvolneni": {
+       "s": 0.0803102000063518,
+       "vram_spicka_mb": 2227.01171875,
+       "ram_spicka_mb": 1694.62890625,
+       "ram_soukroma_spicka_mb": 5024.734375,
+       "cpu_prumer": 4.285714285714286,
+       "cpu_spicka": 4.285714285714286,
+       "cpu_procesu": 3.891162018962524,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 57.172,
+       "prikon_spicka_w": 72.318,
+       "teplota_max_c": 52
+      }
+     }
+    },
+    {
+     "faze": "cely:medium",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.328125,
+      "ram_soukroma_mb": 34.3125
+     },
+     "po": {
+      "vram_mb": 2227.01171875,
+      "ram_mb": 1694.1875,
+      "ram_soukroma_mb": 5024.1640625
+     },
+     "po_uvolneni": {
+      "vram_mb": 247.01171875,
+      "ram_mb": 1694.2109375,
+      "ram_soukroma_mb": 3236.69140625
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 14.34797200000321,
+       "vram_spicka_mb": 2291.01171875,
+       "ram_spicka_mb": 2643.515625,
+       "ram_soukroma_spicka_mb": 5053.15625,
+       "cpu_prumer": 11.95687683763476,
+       "cpu_spicka": 22.686567164179106,
+       "cpu_procesu": 7.998734943166485,
+       "gpu_prumer": 38.86153846153846,
+       "gpu_spicka": 96,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 72.75057692307693,
+       "prikon_spicka_w": 130.757,
+       "teplota_max_c": 70
+      },
+      "uvolneni": {
+       "s": 0.0813042000081623,
+       "vram_spicka_mb": 2227.01171875,
+       "ram_spicka_mb": 1694.2109375,
+       "ram_soukroma_spicka_mb": 5024.1640625,
+       "cpu_prumer": 5.109489051094891,
+       "cpu_spicka": 5.109489051094891,
+       "cpu_procesu": 4.804487344574873,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 47.356,
+       "prikon_spicka_w": 47.356,
+       "teplota_max_c": 53
+      }
+     }
+    }
+   ],
+   "cely_drzet": [
+    {
+     "faze": "cely_drzet",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.30859375,
+      "ram_soukroma_mb": 34.2734375
+     },
+     "po": {
+      "vram_mb": 6065.01171875,
+      "ram_mb": 1709.73046875,
+      "ram_soukroma_mb": 8913.59765625
+     },
+     "po_uvolneni": {
+      "vram_mb": 245.01171875,
+      "ram_mb": 1702.50390625,
+      "ram_soukroma_mb": 3292.40625
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 18.474073399993358,
+       "vram_spicka_mb": 6065.01171875,
+       "ram_spicka_mb": 3192.77734375,
+       "ram_soukroma_spicka_mb": 8945.15625,
+       "cpu_prumer": 14.465063194826056,
+       "cpu_spicka": 29.797191887675506,
+       "cpu_procesu": 7.874210892766741,
+       "gpu_prumer": 47.56804733727811,
+       "gpu_spicka": 98,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 83.41439644970414,
+       "prikon_spicka_w": 133.987,
+       "teplota_max_c": 64
+      },
+      "uvolneni": {
+       "s": 0.11780110000108834,
+       "vram_spicka_mb": 6065.01171875,
+       "ram_spicka_mb": 1709.73046875,
+       "ram_soukroma_spicka_mb": 8890.5546875,
+       "cpu_prumer": 4.320987654320987,
+       "cpu_spicka": 4.320987654320987,
+       "cpu_procesu": 3.315970733689168,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 46.792,
+       "prikon_spicka_w": 46.792,
+       "teplota_max_c": 46
+      }
+     }
+    },
+    {
+     "faze": "cely_drzet",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.3046875,
+      "ram_soukroma_mb": 34.30078125
+     },
+     "po": {
+      "vram_mb": 6065.01171875,
+      "ram_mb": 1709.984375,
+      "ram_soukroma_mb": 8913.359375
+     },
+     "po_uvolneni": {
+      "vram_mb": 245.01171875,
+      "ram_mb": 1702.7578125,
+      "ram_soukroma_mb": 3289.54296875
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 18.69350919999124,
+       "vram_spicka_mb": 6065.01171875,
+       "ram_spicka_mb": 3168.3671875,
+       "ram_soukroma_spicka_mb": 8924.91796875,
+       "cpu_prumer": 11.498286955795104,
+       "cpu_spicka": 24.137931034482758,
+       "cpu_procesu": 7.769240833608066,
+       "gpu_prumer": 46.8235294117647,
+       "gpu_spicka": 96,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 82.59542941176471,
+       "prikon_spicka_w": 134.136,
+       "teplota_max_c": 60
+      },
+      "uvolneni": {
+       "s": 0.11069839999254327,
+       "vram_spicka_mb": 6065.01171875,
+       "ram_spicka_mb": 1709.984375,
+       "ram_soukroma_spicka_mb": 8887.69140625,
+       "cpu_prumer": 5.617977528089888,
+       "cpu_spicka": 5.617977528089888,
+       "cpu_procesu": 4.940224971967417,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 46.443999999999996,
+       "prikon_spicka_w": 46.444,
+       "teplota_max_c": 45
       }
      }
     }
@@ -2883,19 +3231,19 @@
     {
      "faze": "cely",
      "zaklad": {
-      "vram_mb": 1469.46484375,
-      "ram_mb": 43.3046875,
-      "ram_soukroma_mb": 34.328125
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.37109375,
+      "ram_soukroma_mb": 34.36328125
      },
      "po": {
       "vram_mb": 0.0,
-      "ram_mb": 3929.91796875,
-      "ram_soukroma_mb": 10291.82421875
+      "ram_mb": 2332.39453125,
+      "ram_soukroma_mb": 3941.91796875
      },
      "po_uvolneni": {
       "vram_mb": 0.0,
-      "ram_mb": 1167.7734375,
-      "ram_soukroma_mb": 2769.12109375
+      "ram_mb": 1153.08984375,
+      "ram_soukroma_mb": 2754.26953125
      },
      "extra": {
       "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
@@ -2906,53 +3254,53 @@
      },
      "useky": {
       "cely": {
-       "s": 121.58232970000245,
+       "s": 122.64741640001012,
        "vram_spicka_mb": 0.0,
-       "ram_spicka_mb": 3968.7734375,
-       "ram_soukroma_spicka_mb": 10324.76171875,
-       "cpu_prumer": 83.89984064973784,
-       "cpu_spicka": 96.0,
-       "cpu_procesu": 81.3247802900079,
-       "gpu_prumer": 0.0,
-       "gpu_spicka": 0,
+       "ram_spicka_mb": 3088.4453125,
+       "ram_soukroma_spicka_mb": 8092.43359375,
+       "cpu_prumer": 83.2095541401274,
+       "cpu_spicka": 95.57142857142857,
+       "cpu_procesu": 81.31349944195952,
+       "gpu_prumer": 0.01084010840108401,
+       "gpu_spicka": 5,
        "koder_spicka": 0,
-       "prikon_prumer_w": 20.759965454545455,
-       "prikon_spicka_w": 21.363,
-       "teplota_max_c": 42
+       "prikon_prumer_w": 21.018245709123757,
+       "prikon_spicka_w": 21.59,
+       "teplota_max_c": 39
       },
       "uvolneni": {
-       "s": 0.20386599999619648,
+       "s": 0.12282960000447929,
        "vram_spicka_mb": 0.0,
-       "ram_spicka_mb": 3929.91796875,
-       "ram_soukroma_spicka_mb": 10291.82421875,
-       "cpu_prumer": 9.505703422053232,
-       "cpu_spicka": 9.505703422053232,
-       "cpu_procesu": 5.365043705278987,
+       "ram_spicka_mb": 2332.39453125,
+       "ram_soukroma_spicka_mb": 3941.91796875,
+       "cpu_prumer": 7.558139534883721,
+       "cpu_spicka": 7.558139534883721,
+       "cpu_procesu": 5.724393794120951,
        "gpu_prumer": 0.0,
        "gpu_spicka": 0,
        "koder_spicka": 0,
-       "prikon_prumer_w": 21.051,
-       "prikon_spicka_w": 21.051,
-       "teplota_max_c": 42
+       "prikon_prumer_w": 21.209,
+       "prikon_spicka_w": 21.209,
+       "teplota_max_c": 37
       }
      }
     },
     {
      "faze": "cely",
      "zaklad": {
-      "vram_mb": 1469.46484375,
-      "ram_mb": 43.25390625,
-      "ram_soukroma_mb": 34.26953125
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.27734375,
+      "ram_soukroma_mb": 34.23828125
      },
      "po": {
       "vram_mb": 0.0,
-      "ram_mb": 3951.8125,
-      "ram_soukroma_mb": 10315.140625
+      "ram_mb": 2329.81640625,
+      "ram_soukroma_mb": 3940.4453125
      },
      "po_uvolneni": {
       "vram_mb": 0.0,
-      "ram_mb": 1189.296875,
-      "ram_soukroma_mb": 2792.421875
+      "ram_mb": 1151.140625,
+      "ram_soukroma_mb": 2753.31640625
      },
      "extra": {
       "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
@@ -2963,34 +3311,34 @@
      },
      "useky": {
       "cely": {
-       "s": 121.26354129999527,
+       "s": 122.9205568000034,
        "vram_spicka_mb": 0.0,
-       "ram_spicka_mb": 3969.8046875,
-       "ram_soukroma_spicka_mb": 10326.69921875,
-       "cpu_prumer": 83.9200350474816,
-       "cpu_spicka": 97.20588235294117,
-       "cpu_procesu": 81.28989055014827,
-       "gpu_prumer": 0.0,
-       "gpu_spicka": 0,
+       "ram_spicka_mb": 3080.6328125,
+       "ram_soukroma_spicka_mb": 8093.95703125,
+       "cpu_prumer": 83.23218200883353,
+       "cpu_spicka": 96.57142857142857,
+       "cpu_procesu": 81.28026658108763,
+       "gpu_prumer": 0.007207207207207207,
+       "gpu_spicka": 4,
        "koder_spicka": 0,
-       "prikon_prumer_w": 20.758933454876935,
-       "prikon_spicka_w": 21.295,
-       "teplota_max_c": 42
+       "prikon_prumer_w": 20.93391981981982,
+       "prikon_spicka_w": 21.363,
+       "teplota_max_c": 39
       },
       "uvolneni": {
-       "s": 0.20516919999499805,
+       "s": 0.12302029998681974,
        "vram_spicka_mb": 0.0,
-       "ram_spicka_mb": 3951.8125,
-       "ram_soukroma_spicka_mb": 10315.140625,
-       "cpu_prumer": 6.884057971014493,
-       "cpu_spicka": 6.884057971014493,
-       "cpu_procesu": 4.950182581131869,
+       "ram_spicka_mb": 2329.81640625,
+       "ram_soukroma_spicka_mb": 3940.4453125,
+       "cpu_prumer": 7.647058823529412,
+       "cpu_spicka": 7.647058823529412,
+       "cpu_procesu": 5.7155201220882415,
        "gpu_prumer": 0.0,
        "gpu_spicka": 0,
        "koder_spicka": 0,
-       "prikon_prumer_w": 20.515,
-       "prikon_spicka_w": 20.515,
-       "teplota_max_c": 42
+       "prikon_prumer_w": 21.059,
+       "prikon_spicka_w": 21.059,
+       "teplota_max_c": 39
       }
      }
     }
@@ -2999,19 +3347,19 @@
     {
      "faze": "cely_hlas",
      "zaklad": {
-      "vram_mb": 1469.46484375,
-      "ram_mb": 43.2265625,
-      "ram_soukroma_mb": 34.26953125
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.23046875,
+      "ram_soukroma_mb": 34.19140625
      },
      "po": {
       "vram_mb": 0.0,
-      "ram_mb": 5172.37109375,
-      "ram_soukroma_mb": 11709.02734375
+      "ram_mb": 3600.6484375,
+      "ram_soukroma_mb": 5388.46875
      },
      "po_uvolneni": {
       "vram_mb": 0.0,
-      "ram_mb": 2303.31640625,
-      "ram_soukroma_mb": 4075.19921875
+      "ram_mb": 2398.0546875,
+      "ram_soukroma_mb": 4183.421875
      },
      "extra": {
       "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
@@ -3022,33 +3370,33 @@
      },
      "useky": {
       "cely": {
-       "s": 171.3740386999998,
+       "s": 171.98162660001253,
        "vram_spicka_mb": 0.0,
-       "ram_spicka_mb": 5217.9765625,
-       "ram_soukroma_spicka_mb": 11749.09765625,
-       "cpu_prumer": 79.76416749850725,
-       "cpu_spicka": 95.85714285714286,
-       "cpu_procesu": 77.56927172773699,
-       "gpu_prumer": 0.0025823111684958036,
+       "ram_spicka_mb": 5166.48828125,
+       "ram_soukroma_spicka_mb": 10927.62890625,
+       "cpu_prumer": 79.44489870082674,
+       "cpu_spicka": 96.42857142857143,
+       "cpu_procesu": 77.44604547773844,
+       "gpu_prumer": 0.0025789813023855577,
        "gpu_spicka": 2,
        "koder_spicka": 0,
-       "prikon_prumer_w": 20.878502905100063,
-       "prikon_spicka_w": 21.294,
+       "prikon_prumer_w": 21.07836879432624,
+       "prikon_spicka_w": 21.449,
        "teplota_max_c": 42
       },
       "uvolneni": {
-       "s": 0.2105024000047706,
+       "s": 0.11026220000348985,
        "vram_spicka_mb": 0.0,
-       "ram_spicka_mb": 5172.37109375,
-       "ram_soukroma_spicka_mb": 11709.02734375,
-       "cpu_prumer": 9.830508474576272,
-       "cpu_spicka": 9.830508474576272,
-       "cpu_procesu": 5.567038665466246,
+       "ram_spicka_mb": 3600.6484375,
+       "ram_soukroma_spicka_mb": 5388.46875,
+       "cpu_prumer": 11.920529801324504,
+       "cpu_spicka": 11.920529801324504,
+       "cpu_procesu": 5.668306998955385,
        "gpu_prumer": 0.0,
        "gpu_spicka": 0,
        "koder_spicka": 0,
-       "prikon_prumer_w": 20.505,
-       "prikon_spicka_w": 20.505,
+       "prikon_prumer_w": 21.196,
+       "prikon_spicka_w": 21.196,
        "teplota_max_c": 42
       }
      }
@@ -3056,19 +3404,19 @@
     {
      "faze": "cely_hlas",
      "zaklad": {
-      "vram_mb": 1469.46484375,
-      "ram_mb": 116.66015625,
-      "ram_soukroma_mb": 133.84765625
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.24609375,
+      "ram_soukroma_mb": 34.22265625
      },
      "po": {
-      "vram_mb": 8.5625,
-      "ram_mb": 5264.11328125,
-      "ram_soukroma_mb": 11865.640625
+      "vram_mb": 0.0,
+      "ram_mb": 3630.5546875,
+      "ram_soukroma_mb": 5435.32421875
      },
      "po_uvolneni": {
-      "vram_mb": 8.5625,
-      "ram_mb": 2381.83984375,
-      "ram_soukroma_mb": 4217.76953125
+      "vram_mb": 0.0,
+      "ram_mb": 2427.9609375,
+      "ram_soukroma_mb": 4230.29296875
      },
      "extra": {
       "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
@@ -3079,34 +3427,266 @@
      },
      "useky": {
       "cely": {
-       "s": 172.05859580000106,
-       "vram_spicka_mb": 16.1875,
-       "ram_spicka_mb": 5298.8984375,
-       "ram_soukroma_spicka_mb": 11881.26171875,
-       "cpu_prumer": 80.04358881220487,
-       "cpu_spicka": 96.28571428571429,
-       "cpu_procesu": 77.43183325456337,
-       "gpu_prumer": 0.07543520309477757,
-       "gpu_spicka": 18,
+       "s": 171.4307858999964,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 5103.4140625,
+       "ram_soukroma_spicka_mb": 10973.69921875,
+       "cpu_prumer": 79.32945111226545,
+       "cpu_spicka": 94.85714285714286,
+       "cpu_procesu": 77.39001592012347,
+       "gpu_prumer": 0.0025940337224383916,
+       "gpu_spicka": 2,
        "koder_spicka": 0,
-       "prikon_prumer_w": 21.028767891682783,
-       "prikon_spicka_w": 21.431,
+       "prikon_prumer_w": 21.03420168612192,
+       "prikon_spicka_w": 21.36,
        "teplota_max_c": 42
       },
       "uvolneni": {
-       "s": 0.207952100012335,
-       "vram_spicka_mb": 8.5625,
-       "ram_spicka_mb": 5264.11328125,
-       "ram_soukroma_spicka_mb": 11865.640625,
-       "cpu_prumer": 7.2202166064981945,
-       "cpu_spicka": 7.2202166064981945,
-       "cpu_procesu": 5.635312170112678,
+       "s": 0.10671809999621473,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 3630.5546875,
+       "ram_soukroma_spicka_mb": 5435.32421875,
+       "cpu_prumer": 5.421686746987952,
+       "cpu_spicka": 5.421686746987952,
+       "cpu_procesu": 5.124482163938428,
        "gpu_prumer": 0.0,
        "gpu_spicka": 0,
        "koder_spicka": 0,
-       "prikon_prumer_w": 21.213,
-       "prikon_spicka_w": 21.213,
+       "prikon_prumer_w": 21.131333333333334,
+       "prikon_spicka_w": 21.231,
        "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "cely:turbo": [
+    {
+     "faze": "cely:turbo",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.125,
+      "ram_soukroma_mb": 34.09765625
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 2317.39453125,
+      "ram_soukroma_mb": 3923.98828125
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 1137.546875,
+      "ram_soukroma_mb": 2735.38671875
+     },
+     "extra": {
+      "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 59.3984419000044,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2356.44140625,
+       "ram_soukroma_spicka_mb": 4334.6875,
+       "cpu_prumer": 75.55307262569832,
+       "cpu_spicka": 95.14285714285714,
+       "cpu_procesu": 73.72878580506462,
+       "gpu_prumer": 0.07289719626168224,
+       "gpu_spicka": 13,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.08166168224299,
+       "prikon_spicka_w": 21.448,
+       "teplota_max_c": 40
+      },
+      "uvolneni": {
+       "s": 0.11764890000631567,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2317.39453125,
+       "ram_soukroma_spicka_mb": 3923.98828125,
+       "cpu_prumer": 6.896551724137931,
+       "cpu_spicka": 6.896551724137931,
+       "cpu_procesu": 5.976468967939816,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.134,
+       "prikon_spicka_w": 21.134,
+       "teplota_max_c": 40
+      }
+     }
+    },
+    {
+     "faze": "cely:turbo",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.3203125,
+      "ram_soukroma_mb": 34.3046875
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 2318.32421875,
+      "ram_soukroma_mb": 3923.609375
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 1138.9921875,
+      "ram_soukroma_mb": 2736.04296875
+     },
+     "extra": {
+      "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 58.72369040000194,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2357.5859375,
+       "ram_soukroma_spicka_mb": 4379.46484375,
+       "cpu_prumer": 75.86931651900923,
+       "cpu_spicka": 97.42857142857143,
+       "cpu_procesu": 73.85355204106615,
+       "gpu_prumer": 0.011363636363636364,
+       "gpu_spicka": 3,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.175982954545454,
+       "prikon_spicka_w": 21.447,
+       "teplota_max_c": 40
+      },
+      "uvolneni": {
+       "s": 0.1188389000017196,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2318.32421875,
+       "ram_soukroma_spicka_mb": 3923.609375,
+       "cpu_prumer": 7.878787878787879,
+       "cpu_spicka": 7.878787878787879,
+       "cpu_procesu": 5.91662326047974,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.132,
+       "prikon_spicka_w": 21.132,
+       "teplota_max_c": 40
+      }
+     }
+    }
+   ],
+   "cely:medium": [
+    {
+     "faze": "cely:medium",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.07421875,
+      "ram_soukroma_mb": 34.0390625
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 2336.37890625,
+      "ram_soukroma_mb": 3872.203125
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 1156.73046875,
+      "ram_soukroma_mb": 2683.70703125
+     },
+     "extra": {
+      "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 80.87869270000374,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2376.83203125,
+       "ram_soukroma_spicka_mb": 5520.984375,
+       "cpu_prumer": 80.31623073059536,
+       "cpu_spicka": 95.55555555555556,
+       "cpu_procesu": 78.54741821265499,
+       "gpu_prumer": 0.005494505494505495,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.07171153846154,
+       "prikon_spicka_w": 21.414,
+       "teplota_max_c": 41
+      },
+      "uvolneni": {
+       "s": 0.12042550000478514,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2336.37890625,
+       "ram_soukroma_spicka_mb": 3872.203125,
+       "cpu_prumer": 9.941520467836257,
+       "cpu_spicka": 9.941520467836257,
+       "cpu_procesu": 5.838672041818893,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.109,
+       "prikon_spicka_w": 21.109,
+       "teplota_max_c": 41
+      }
+     }
+    },
+    {
+     "faze": "cely:medium",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.25,
+      "ram_soukroma_mb": 34.20703125
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 2342.52734375,
+      "ram_soukroma_mb": 3877.21484375
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 1162.19921875,
+      "ram_soukroma_mb": 2688.21875
+     },
+     "extra": {
+      "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 81.24767070000235,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2354.06640625,
+       "ram_soukroma_spicka_mb": 5518.3203125,
+       "cpu_prumer": 80.08673410515789,
+       "cpu_spicka": 95.27777777777777,
+       "cpu_procesu": 78.13012447383082,
+       "gpu_prumer": 0.005442176870748299,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.042138775510203,
+       "prikon_spicka_w": 21.433,
+       "teplota_max_c": 41
+      },
+      "uvolneni": {
+       "s": 0.1182291000004625,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2342.52734375,
+       "ram_soukroma_spicka_mb": 3877.21484375,
+       "cpu_prumer": 8.125,
+       "cpu_spicka": 8.125,
+       "cpu_procesu": 5.28634659316154,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.067,
+       "prikon_spicka_w": 21.067,
+       "teplota_max_c": 41
       }
      }
     }
@@ -3640,7 +4220,356 @@
       }
      }
     }
+   ],
+   "cely": [
+    {
+     "faze": "cely",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.25390625,
+      "ram_soukroma_mb": 34.2421875
+     },
+     "po": {
+      "vram_mb": 2161.01171875,
+      "ram_mb": 1710.265625,
+      "ram_soukroma_mb": 5000.55078125
+     },
+     "po_uvolneni": {
+      "vram_mb": 245.01171875,
+      "ram_mb": 1710.2890625,
+      "ram_soukroma_mb": 3296.640625
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 22.008269500001916,
+       "vram_spicka_mb": 2451.01171875,
+       "ram_spicka_mb": 3133.2578125,
+       "ram_soukroma_spicka_mb": 5023.66796875,
+       "cpu_prumer": 12.6580480181844,
+       "cpu_spicka": 27.259684361549496,
+       "cpu_procesu": 8.746712230145276,
+       "gpu_prumer": 36.77386934673367,
+       "gpu_spicka": 96,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 71.43902512562813,
+       "prikon_spicka_w": 128.186,
+       "teplota_max_c": 60
+      },
+      "uvolneni": {
+       "s": 0.07877949999237899,
+       "vram_spicka_mb": 2161.01171875,
+       "ram_spicka_mb": 1710.2890625,
+       "ram_soukroma_spicka_mb": 4975.8828125,
+       "cpu_prumer": 5.737704918032787,
+       "cpu_spicka": 5.737704918032787,
+       "cpu_procesu": 5.950152007125536,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 58.89566666666667,
+       "prikon_spicka_w": 65.182,
+       "teplota_max_c": 46
+      }
+     }
+    },
+    {
+     "faze": "cely",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.30859375,
+      "ram_soukroma_mb": 34.2578125
+     },
+     "po": {
+      "vram_mb": 2161.01171875,
+      "ram_mb": 1708.2734375,
+      "ram_soukroma_mb": 4997.82421875
+     },
+     "po_uvolneni": {
+      "vram_mb": 245.01171875,
+      "ram_mb": 1708.296875,
+      "ram_soukroma_mb": 3293.92578125
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 21.513290499991854,
+       "vram_spicka_mb": 2419.01171875,
+       "ram_spicka_mb": 3184.66015625,
+       "ram_soukroma_spicka_mb": 5009.3828125,
+       "cpu_prumer": 12.347788157464286,
+       "cpu_spicka": 25.891472868217054,
+       "cpu_procesu": 8.675596371464918,
+       "gpu_prumer": 37.538860103626945,
+       "gpu_spicka": 100,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 71.80430569948186,
+       "prikon_spicka_w": 113.609,
+       "teplota_max_c": 59
+      },
+      "uvolneni": {
+       "s": 0.08124379999935627,
+       "vram_spicka_mb": 2161.01171875,
+       "ram_spicka_mb": 1708.296875,
+       "ram_soukroma_spicka_mb": 4973.15625,
+       "cpu_prumer": 8.130081300813009,
+       "cpu_spicka": 8.130081300813009,
+       "cpu_procesu": 5.769671039558885,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 53.47266666666667,
+       "prikon_spicka_w": 68.202,
+       "teplota_max_c": 45
+      }
+     }
+    }
+   ],
+   "cely:turbo": [
+    {
+     "faze": "cely:turbo",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.22265625,
+      "ram_soukroma_mb": 34.15625
+     },
+     "po": {
+      "vram_mb": 2051.01171875,
+      "ram_mb": 1708.90625,
+      "ram_soukroma_mb": 4886.49609375
+     },
+     "po_uvolneni": {
+      "vram_mb": 245.01171875,
+      "ram_mb": 1708.9296875,
+      "ram_soukroma_mb": 3299.9296875
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 12.423477699994692,
+       "vram_spicka_mb": 2051.01171875,
+       "ram_spicka_mb": 2655.83984375,
+       "ram_soukroma_spicka_mb": 4925.83984375,
+       "cpu_prumer": 12.044025157232705,
+       "cpu_spicka": 22.436849925705793,
+       "cpu_procesu": 8.722145088250635,
+       "gpu_prumer": 19.38738738738739,
+       "gpu_spicka": 80,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 54.474495495495496,
+       "prikon_spicka_w": 113.623,
+       "teplota_max_c": 58
+      },
+      "uvolneni": {
+       "s": 0.07987290000892244,
+       "vram_spicka_mb": 2051.01171875,
+       "ram_spicka_mb": 1708.9296875,
+       "ram_soukroma_spicka_mb": 4860.953125,
+       "cpu_prumer": 6.25,
+       "cpu_spicka": 6.25,
+       "cpu_procesu": 4.890582412262032,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 55.051500000000004,
+       "prikon_spicka_w": 64.319,
+       "teplota_max_c": 44
+      }
+     }
+    },
+    {
+     "faze": "cely:turbo",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.1171875,
+      "ram_soukroma_mb": 34.10546875
+     },
+     "po": {
+      "vram_mb": 2051.01171875,
+      "ram_mb": 1707.951171875,
+      "ram_soukroma_mb": 4885.53515625
+     },
+     "po_uvolneni": {
+      "vram_mb": 245.01171875,
+      "ram_mb": 1707.9765625,
+      "ram_soukroma_mb": 3300.6015625
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 12.222935200014035,
+       "vram_spicka_mb": 2051.01171875,
+       "ram_spicka_mb": 2649.41796875,
+       "ram_soukroma_spicka_mb": 4925.59375,
+       "cpu_prumer": 12.211642916480287,
+       "cpu_spicka": 24.048706240487064,
+       "cpu_procesu": 8.903599930716727,
+       "gpu_prumer": 23.663636363636364,
+       "gpu_spicka": 100,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 54.142599999999995,
+       "prikon_spicka_w": 110.753,
+       "teplota_max_c": 55
+      },
+      "uvolneni": {
+       "s": 0.07913160001044162,
+       "vram_spicka_mb": 2051.01171875,
+       "ram_spicka_mb": 1707.9765625,
+       "ram_soukroma_spicka_mb": 4861.6171875,
+       "cpu_prumer": 5.217391304347826,
+       "cpu_spicka": 5.217391304347826,
+       "cpu_procesu": 4.936397089765101,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 47.463,
+       "prikon_spicka_w": 47.463,
+       "teplota_max_c": 41
+      }
+     }
+    }
+   ],
+   "cely:medium": [
+    {
+     "faze": "cely:medium",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.26171875,
+      "ram_soukroma_mb": 34.22265625
+     },
+     "po": {
+      "vram_mb": 2285.01171875,
+      "ram_mb": 1711.865234375,
+      "ram_soukroma_mb": 5121.09375
+     },
+     "po_uvolneni": {
+      "vram_mb": 247.01171875,
+      "ram_mb": 1711.890625,
+      "ram_soukroma_mb": 3258.97265625
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 16.617372299995623,
+       "vram_spicka_mb": 2285.01171875,
+       "ram_spicka_mb": 2650.4609375,
+       "ram_soukroma_spicka_mb": 5132.65234375,
+       "cpu_prumer": 12.979752900831494,
+       "cpu_spicka": 23.28767123287671,
+       "cpu_procesu": 8.739912206217962,
+       "gpu_prumer": 32.50666666666667,
+       "gpu_spicka": 88,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 62.77051333333333,
+       "prikon_spicka_w": 108.456,
+       "teplota_max_c": 56
+      },
+      "uvolneni": {
+       "s": 0.08053110000037123,
+       "vram_spicka_mb": 2285.01171875,
+       "ram_spicka_mb": 1711.890625,
+       "ram_soukroma_spicka_mb": 5102.55859375,
+       "cpu_prumer": 6.25,
+       "cpu_spicka": 6.25,
+       "cpu_procesu": 4.8506105094578285,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 66.315,
+       "prikon_spicka_w": 66.315,
+       "teplota_max_c": 43
+      }
+     }
+    },
+    {
+     "faze": "cely:medium",
+     "zaklad": {
+      "vram_mb": 1518.83984375,
+      "ram_mb": 43.3125,
+      "ram_soukroma_mb": 34.3046875
+     },
+     "po": {
+      "vram_mb": 2285.01171875,
+      "ram_mb": 1711.2578125,
+      "ram_soukroma_mb": 5121.58203125
+     },
+     "po_uvolneni": {
+      "vram_mb": 247.01171875,
+      "ram_mb": 1711.28515625,
+      "ram_soukroma_mb": 3257.99609375
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 16.21759210000164,
+       "vram_spicka_mb": 2285.01171875,
+       "ram_spicka_mb": 2649.55859375,
+       "ram_soukroma_spicka_mb": 5133.140625,
+       "cpu_prumer": 12.995764343473239,
+       "cpu_spicka": 23.988005997001498,
+       "cpu_procesu": 8.815658275187817,
+       "gpu_prumer": 33.23972602739726,
+       "gpu_spicka": 76,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 62.834917808219174,
+       "prikon_spicka_w": 101.684,
+       "teplota_max_c": 57
+      },
+      "uvolneni": {
+       "s": 0.08170219999738038,
+       "vram_spicka_mb": 2285.01171875,
+       "ram_spicka_mb": 1711.28515625,
+       "ram_soukroma_spicka_mb": 5101.546875,
+       "cpu_prumer": 5.357142857142857,
+       "cpu_spicka": 5.357142857142857,
+       "cpu_procesu": 3.824866405188841,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 53.318999999999996,
+       "prikon_spicka_w": 58.548,
+       "teplota_max_c": 42
+      }
+     }
+    }
    ]
   }
- }
+ },
+ "datum_doplneni": "2026-11-28"
 }

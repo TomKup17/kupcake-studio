@@ -23,7 +23,7 @@ import zarovnani  # noqa: E402
 from _zaklad import KOREN  # noqa: E402
 
 KLICE = ("pamet.nastaveni", "zatez.gpu.uvolni", "zatez.gpu.drzi", "zatez.cpu.uvolni", "zatez.cpu.drzi",
-         "exportpanel.zatez.cpu")
+         "exportpanel.zatez.cpu", "zatez.prvni_po_startu")
 
 
 class Model:
@@ -103,6 +103,41 @@ class TestUvolneniPameti(unittest.TestCase):
             logging.getLogger("kupcake").disabled = False
 
 
+class TestPostupneUvolnovani(unittest.TestCase):
+    """prepis.prepis zahodí model každého kroku, jakmile dopracuje – Whisper není v paměti zároveň s časováním."""
+
+    def _prepis(self, uvolnovat, volna_vram):
+        from unittest import mock
+        stav = {}
+
+        def falesny_prepis(audio, zarizeni, cesta, jazyk, progress, compute=None):
+            prepis._modely["whisper"] = Model()
+            return {"slova": [{"text": "ahoj", "start": 0.0, "end": 0.5}], "useky": [(0.0, 0.5, [0])],
+                    "jazyk": "cs", "rozpoznano": False}
+
+        def falesne_zarovnani(slova, *a, **k):
+            stav["whisper_pri_casovani"] = bool(prepis._modely)
+            return slova
+        hw = hardware.Hardware(gpu="NVIDIA Test", vram_celkem=12, vram_volna=10, cuda=True, cpu="CPU", vlakna=8)
+        import model as modely
+        import numpy as np
+        with mock.patch.object(hardware, "zjisti", lambda: hw),                 mock.patch.object(hardware, "volna_vram_gb", lambda: volna_vram),                 mock.patch.object(modely, "je_pripraven", lambda k="large-v3": True),                 mock.patch.object(modely, "priprav_model", lambda *a, **k: "cesta"),                 mock.patch.object(prepis, "nacti_zvuk", lambda v: np.zeros(16000, dtype=np.float32)),                 mock.patch.object(prepis, "posun_zvuku", lambda v: 0.0),                 mock.patch.object(prepis, "_prepis", falesny_prepis),                 mock.patch.object(zarovnani, "ma_model", lambda j: True),                 mock.patch.object(zarovnani, "zarovnej", falesne_zarovnani):
+            vys = prepis.prepis("video.mp4", "cs", log=lambda t: None, uvolnovat=uvolnovat)
+        self.assertTrue(vys["zarovnano"])
+        prepis.uvolni_pamet()
+        zarovnani.nastav_zarizeni(None)
+        return stav["whisper_pri_casovani"]
+
+    def test_uvolnovani_zapnute(self):
+        self.assertFalse(self._prepis(True, 10.0))
+
+    def test_vypnute_drzi_model_kdyz_je_misto(self):
+        self.assertTrue(self._prepis(False, 10.0))
+
+    def test_vypnute_ale_malo_volne_vram(self):
+        self.assertFalse(self._prepis(False, hardware.ZAROVNANI_VRAM_GB - 0.1))
+
+
 class TestOdhad(unittest.TestCase):
     def test_nacteni_modelu_se_pocita_jen_kdyz_neni_v_pameti(self):
         for zarizeni, compute in (("cuda", "float16"), ("cpu", "int8")):
@@ -120,7 +155,7 @@ class TestOdhad(unittest.TestCase):
 
 class TestPrahy(unittest.TestCase):
     def test_float16_az_nad_zmerenou_spickou_celeho_prepisu(self):
-        """Celý přepis Nejpřesnější + přesné časování má změřenou špičku 6,1 GB VRAM (docs/MERENI_ZATEZE.md)."""
+        """S modely drženými v paměti zároveň má celý přepis Nejpřesnější změřenou špičku 6,1 GB VRAM."""
         def volba(volna):
             hw = hardware.Hardware(gpu="NVIDIA Test", vram_celkem=12, vram_volna=volna, cuda=True)
             return hardware.volba("large-v3", "auto", hw)
@@ -143,6 +178,27 @@ class TestUpozorneni(unittest.TestCase):
             bez_gpu = hardware.Hardware(cpu="Test CPU", vlakna=8)
             self.assertIn(i18n.t(f"zatez.cpu.{stav}"), dialogy.popis_prepisu("large-v3", 60, True, bez_gpu))
         dialogy.uloz_prepis("prepis/uvolnit_pamet", "true")
+
+    def test_prvni_prepis_po_startu_pocitace(self):
+        import sys
+        import time
+        from unittest import mock
+        hw = hardware.Hardware(cpu="Test CPU", vlakna=8)
+        veta = i18n.t("zatez.prvni_po_startu")
+        with mock.patch.dict(sys.modules), mock.patch.object(hardware, "start_pocitace", lambda: time.time() - 3600):
+            sys.modules.pop("torch", None)
+            i18n.nastaveni().remove("prepis/knihovny_nacteny")
+            self.assertTrue(dialogy.prvni_po_startu())
+            self.assertIn(veta, dialogy.popis_prepisu("large-v3", 60, True, hw))
+            self.assertNotIn(veta, dialogy.popis_prepisu("large-v3", 60, False, hw))  # bez časování není co načítat
+            dialogy.uloz_prepis("prepis/knihovny_nacteny", str(int(time.time()) - 7200))  # před startem počítače
+            self.assertTrue(dialogy.prvni_po_startu())
+            sys.modules["torch"] = object()
+            dialogy.zapis_nacteni_knihoven()  # načteno teď → od startu už ne poprvé
+            sys.modules.pop("torch")
+            self.assertFalse(dialogy.prvni_po_startu())
+            self.assertNotIn(veta, dialogy.popis_prepisu("large-v3", 60, True, hw))
+        self.assertGreater(time.time() - hardware.start_pocitace(), 0)
 
     def test_texty_ve_vsech_jazycich(self):
         for jazyk in ("cs", "sk", "en", "de", "es"):

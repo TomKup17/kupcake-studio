@@ -110,8 +110,8 @@ another video. Full tables, method and raw data (in Czech): [docs/MERENI_ZATEZE.
 | Transcription on the CPU (Most accurate) | CPU | CPU 96% on average, 99% peak; RAM 3.2 GB; graphics card nothing | 100 s + 5 s model loading |
 | Precise timing | graphics card, or CPU | card: 46% on average, 76% peak, VRAM 2.1 GB · CPU: 62% on average, RAM 2.3 GB | card 1 s, CPU 13 s; loading the model and PyTorch about 6 s |
 | Voice separation (Demucs) | graphics card and CPU | card: 64% on average, 92% peak, CPU 58%, VRAM 1.0 GB · CPU only: 62% on average, RAM 2.3 GB | card 3 s, CPU 49 s |
-| **Whole transcription** – Most accurate + precise timing (default) | as in the rows above | card: VRAM peak **6.1 GB**, up to 130 W, 55 °C · CPU: 84% on average, 97% peak, RAM 4.0 GB | card 19 s, CPU 2 min |
-| Whole transcription + voice separation | as in the rows above | card: VRAM 5.9 GB, RAM 4.5 GB, up to 154 W, 60 °C · CPU: 80% on average, RAM 5.3 GB | card 22 s, CPU 2 min 52 s |
+| **Whole transcription** – Most accurate + precise timing (default) | as in the rows above | card: VRAM peak **4.3 GB**, up to 143 W, 61 °C · CPU: 83% on average, 97% peak, RAM 3.1 GB | card 19 s, CPU 2 min 3 s |
+| Whole transcription + voice separation | as in the rows above | card: VRAM 4.3 GB, RAM 4.4 GB, up to 156 W, 69 °C · CPU: 79% on average, RAM 5.2 GB | card 22 s, CPU 2 min 52 s |
 | H.264 / H.265 export on the graphics card (NVENC) | the card's encoder, partly CPU | encoder 100%, the card's compute part 6–7%, up to 58 W; CPU 16–19% (reading the video and subtitles); VRAM 0.3 GB | 20 s / 16 s |
 | H.264 export on the CPU (x264) | CPU | 93% on average, 99% peak; RAM 1.3 GB | 41 s |
 | H.265 export on the CPU (x265) | CPU | 68% on average, 86% peak; RAM 1.0 GB | 1 min 48 s |
@@ -131,8 +131,11 @@ the computer alone, without the app, was at 7–9% during the measurement (graph
 | Voice separation (Demucs) | 1.0 GB | – | 2.3 GB | 0.08 GB |
 
 A model is loaded onto the graphics card through RAM, so RAM jumps to 3.1 GB (Most accurate) even when
-transcribing on the card. During a whole transcription the models are in memory at the same time – hence the
-6.1 GB VRAM peak. Precise-timing models for languages other than Czech have not been measured; judging by file
+transcribing on the card. During a whole transcription the app drops each step's model as soon as it is done
+(voice separation → transcription → timing), so the models are not in memory at the same time and the peak is
+set by the largest one: 4.3 GB VRAM for Most accurate, 2.4 GB for Fast, 2.3 GB for Economical. With freeing
+turned off (see below) they stay together: 6.1 GB. Repeated measurements of the same thing differ by up to
+0.2 GB. Precise-timing models for languages other than Czech have not been measured; judging by file
 size (0.4–1.3 GB) similar values can be expected – that is an estimate.
 
 **How the app chooses the computation** (`hardware.py`, by free VRAM before transcription):
@@ -142,18 +145,19 @@ size (0.4–1.3 GB) similar values can be expected – that is an estimate.
 | Most accurate | 6.5 GB of free VRAM or more | 4–6.5 GB | less than 4 GB, or no NVIDIA card |
 | Fast, Economical | 3.5 GB or more | 2.5–3.5 GB | less than 2.5 GB, or no NVIDIA card |
 
-The 6.5 GB threshold for Most accurate covers the whole transcription including precise timing (measured peak
-6.1 GB) plus a margin. The other thresholds cover only the transcription model: precise timing needs another
-2.1 GB, so at the lower end of a band it may not fit (for example Fast with timing adds up to 4.5 GB) – the app
-then computes it on the CPU. If the graphics card runs out of memory during transcription, it finishes on the
-CPU and the app tells you.
+All thresholds are above the measured peak of a whole transcription with precise timing: Most accurate 4.3 GB
+(float16) and 2.5 GB (int8_float16), Fast 2.4 and 2.1 GB, Economical 2.3 and 2.3 GB. The 6.5 GB threshold for
+Most accurate also covers freeing turned off, when the models are in memory together (6.1 GB). If, with freeing
+off, the timing would not fit on the card (less than 2.5 GB free), the app drops the transcription model before
+timing anyway. If the graphics card runs out of memory during transcription, it finishes on the CPU and the app
+tells you.
 
 **What stays in memory after transcription.** By default (Settings → **Free graphics card memory after
 transcription**, on) the app drops the models after transcription – also after an error or a cancel. Measured:
-of 6.1 GB VRAM everything is returned except 0.2–0.3 GB; that rest is the CUDA working context, which the
+of 4.3 GB VRAM everything is returned except 0.2–0.3 GB; that rest is the CUDA working context, which the
 graphics card keeps until you close the app. With the option off, 6.1 GB VRAM stays occupied until you close
 the app (the next transcription then does not have to load the models and starts about 4 s sooner). RAM is not
-fully returned even with freeing: the measuring process held 1.7–2.1 GB after transcription (1.2–2.3 GB after
+fully returned even with freeing: the measuring process held 1.7–2.1 GB after transcription (1.2–2.4 GB after
 transcription on the CPU) until it ended – PyTorch and CTranslate2 keep part of the memory.
 
 **Disk.** The app takes 7.1 GB, models as in the table above. While working the app writes only small
@@ -171,8 +175,13 @@ per minute). An export can be large: ProRes from a three-minute 1080p video is 4
 - when idle it does not load the graphics card or CPU; it loads the transcription libraries right after start
   (RAM only) and the models only when transcribing.
 
+**The first transcription after turning the computer on takes longer.** Libraries and models are read from
+disk for the first time. In the first measurement, loading the PyTorch library before timing took 42.9 s instead
+of the usual 4.6 s – measured once; it will differ on another disk. The time estimate in the app does not
+include this; the transcription dialog warns about it in that case.
+
 **What is normal during transcription and export:** louder fans, higher temperature and power draw (the
-graphics card reached at most 63 °C and 154 W in the measurement), faster battery drain on a laptop and slower
+graphics card reached at most 70 °C and 156 W in the measurement), faster battery drain on a laptop and slower
 other programs – mainly games and other apps that want the same graphics card or CPU. Battery consumption, CPU
 temperature and power, and behaviour on laptops have **not been measured**. The computation loads the
 components the same way a game or a render does; their cooling and protection are managed by the computer, not
@@ -180,9 +189,10 @@ by the app.
 
 **How to reduce the load:**
 
-- **Fast** accuracy – 2.4 GB VRAM instead of 4.5 GB and a third of the time (3.6 s instead of 10 s),
-- turn off **precise timing** (2.1 GB VRAM less) and **voice separation** (1.0 GB VRAM less, 49 s shorter on
-  the CPU),
+- **Fast** accuracy – 2.4 GB VRAM instead of 4.3 GB and a third of the transcription time (3.6 s instead of
+  10 s),
+- turn off **precise timing** and **voice separation** – shorter work (13 s and 49 s less on the CPU); it does
+  not lower the VRAM peak for Most accurate, which is set by the transcription model,
 - keep **Free graphics card memory after transcription** on,
 - export with **Graphics card (NVENC)** – CPU 16–19% instead of 93%; ProRes and H.265 on the CPU are the most
   demanding,

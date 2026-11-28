@@ -492,6 +492,7 @@
   "zatez.gpu.drzi": "Transcription puts a heavy load on the graphics card (close to full at peaks); the models stay in its memory until you close the app.",
   "zatez.cpu.uvolni": "The CPU will run at close to full load; the models are freed from memory after transcription.",
   "zatez.cpu.drzi": "The CPU will run at close to full load; the models stay in memory until you close the app.",
+  "zatez.prvni_po_startu": "The first transcription after turning the computer on may take longer than the estimate (38 s longer when measured) – the libraries are loaded from disk.",
   "akce.zpetna_vazba": "Report a bug / Feedback…",
   "aktualizace.nadpis": "kupcake.studio {verze} is available",
   "aktualizace.text": "A new version is ready to download.",

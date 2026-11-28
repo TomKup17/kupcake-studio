@@ -492,6 +492,7 @@
   "zatez.gpu.drzi": "Přepis grafickou kartu výrazně vytíží (ve špičkách skoro naplno), modely zůstanou v její paměti do zavření aplikace.",
   "zatez.cpu.uvolni": "Procesor poběží skoro naplno, modely se po přepisu z paměti uvolní.",
   "zatez.cpu.drzi": "Procesor poběží skoro naplno, modely zůstanou v paměti do zavření aplikace.",
+  "zatez.prvni_po_startu": "První přepis po zapnutí počítače může trvat déle, než říká odhad (při měření o 38 s) – knihovny se načítají z disku.",
   "akce.zpetna_vazba": "Nahlásit chybu / Zpětná vazba…",
   "aktualizace.nadpis": "Je k dispozici kupcake.studio {verze}",
   "aktualizace.text": "Nová verze je připravená ke stažení.",

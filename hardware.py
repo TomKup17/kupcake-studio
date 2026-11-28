@@ -15,9 +15,13 @@ import ctypes
 import os
 from dataclasses import dataclass
 
-# model → (min. volná VRAM pro float16, min. pro int8_float16) v GB. large-v3 float16: celý přepis s přesným
-# časováním má změřenou špičku 6,1 GB (docs/MERENI_ZATEZE.md), proto práh 6,5 GB – s rezervou nad ní.
+# model → (min. volná VRAM pro float16, min. pro int8_float16) v GB. Změřené špičky celého přepisu s přesným
+# časováním (docs/MERENI_ZATEZE.md): large-v3 4,3 / 2,5 GB, turbo 2,4 / 2,1 GB, medium 2,3 / 2,3 GB; s modely
+# drženými v paměti zároveň (vypnuté uvolňování) large-v3 float16 6,1 GB – proto práh 6,5 GB.
 PRAHY = {"large-v3": (6.5, 4.0), "turbo": (3.5, 2.5), "medium": (3.5, 2.5)}
+# tolik volné VRAM potřebuje přesné časování (změřená špička 2,1 GB + rezerva); když tolik volné není a model
+# přepisu má zůstat v paměti, prepis.py ho před časováním přece jen zahodí
+ZAROVNANI_VRAM_GB = 2.5
 # rychlost přepisu jako násobek reálného času – změřeno na RTX 4070 SUPER a i7-12700KF (20 vláken),
 # 60 s souvislé řeči (150 slov), beam 5; na jiném hardwaru jen odhad (procesor se škáluje podle vláken)
 RYCHLOST = {
@@ -78,6 +82,22 @@ def _nvml():
             nvml.nvmlShutdown()
     except (OSError, AttributeError):
         return None
+
+
+def start_pocitace():
+    """Kdy naposledy nastartoval Windows (čas jako time.time())."""
+    import time
+    tiky = ctypes.windll.kernel32.GetTickCount64
+    tiky.restype = ctypes.c_ulonglong
+    return time.time() - tiky() / 1000
+
+
+def volna_vram_gb():
+    """Právě volná paměť grafické karty v GB, nebo None (bez NVIDIA / vynucený procesor)."""
+    if vynuceny_procesor():
+        return None
+    gpu = _nvml()
+    return gpu[2] if gpu else None
 
 
 def _cpu():

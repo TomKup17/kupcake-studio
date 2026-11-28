@@ -97,18 +97,23 @@ def uvolni_pamet():
     výběr“ (Nastavení → Uvolnit paměť grafické karty po přepisu); další přepis pak modely načte znovu.
     Nevrátí se jen pracovní kontext CUDA – ten grafická karta drží, dokud aplikace běží (změřené hodnoty:
     docs/MERENI_ZATEZE.md). Volat až po skončení práce, mimo zpracování výjimky – jinak modely drží její zásobník."""
-    import gc
     bylo = bool(_modely)
     _modely.clear()
     for jmeno in ("zarovnani", "hlas"):
         modul = sys.modules.get(jmeno)
         if modul is not None:
             bylo = modul.uvolni() or bylo
+    _vrat_pamet()
+    return bylo
+
+
+def _vrat_pamet():
+    """Po zahození modelu: úklid Pythonu a vrácení paměti grafické karty, kterou si PyTorch nechává v zásobě."""
+    import gc
     gc.collect()
     torch = sys.modules.get("torch")  # jen když už je načtený – kvůli úklidu se PyTorch nenačítá
     if torch is not None and torch.cuda.is_available():
         torch.cuda.empty_cache()
-    return bylo
 
 
 def _je_nedostatek_pameti(chyba):
@@ -139,13 +144,16 @@ def _prepis(audio, zarizeni, cesta, jazyk, progress, compute=None):
 
 
 def prepis(video, jazyk=None, progress=lambda p, faze=None: None, log=_log, presne=True, oddelit_hlas=False,
-           model="large-v3", rezim="auto"):
+           model="large-v3", rezim="auto", uvolnovat=True):
     """Vrátí {"slova": [{text, start, end}], "jazyk": kód, "rozpoznano": bool, "zarovnano": bool,
     "audio": zvuk 16 kHz pro pozdější „Znovu zarovnat výběr“, "zarizeni": popis, "varovani": text|None}.
     jazyk=None = automaticky rozpoznat. model = přesnost přepisu (model.MODELY), rezim = "auto" / "cpu".
     Zařízení a přesnost výpočtu vybere hardware.volba(); když GPU dojde paměť (nebo CUDA selže),
     přepis pokračuje na procesoru a výsledek nese srozumitelné upozornění.
     presne = přesné časování (forced alignment, pomalejší); oddelit_hlas = Demucs před přepisem.
+    uvolnovat = model každého kroku zahodit hned, jak dopracuje (Demucs před přepisem, Whisper před časováním),
+    takže modely nejsou v paměti zároveň – nižší špička VRAM i RAM. False = modely držet pro další přepis;
+    Whisper se pak před časováním zahodí, jen když by se časování na grafickou kartu nevešlo.
     progress(podíl, fáze) hlásí celkový průběh po fázích (prubeh.Faze); vyhozené Zruseno práci ukončí."""
     import hardware
     import zarovnani
@@ -172,6 +180,10 @@ def prepis(video, jazyk=None, progress=lambda p, faze=None: None, log=_log, pres
             audio = oddel_hlas(video, SAMPLE_RATE, log, p_audio)
         except Odmitnuto as e:  # model Demucs nestahovat → přepis bez oddělení hlasu
             log(str(e))
+        if uvolnovat:  # Demucs už v tomhle přepisu potřeba není
+            import hlas
+            hlas.uvolni()
+            _vrat_pamet()
     if audio is None:
         audio = nacti_zvuk(video)
     audio = normalizuj(audio)
@@ -201,6 +213,10 @@ def prepis(video, jazyk=None, progress=lambda p, faze=None: None, log=_log, pres
         # jazyk bez vlastního modelu a MMS není zapnutý – není to chyba, zůstanou časy z Whisperu
         log(t("log.zarovnani_bez_modelu", jazyk=vys["jazyk"]))
     elif presne and vys["slova"]:
+        volna = hardware.volna_vram_gb() if zarizeni == "cuda" else None
+        if uvolnovat or (volna is not None and volna < hardware.ZAROVNANI_VRAM_GB):
+            _modely.clear()  # Whisper má hotovo – místo pro model časování
+            _vrat_pamet()
         try:
             log(t("log.zarovnani"))
             zarovnani.zarovnej(vys["slova"], vys["useky"], audio, vys["jazyk"], log, faze.zacni("zarovnani"),

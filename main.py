@@ -130,7 +130,8 @@ class Uloha(QThread):
 def uvolni_po_praci():
     """Po přepisu a po „Znovu zarovnat výběr“ (i po chybě a zrušení): zahodí modely z paměti, je-li zapnuté
     Nastavení → Uvolnit paměť grafické karty po přepisu. Vypnuté = modely zůstanou načtené do zavření aplikace."""
-    from dialogy import uvolnit_pamet
+    from dialogy import uvolnit_pamet, zapis_nacteni_knihoven
+    zapis_nacteni_knihoven()
     if uvolnit_pamet():
         from prepis import uvolni_pamet
         if uvolni_pamet():
@@ -1606,11 +1607,13 @@ class Okno(QMainWindow):
         from dialogy import moznosti_prepisu, presnost_prepisu, rezim_prepisu
         presne, oddelit_hlas = moznosti_prepisu()
         model_prepisu, rezim = presnost_prepisu(), rezim_prepisu()
+        from dialogy import uvolnit_pamet
+        uvolnovat = uvolnit_pamet()
 
         def prace(progress, log):
             from prepis import prepis
             return prepis(video, jazyk_reci, progress, log, presne=presne, oddelit_hlas=oddelit_hlas,
-                          model=model_prepisu, rezim=rezim)
+                          model=model_prepisu, rezim=rezim, uvolnovat=uvolnovat)
 
         self.spust(prace, self.prepis_hotov, "prepis", prekryti=True, zruseno=self.prepis_zrusen,
                    nakonec=uvolni_po_praci)
