@@ -1,5 +1,14 @@
 # Změny
 
+## Neuvydáno – změny po 1.0.0-beta.5
+
+### Okno jde během přepisu a exportu ovládat
+- Dosud překrytí s průběhem zamklo celé okno: nešlo minimalizovat, přesunout ani zavřít křížkem. Teď zůstává
+  záhlaví okna volné – okno jde minimalizovat (práce běží dál, průběh je na hlavním panelu), přesouvat, měnit
+  jeho velikost a zavřít křížkem (po dotazu se práce zruší a aplikace skončí). Editor zůstává po dobu práce zamčený.
+- Oprava: Alt+F4 překrytí jen skrylo – práce běžela dál a editor se odemkl. Teď se chová jako křížek.
+- Esc zruší práci (po dotazu), i když má fokus hlavní okno.
+
 ## 1.0.0-beta.5 – 2026-11-28
 
 ### Zavírání okna během práce

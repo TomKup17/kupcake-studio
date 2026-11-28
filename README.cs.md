@@ -164,8 +164,9 @@ ProRes z tříminutového videa 1080p má 4,6 GB.
   náhledu přehrávač (mpv) dočasně brání uspání počítače a zhasnutí obrazovky; s pauzou to skončí,
 - nespouští se po startu Windows – instalátor nepřidává položku Po spuštění, službu ani naplánovanou úlohu
   (jen zástupce, volitelně položku v nabídce pravého tlačítka a příponu `.kupcake`),
-- po zavření okna nic neběží na pozadí – žádná ikona v oznamovací oblasti, žádný pomocný proces; zavření okna
-  během přepisu nebo exportu se nejdřív zeptá a pak práci zruší,
+- po zavření okna nic neběží na pozadí – žádná ikona v oznamovací oblasti, žádný pomocný proces; během
+  přepisu a exportu jde okno minimalizovat a práce běží dál (průběh je vidět na hlavním panelu); práci zruší
+  tlačítko Zrušit nebo Esc, křížek nebo Alt+F4 po dotazu práci zruší a aplikaci zavře,
 - v klidu grafickou kartu ani procesor nevytěžuje; knihovny přepisu načte hned po spuštění (jen RAM), modely
   až při přepisu.
 

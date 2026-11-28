@@ -3,8 +3,10 @@
 """Velká překryvná obrazovka zpracování: cupcake se plní zdola nahoru podle skutečného průběhu.
 
 Překrytí je samostatné průhledné okno nad hlavním oknem (ne jen widget uvnitř): přehrávač mpv kreslí do
-nativního okna, přes které by běžný widget nebyl vidět. Okno je modální pro celou aplikaci, takže blokuje
-klikání i klávesové zkratky, a drží se velikosti a polohy hlavního okna.
+nativního okna, přes které by běžný widget nebyl vidět. Drží se velikosti a polohy obsahu hlavního okna;
+záhlaví okna nechává volné, takže okno jde během práce minimalizovat, přesouvat i zavřít křížkem (po dotazu).
+Modální není – klikání a klávesy do zbytku aplikace (editor, zkratky, samostatná okna sekcí) po dobu
+zpracování zahazuje filtr událostí; dialogy (dotazy, souhlas se stažením) fungují normálně.
 
 Průběh: nastav_prubeh(p) nastaví cíl (nikdy necouvne), zobrazená náplň se k němu plynule blíží (60 fps).
 Konec: dokonci() – náplň dojede na 100 %, dopadne třešnička s odskokem, probliknou jiskřičky a překrytí se
@@ -17,7 +19,7 @@ import numpy as np
 
 from PySide6.QtCore import QEasingCurve, QElapsedTimer, QEvent, QPointF, QPropertyAnimation, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QFontMetricsF, QImage, QPainter, QPainterPath, QPixmap, QRadialGradient
-from PySide6.QtWidgets import QMessageBox, QPushButton, QWidget
+from PySide6.QtWidgets import QApplication, QMessageBox, QPushButton, QWidget
 
 import kupcake
 import theme
@@ -28,14 +30,19 @@ JISKRY_S = 0.55     # jiskřičky po dopadu
 ROZPLYNUTI_MS = 400
 
 
+VSTUP = frozenset((QEvent.MouseButtonPress, QEvent.MouseButtonRelease, QEvent.MouseButtonDblClick, QEvent.Wheel,
+                   QEvent.KeyPress, QEvent.KeyRelease, QEvent.Shortcut, QEvent.ShortcutOverride, QEvent.ContextMenu,
+                   QEvent.DragEnter, QEvent.Drop))
+
+
 class Prekryti(QWidget):
     zrusit = Signal()
 
     def __init__(self, okno):
         super().__init__(okno, Qt.Tool | Qt.FramelessWindowHint)
         self.okno = okno
+        self._hlida = False
         self.setAttribute(Qt.WA_TranslucentBackground)
-        self.setWindowModality(Qt.ApplicationModal)
         self.setFocusPolicy(Qt.StrongFocus)
         okno.installEventFilter(self)
         self.btn = QPushButton(self)
@@ -74,6 +81,7 @@ class Prekryti(QWidget):
         self.rozplynuti.stop()
         self.setWindowOpacity(1.0)
         self._prizpusob()
+        self._hlidej_vstup(True)
         self.show()
         self.raise_()
         self.activateWindow()
@@ -106,6 +114,7 @@ class Prekryti(QWidget):
         """Okamžitě (chyba, zrušení)."""
         self.casovac.stop()
         self.rozplynuti.stop()
+        self._hlidej_vstup(False)
         self.hide()
         self.panel.skryj(self.okno)
 
@@ -161,6 +170,7 @@ class Prekryti(QWidget):
 
     def _skryto(self):
         self.casovac.stop()
+        self._hlidej_vstup(False)
         self.hide()
         self.setWindowOpacity(1.0)
         self.panel.skryj(self.okno)
@@ -170,9 +180,28 @@ class Prekryti(QWidget):
 
     # ---------- poloha ----------
     def eventFilter(self, obj, e):
-        if obj is self.okno and e.type() in (QEvent.Move, QEvent.Resize, QEvent.WindowStateChange) and self.isVisible():
+        typ = e.type()
+        if obj is self.okno and typ in (QEvent.Move, QEvent.Resize, QEvent.WindowStateChange) and self.isVisible():
             self._prizpusob()
-        return False
+        return self._hlida and typ in VSTUP and self._zahodit(obj, e)
+
+    def _hlidej_vstup(self, ano):
+        """Po dobu zpracování: vstup do zbytku aplikace se zahazuje (místo modálního okna, které by zamklo i záhlaví)."""
+        if ano != self._hlida:
+            self._hlida = ano
+            app = QApplication.instance()
+            (app.installEventFilter if ano else app.removeEventFilter)(self)
+
+    def _zahodit(self, obj, e):
+        if QApplication.activeModalWidget() is not None:  # dotaz, souhlas se stažením – ty se ovládat musí
+            return False
+        if not isinstance(obj, QWidget):
+            return e.type() == QEvent.Shortcut  # zkratky akcí hlavního okna
+        if obj.window() is self:
+            return False
+        if e.type() == QEvent.KeyPress and e.key() == Qt.Key_Escape and not e.isAutoRepeat():
+            self._potvrd_zruseni()  # Esc funguje, i když má fokus hlavní okno
+        return True
 
     def _prizpusob(self):
         self.setGeometry(self.okno.geometry())
@@ -291,6 +320,14 @@ class Prekryti(QWidget):
         p.setPen(QColor(theme.TEXT_2))
         p.drawText(QRectF(0, y, self.width(), 20), Qt.AlignCenter, self._text_zbyva())
         p.end()
+
+    def closeEvent(self, e):
+        """Alt+F4 na překrytí = jako křížek hlavního okna: zavřít celou aplikaci (dotaz položí okno). Samotné
+        překrytí se během práce zavřít nesmí – práce by běžela dál pod odemčeným editorem."""
+        if self.okno._zavira_se or self.okno.close():
+            e.accept()
+        else:
+            e.ignore()
 
     def keyPressEvent(self, e):
         if e.key() == Qt.Key_Escape:

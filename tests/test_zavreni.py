@@ -12,13 +12,14 @@ from pathlib import Path
 from unittest import mock
 
 from PySide6.QtGui import QCloseEvent  # noqa: E402
-from PySide6.QtWidgets import QApplication, QMessageBox  # noqa: E402
+from PySide6.QtWidgets import QApplication, QMessageBox, QWidget  # noqa: E402
 
 app = QApplication.instance() or QApplication([])
 
 import export  # noqa: E402
 import logy  # noqa: E402
 import main  # noqa: E402
+import prekryti  # noqa: E402
 import projekt  # noqa: E402
 from prubeh import Zruseno  # noqa: E402
 
@@ -129,6 +130,67 @@ class TestZavreni(unittest.TestCase):
         kod = subprocess.run([sys.executable, "-c", "import main; main.ukonci_proces(); raise SystemExit(5)"],
                              cwd=_zaklad.KOREN, timeout=60).returncode
         self.assertEqual(kod, 0)
+
+
+class TestAltF4(unittest.TestCase):
+    """Alt+F4 při přepisu a exportu přijde překrytí, ne hlavnímu oknu."""
+
+    def _prekryti(self, zavrit):
+        class Hlavni(QWidget):
+            _zavira_se = False
+            volani = 0
+
+            def closeEvent(self, e):
+                self.volani += 1
+                e.setAccepted(zavrit)
+        okno = Hlavni()
+        okno.show()
+        p = prekryti.Prekryti(okno)
+        p.show()
+        self.addCleanup(p.hide)
+        self.addCleanup(okno.hide)
+        return okno, p
+
+    def test_odmitnute_zavreni_necha_prekryti(self):
+        okno, p = self._prekryti(False)
+        self.assertFalse(p.close())
+        self.assertEqual((okno.volani, p.isVisible()), (1, True))
+
+    def test_potvrzene_zavreni_zavre_okno(self):
+        okno, p = self._prekryti(True)
+        self.assertTrue(p.close())
+        self.assertEqual((okno.volani, okno.isVisible()), (1, False))
+
+    def test_okno_neni_zamcene_a_vstup_do_editoru_se_zahazuje(self):
+        from PySide6.QtCore import QEvent, Qt
+        from PySide6.QtGui import QKeyEvent
+        from PySide6.QtWidgets import QLineEdit
+        okno, p = self._prekryti(False)
+        pole = QLineEdit(okno)
+        pole.show()
+
+        def napis():
+            pole.clear()
+            for typ in (QEvent.KeyPress, QEvent.KeyRelease):
+                app.sendEvent(pole, QKeyEvent(typ, Qt.Key_A, Qt.NoModifier, "a"))
+            return pole.text()
+        self.assertEqual(napis(), "a")
+        p.spust()
+        self.assertEqual(p.windowModality(), Qt.NonModal)  # záhlaví okna (minimalizace, křížek) zůstává funkční
+        self.assertTrue(okno.isEnabled())
+        self.assertEqual(napis(), "")                       # editor je po dobu práce zamčený
+        with mock.patch.object(p, "_potvrd_zruseni") as zruseni:
+            app.sendEvent(pole, QKeyEvent(QEvent.KeyPress, Qt.Key_Escape, Qt.NoModifier))
+            app.sendEvent(p.btn, QKeyEvent(QEvent.KeyPress, Qt.Key_A, Qt.NoModifier, "a"))
+        zruseni.assert_called_once()
+        p.zavri()
+        self.assertEqual(napis(), "a")
+
+    def test_pri_zavirani_se_neptat_znovu(self):
+        okno, p = self._prekryti(False)
+        okno._zavira_se = True
+        self.assertTrue(p.close())
+        self.assertEqual(okno.volani, 0)
 
 
 class TestZrusenyExport(unittest.TestCase):
