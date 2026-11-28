@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Jediné místo s číslem verze (a datem sestavení) aplikace kupcake.studio – propisuje se do aplikace (O aplikaci), do KupcakeStudio.exe
 # (Vlastnosti → Podrobnosti) i do názvu instalátoru. Mění ho build.bat, ručně ho upravovat netřeba.
-VERZE = "1.0.0-beta.4"
+VERZE = "1.0.0-beta.5"
 DATUM = "2026-11-28"  # datum sestavení – build.bat ho zapíše spolu s verzí
 
 if __name__ == "__main__":

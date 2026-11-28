@@ -1,6 +1,6 @@
 # Změny
 
-## Neuvydáno – změny po 1.0.0-beta.4
+## 1.0.0-beta.5 – 2026-11-28
 
 ### Zavírání okna během práce
 - Oprava: zavření okna během přepisu shodilo aplikaci (0xC0000409), protože se zničilo ještě běžící vlákno. Okno
