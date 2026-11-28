@@ -82,7 +82,7 @@ to je funkce Windows, ne aplikace.
 | Systém | Windows 10 nebo 11, 64bit | Windows 11 |
 | Procesor | 4 jádra (x64) | 8 a více jader |
 | Paměť | 8 GB RAM | 16 GB RAM |
-| Grafická karta | – (přepis i export poběží na procesoru, výrazně pomaleji) | NVIDIA s 8 GB VRAM a víc, aktuální ovladač (CUDA 12) |
+| Grafická karta | – (přepis i export poběží na procesoru, výrazně pomaleji) | NVIDIA s 6 GB VRAM a víc, aktuální ovladač (CUDA 12) |
 | Místo na disku | aplikace asi 7 GB + model 1,5–3 GB | 15 GB volného místa (víc modelů, exporty) |
 | Internet | při instalaci malým instalátorem a při prvním přepisu (stažení modelu) | – |
 
@@ -136,14 +136,14 @@ jazyky než češtinu změřené nejsou; podle velikosti souborů (0,4–1,3 GB)
 
 | Přesnost | float16 | int8_float16 | procesor (int8) |
 |---|---|---|---|
-| Nejpřesnější | 6,5 GB volné VRAM a víc | 4–6,5 GB | méně než 4 GB, nebo bez karty NVIDIA |
+| Nejpřesnější | 6 GB volné VRAM a víc | 4–6 GB | méně než 4 GB, nebo bez karty NVIDIA |
 | Rychlá, Úsporná | 3,5 GB a víc | 2,5–3,5 GB | méně než 2,5 GB, nebo bez karty NVIDIA |
 
 Všechny prahy jsou nad změřenou špičkou celého přepisu s přesným časováním: Nejpřesnější 4,3 GB (float16)
-a 2,5 GB (int8_float16), Rychlá 2,4 a 2,1 GB, Úsporná 2,3 a 2,3 GB. Práh 6,5 GB pro Nejpřesnější pokrývá
-i vypnuté uvolňování, kdy jsou modely v paměti zároveň (6,1 GB). Kdyby se s vypnutým uvolňováním časování na
-kartu nevešlo (méně než 2,5 GB volných), aplikace model přepisu před časováním přece jen zahodí. Když grafické
-kartě dojde paměť při přepisu, doběhne na procesoru a aplikace to oznámí.
+a 2,5 GB (int8_float16), Rychlá 2,4 a 2,1 GB, Úsporná 2,3 a 2,3 GB. S vypnutým uvolňováním jsou modely
+v paměti zároveň (Nejpřesnější 6,1 GB, tedy těsně nad prahem 6 GB): když by se pak časování na kartu nevešlo
+(méně než 2,5 GB volných), aplikace model přepisu před časováním přece jen zahodí. Když grafické kartě dojde
+paměť při přepisu, doběhne na procesoru a aplikace to oznámí.
 
 **Co zůstane v paměti po přepisu.** Ve výchozím nastavení (Nastavení → **Uvolnit paměť grafické karty po
 přepisu**, zapnuto) aplikace po přepisu – i po chybě a po zrušení – modely zahodí. Změřeno: ze 4,3 GB VRAM se

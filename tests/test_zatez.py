@@ -154,14 +154,17 @@ class TestOdhad(unittest.TestCase):
 
 
 class TestPrahy(unittest.TestCase):
-    def test_float16_az_nad_zmerenou_spickou_celeho_prepisu(self):
-        """S modely drženými v paměti zároveň má celý přepis Nejpřesnější změřenou špičku 6,1 GB VRAM."""
+    def test_prahy_nad_zmerenou_spickou_celeho_prepisu(self):
+        """Změřené špičky celého přepisu s přesným časováním (docs/MERENI_ZATEZE.md), float16 / int8_float16."""
+        for model, spicky in (("large-v3", (4.3, 2.5)), ("turbo", (2.4, 2.1)), ("medium", (2.3, 2.3))):
+            for prah, spicka in zip(hardware.PRAHY[model], spicky):
+                self.assertGreater(prah, spicka, model)
+
         def volba(volna):
             hw = hardware.Hardware(gpu="NVIDIA Test", vram_celkem=12, vram_volna=volna, cuda=True)
             return hardware.volba("large-v3", "auto", hw)
-        self.assertGreater(hardware.PRAHY["large-v3"][0], 6.1)
-        self.assertEqual(volba(6.1), ("cuda", "int8_float16"))
-        self.assertEqual(volba(6.5), ("cuda", "float16"))
+        self.assertEqual(volba(6.0), ("cuda", "float16"))
+        self.assertEqual(volba(5.9), ("cuda", "int8_float16"))
         self.assertEqual(volba(4.0), ("cuda", "int8_float16"))
         self.assertEqual(volba(3.9), ("cpu", "int8"))
 

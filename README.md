@@ -87,7 +87,7 @@ runs – that's a Windows feature, not the app.
 | System | Windows 10 or 11, 64-bit | Windows 11 |
 | CPU | 4 cores (x64) | 8 or more cores |
 | Memory | 8 GB RAM | 16 GB RAM |
-| Graphics card | – (transcription and export run on the CPU, much slower) | NVIDIA with 8 GB VRAM or more, current driver (CUDA 12) |
+| Graphics card | – (transcription and export run on the CPU, much slower) | NVIDIA with 6 GB VRAM or more, current driver (CUDA 12) |
 | Disk space | app about 7 GB + model 1.5–3 GB | 15 GB free (more models, exports) |
 | Internet | for installing with the small installer and for the first transcription (model download) | – |
 
@@ -142,15 +142,14 @@ size (0.4–1.3 GB) similar values can be expected – that is an estimate.
 
 | Accuracy | float16 | int8_float16 | CPU (int8) |
 |---|---|---|---|
-| Most accurate | 6.5 GB of free VRAM or more | 4–6.5 GB | less than 4 GB, or no NVIDIA card |
+| Most accurate | 6 GB of free VRAM or more | 4–6 GB | less than 4 GB, or no NVIDIA card |
 | Fast, Economical | 3.5 GB or more | 2.5–3.5 GB | less than 2.5 GB, or no NVIDIA card |
 
 All thresholds are above the measured peak of a whole transcription with precise timing: Most accurate 4.3 GB
-(float16) and 2.5 GB (int8_float16), Fast 2.4 and 2.1 GB, Economical 2.3 and 2.3 GB. The 6.5 GB threshold for
-Most accurate also covers freeing turned off, when the models are in memory together (6.1 GB). If, with freeing
-off, the timing would not fit on the card (less than 2.5 GB free), the app drops the transcription model before
-timing anyway. If the graphics card runs out of memory during transcription, it finishes on the CPU and the app
-tells you.
+(float16) and 2.5 GB (int8_float16), Fast 2.4 and 2.1 GB, Economical 2.3 and 2.3 GB. With freeing turned off
+the models are in memory together (Most accurate 6.1 GB, just above the 6 GB threshold): if the timing would
+then not fit on the card (less than 2.5 GB free), the app drops the transcription model before timing anyway.
+If the graphics card runs out of memory during transcription, it finishes on the CPU and the app tells you.
 
 **What stays in memory after transcription.** By default (Settings → **Free graphics card memory after
 transcription**, on) the app drops the models after transcription – also after an error or a cancel. Measured:

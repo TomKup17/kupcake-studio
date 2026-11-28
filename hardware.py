@@ -5,7 +5,7 @@
 GPU: NVIDIA s CUDA – název a volná VRAM přes NVML (knihovna ovladače NVIDIA, bez načítání PyTorch),
 použitelnost CUDA podle CTranslate2. Procesor: název z registru Windows.
 
-Volba (Whisper large-v3): NVIDIA s ≥ 6,5 GB volné VRAM → float16, 4–6,5 GB → int8_float16, méně nebo bez
+Volba (Whisper large-v3): NVIDIA s ≥ 6 GB volné VRAM → float16, 4–6 GB → int8_float16, méně nebo bez
 NVIDIA → procesor (int8). Menší modely (turbo, medium) potřebují méně VRAM. Uživatel může výpočet vynutit
 na procesor (Nastavení → Přepis počítat na), pro testy i proměnnými prostředí:
   KUPCAKE_CPU=1        – jako by žádná NVIDIA GPU nebyla (přepis, zarovnání i export na procesoru),
@@ -16,9 +16,10 @@ import os
 from dataclasses import dataclass
 
 # model → (min. volná VRAM pro float16, min. pro int8_float16) v GB. Změřené špičky celého přepisu s přesným
-# časováním (docs/MERENI_ZATEZE.md): large-v3 4,3 / 2,5 GB, turbo 2,4 / 2,1 GB, medium 2,3 / 2,3 GB; s modely
-# drženými v paměti zároveň (vypnuté uvolňování) large-v3 float16 6,1 GB – proto práh 6,5 GB.
-PRAHY = {"large-v3": (6.5, 4.0), "turbo": (3.5, 2.5), "medium": (3.5, 2.5)}
+# časováním (docs/MERENI_ZATEZE.md): large-v3 4,3 / 2,5 GB, turbo 2,4 / 2,1 GB, medium 2,3 / 2,3 GB – všechny
+# prahy jsou nad nimi. S modely drženými v paměti zároveň (vypnuté uvolňování) má large-v3 float16 špičku 6,1 GB;
+# když by se pak časování nevešlo, prepis.py model přepisu před časováním zahodí (ZAROVNANI_VRAM_GB).
+PRAHY = {"large-v3": (6.0, 4.0), "turbo": (3.5, 2.5), "medium": (3.5, 2.5)}
 # tolik volné VRAM potřebuje přesné časování (změřená špička 2,1 GB + rezerva); když tolik volné není a model
 # přepisu má zůstat v paměti, prepis.py ho před časováním přece jen zahodí
 ZAROVNANI_VRAM_GB = 2.5

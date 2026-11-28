@@ -29,11 +29,9 @@
 - Vypnutá volba zachová dosavadní chování: modely zůstanou v paměti a další přepis začne asi o 4 s dřív.
 - Zapnutí volby uvolní i modely, které v paměti zůstaly z dřívějška.
 
-### Práh pro plnou přesnost výpočtu
-- Nejpřesnější přepis se ve float16 počítá až od **6,5 GB** volné VRAM (dřív 6 GB); mezi 4 a 6,5 GB se použije
-  úsporný výpočet int8_float16 (stejný model, 2,4 GB místo 4,5 GB). Důvod: s vypnutým uvolňováním má celý
-  přepis s přesným časováním změřenou špičku 6,1 GB.
-- Doporučená grafická karta v README je proto NVIDIA s 8 GB VRAM (dřív 6 GB).
+### Prahy volby výpočtu
+- Prahy se nemění (Nejpřesnější: float16 od 6 GB volné VRAM, int8_float16 od 4 GB). Díky postupnému uvolňování
+  modelů jsou všechny nad změřenou špičkou celého přepisu s přesným časováním (4,3 GB a 2,5 GB).
 
 ### Upozornění na zátěž v aplikaci
 - Dialog před přepisem říká jednou větou, co přepis vytíží (grafickou kartu, nebo procesor) a jestli modely po
