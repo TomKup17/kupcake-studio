@@ -89,6 +89,98 @@ to je funkce Windows, ne aplikace.
 Orientační rychlost přepisu (60 s souvislé řeči): RTX 4070 SUPER asi 5 s, procesor i7-12700KF asi 50 s
 (přesnost Nejpřesnější), s přesností Rychlá asi 1,5 s / 20 s.
 
+## Zátěž počítače
+
+Přepis a export jsou výpočetně náročné a počítač při nich pracuje naplno – to je účel, ne chyba. Tady je, co
+přesně aplikace zatěžuje a jak moc. Čísla jsou **změřená** 28. 11. 2026 skriptem `nastroje/zmer_zatez.py` na
+jednom počítači (RTX 4070 SUPER 12 GB, ovladač 621.40, i7-12700KF s 20 vlákny, 32 GB RAM, Windows 11) na videu
+1920×1080, 30 fps, 3 min 9 s. Na jiném počítači a s jiným videem budou jiná. Úplné tabulky, metoda a surová
+data: [docs/MERENI_ZATEZE.md](docs/MERENI_ZATEZE.md).
+
+| Činnost | Co zatěžuje | Jak moc | Jak dlouho (video 3 min 9 s) |
+|---|---|---|---|
+| Úpravy titulků, okno v klidu | skoro nic | procesor pod 1 %, RAM 0,35 GB, VRAM 0,2 GB (načtené video) | po dobu práce |
+| Přehrávání náhledu | grafická karta (mpv) | grafická karta průměrně 17 %, špička 66 %; procesor asi 1 %; RAM 0,4 GB | po dobu přehrávání |
+| Přepis na grafické kartě (Nejpřesnější) | grafická karta, částečně procesor | grafická karta průměrně 75 %, špička 97 %, příkon až 125 W; VRAM 4,5 GB; procesor 19 %; RAM špička 3,1 GB | 10 s + 3 s načtení modelu |
+| Přepis na procesoru (Nejpřesnější) | procesor | procesor průměrně 96 %, špička 99 %; RAM 3,2 GB; grafická karta nic | 100 s + 5 s načtení modelu |
+| Přesné časování | grafická karta, nebo procesor | karta: průměrně 46 %, špička 76 %, VRAM 2,1 GB · procesor: průměrně 62 %, RAM 2,3 GB | karta 1 s, procesor 13 s; načtení modelu a PyTorch asi 6 s |
+| Oddělení hlasu (Demucs) | grafická karta i procesor | karta: průměrně 64 %, špička 92 %, procesor 58 %, VRAM 1,0 GB · jen procesor: průměrně 62 %, RAM 2,3 GB | karta 3 s, procesor 49 s |
+| **Celý přepis** – Nejpřesnější + přesné časování (výchozí) | podle řádků výše | karta: VRAM špička **6,1 GB**, příkon až 130 W, 55 °C · procesor: průměrně 84 %, špička 97 %, RAM 4,0 GB | karta 19 s, procesor 2 min |
+| Celý přepis + oddělení hlasu | podle řádků výše | karta: VRAM 5,9 GB, RAM 4,5 GB, příkon až 154 W, 60 °C · procesor: průměrně 80 %, RAM 5,3 GB | karta 22 s, procesor 2 min 52 s |
+| Export H.264 / H.265 na grafické kartě (NVENC) | kodér grafické karty, částečně procesor | kodér karty 100 %, výpočetní část karty 6–7 %, příkon do 58 W; procesor 16–19 % (čtení videa a titulky); VRAM 0,3 GB | 20 s / 16 s |
+| Export H.264 na procesoru (x264) | procesor | průměrně 93 %, špička 99 %; RAM 1,3 GB | 41 s |
+| Export H.265 na procesoru (x265) | procesor | průměrně 68 %, špička 86 %; RAM 1,0 GB | 1 min 48 s |
+| Export MOV ProRes / průhledné titulky ProRes 4444 | procesor, disk | průměrně 99 % / 94 %, špička 100 %; soubor 4,6 GB / 1,2 GB | 61 s / 69 s |
+
+Procenta procesoru jsou za všechna jádra dohromady (100 % = všechna naplno) a zahrnují i ostatní běžící
+programy – počítač sám bez aplikace dělal při měření 7–9 % (grafická karta 0–18 %).
+
+**Paměť jednotlivých modelů** (špička při práci, změřeno):
+
+| Model | VRAM, výpočet float16 | VRAM, úsporný int8_float16 | RAM při výpočtu na procesoru | Na disku |
+|---|---|---|---|---|
+| Přepis Nejpřesnější (large-v3) | 4,5 GB | 2,4 GB | 3,2 GB | 2,9 GB |
+| Přepis Rychlá (large-v3-turbo) | 2,4 GB | 1,4 GB | 1,8 GB | 1,5 GB |
+| Přepis Úsporná (medium) | 2,3 GB | 1,4 GB | 1,8 GB | 1,5 GB |
+| Přesné časování (wav2vec2, čeština) | 2,1 GB | – | 2,3 GB | 1,2 GB |
+| Oddělení hlasu (Demucs) | 1,0 GB | – | 2,3 GB | 0,08 GB |
+
+Model se na grafickou kartu načítá přes RAM, takže RAM vyskočí na 3,1 GB (Nejpřesnější) i při přepisu na kartě.
+Při celém přepisu jsou modely v paměti zároveň – proto špička 6,1 GB VRAM. Modely přesného časování pro jiné
+jazyky než češtinu změřené nejsou; podle velikosti souborů (0,4–1,3 GB) lze čekat podobné hodnoty – to je odhad.
+
+**Podle čeho aplikace volí výpočet** (`hardware.py`, podle volné VRAM před přepisem):
+
+| Přesnost | float16 | int8_float16 | procesor (int8) |
+|---|---|---|---|
+| Nejpřesnější | 6 GB volné VRAM a víc | 4–6 GB | méně než 4 GB, nebo bez karty NVIDIA |
+| Rychlá, Úsporná | 3,5 GB a víc | 2,5–3,5 GB | méně než 2,5 GB, nebo bez karty NVIDIA |
+
+Práh se týká jen modelu přepisu. S přesným časováním je špička 6,1 GB, takže na kartě s volnými právě 6 GB
+se časování nemusí vejít – aplikace ho pak dopočítá na procesoru. Když grafické kartě dojde paměť při přepisu,
+doběhne na procesoru a aplikace to oznámí.
+
+**Co zůstane v paměti po přepisu.** Ve výchozím nastavení (Nastavení → **Uvolnit paměť grafické karty po
+přepisu**, zapnuto) aplikace po přepisu – i po chybě a po zrušení – modely zahodí. Změřeno: z 6,1 GB VRAM se
+vrátí všechno kromě 0,2–0,3 GB; ten zbytek je pracovní kontext CUDA a grafická karta ho drží do zavření
+aplikace. S vypnutou volbou zůstane 6,1 GB VRAM obsazených do zavření aplikace (další přepis pak nemusí modely
+načítat a začne asi o 4 s dřív). RAM se úplně nevrací ani s uvolněním: měřicí proces držel po přepisu
+1,7–2,1 GB (po přepisu na procesoru 1,2–2,3 GB), dokud neskončil – část paměti si knihovny PyTorch
+a CTranslate2 nechávají.
+
+**Disk.** Aplikace 7,1 GB, modely podle tabulky výše. Během práce aplikace zapisuje jen malé dočasné soubory
+(`%LOCALAPPDATA%\KupcakeStudio\tmp`) a log; zvuk videa drží v RAM (asi 4 MB na minutu). Velký může být export:
+ProRes z tříminutového videa 1080p má 4,6 GB.
+
+**Co aplikace nedělá** (ověřeno v kódu a v `installer/*.iss`):
+
+- nemění nastavení napájení, režim spánku, takty, napětí, otáčky ventilátorů ani ovladače a nemění prioritu
+  procesů; grafickou kartu a procesor používá jen přes běžné knihovny (CUDA, FFmpeg),
+- nespouští se po startu Windows – instalátor nepřidává položku Po spuštění, službu ani naplánovanou úlohu
+  (jen zástupce, volitelně položku v nabídce pravého tlačítka a příponu `.kupcake`),
+- po zavření okna nic neběží na pozadí – žádná ikona v oznamovací oblasti, žádný pomocný proces; zavření okna
+  během přepisu nebo exportu se nejdřív zeptá a pak práci zruší,
+- v klidu grafickou kartu ani procesor nevytěžuje; knihovny přepisu načte hned po spuštění (jen RAM), modely
+  až při přepisu.
+
+**Co je při přepisu a exportu běžné:** hlasitější ventilátory, vyšší teplota a příkon (grafická karta při
+měření nejvýš 63 °C a 154 W), na notebooku rychlejší vybíjení baterie a pomalejší ostatní programy – hlavně hry
+a jiné aplikace, které chtějí stejnou grafickou kartu nebo procesor. Spotřeba baterie, teplota a příkon
+procesoru a chování na noteboocích **změřené nejsou**. Výpočet zatěžuje součásti stejně jako hra nebo render;
+jejich chlazení a ochranu řídí počítač, ne aplikace.
+
+**Jak zátěž snížit:**
+
+- přesnost **Rychlá** – 2,4 GB VRAM místo 4,5 GB a třetinový čas (3,6 s místo 10 s),
+- vypnout **přesné časování** (o 2,1 GB VRAM méně) a **oddělení hlasu** (o 1,0 GB VRAM méně, na procesoru
+  o 49 s kratší),
+- nechat zapnuté **Uvolnit paměť grafické karty po přepisu**,
+- exportovat přes **Grafická karta (NVENC)** – procesor 16–19 % místo 93 %; ProRes a H.265 na procesoru jsou
+  nejnáročnější,
+- **Nastavení → Přepis počítat na → Jen procesor** nechá grafickou kartu volnou (třeba pro hru), ale procesor
+  poběží 2–3 minuty skoro naplno,
+- delší video = úměrně delší zátěž; před přepisem aplikace ukáže odhad doby.
+
 ## Instalace
 
 **Doporučeno – jeden soubor:** z webu autora **[tomkup.cz](https://tomkup.cz)** nebo z **Releases** tohoto

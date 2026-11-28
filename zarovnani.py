@@ -299,6 +299,13 @@ def nastav_zarizeni(zarizeni):
         _zarovnavace.clear()
 
 
+def uvolni():
+    """Zahodí načtené modely časování (prepis.uvolni_pamet). Vrátí, jestli nějaký byl."""
+    bylo = bool(_zarovnavace)
+    _zarovnavace.clear()
+    return bylo
+
+
 def zarizeni():
     import torch
     import hardware

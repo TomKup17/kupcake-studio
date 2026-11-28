@@ -2,7 +2,7 @@
 
 **English** | [Čeština](TERMS.cs.md)
 
-Last updated: 12 November 2026
+Last updated: 28 November 2026
 
 These terms apply to the kupcake.studio app. By installing or using the app you agree to them.
 
@@ -31,6 +31,10 @@ them separately, modify them or reverse engineer them.
 The app is provided **"as is", without warranty of any kind**, to the extent permitted by law. This is a test
 (beta) version: it may contain bugs and features may change. Save your work, keep backups of your videos and
 check the result before you publish it.
+
+Transcription and export load the graphics card, CPU, memory and disk. How much, and what stays in memory
+afterwards, is described with measured numbers in the [Hardware load](README.md#hardware-load) section of
+the README.
 
 To the extent permitted by law, the provider is not liable for damage caused by using the app or by being
 unable to use it. Nothing in these terms excludes or limits liability or rights that cannot be excluded or

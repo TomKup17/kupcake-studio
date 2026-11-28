@@ -297,6 +297,10 @@ class ExportPanel(QDialog):
         lb.addWidget(self.l_bez_nvenc)
         radek_formulare("akcelerace", bunka)
         lt.addLayout(self.mrizka)
+        self.l_zatez = QLabel(t("exportpanel.zatez.cpu"))  # export na procesoru (x264, x265, ProRes) ho vytíží
+        self.l_zatez.setObjectName("exportPopis")
+        self.l_zatez.setWordWrap(True)
+        lt.addWidget(self.l_zatez)
 
         # 4. soubor
         cara = QFrame()
@@ -434,6 +438,7 @@ class ExportPanel(QDialog):
             self.ch_nvenc.setText(t("exportpanel.nvenc.prores"))
         else:
             self.ch_nvenc.setText(t("exportpanel.nvenc"))
+        self.l_zatez.setVisible(not titulky and not ex.kodek(v).endswith("_nvenc"))
         self.ch_normalizace.setEnabled(v.zvuk == "zachovat")
         self.c_rozsah.setEnabled(bool(self.usek))
         # soubor

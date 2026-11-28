@@ -29,6 +29,11 @@ def rezim_prepisu():
     return hodnota if hodnota in REZIMY else "auto"
 
 
+def uvolnit_pamet():
+    """Zahodit po přepisu modely z paměti (Nastavení → Uvolnit paměť grafické karty po přepisu)? Výchozí ano."""
+    return str(i18n.nastaveni().value("prepis/uvolnit_pamet", "true")).lower() == "true"
+
+
 def uloz_prepis(klic, hodnota):
     s = i18n.nastaveni()
     s.setValue(klic, hodnota)
@@ -41,7 +46,7 @@ def fmt_odhad(s):
     return t("odhad.minuty", m=max(int(round(s / 60)), 1))
 
 
-def popis_prepisu(model, delka, presne, hw=None):
+def popis_prepisu(model, delka, presne, hw=None, oddelit_hlas=False):
     """„Přepis poběží na: … · odhad: asi 2 min“ (+ velikost modelu, když ještě není stažený)."""
     import hardware
     import model as modely
@@ -51,8 +56,13 @@ def popis_prepisu(model, delka, presne, hw=None):
     if zarizeni == "cpu":  # bez NVIDIA / CUDA (nebo vynucený procesor) – říct to předem a jasně
         text = t("prepis.cpu_pomalejsi" if not hw.gpu or not hw.cuda else "prepis.cpu_vynuceno") + "\n" + text
     if delka:
+        import sys
+        je_nacten = getattr(sys.modules.get("prepis"), "je_nacten", None)  # jen když už je přepis načtený
+        nacteny = bool(je_nacten and je_nacten(zarizeni, modely.slozka(model), compute))
         text += " · " + t("odhad.text", cas=fmt_odhad(hardware.odhad_s(delka, model, zarizeni, compute, presne,
-                                                                        hw.vlakna)))
+                                                                        hw.vlakna, nacteny, oddelit_hlas)))
+    # zátěž předem: co poběží skoro naplno a jestli modely po přepisu zůstanou v paměti
+    text += "\n" + t(f"zatez.{'gpu' if zarizeni == 'cuda' else 'cpu'}.{'uvolni' if uvolnit_pamet() else 'drzi'}")
     if not modely.je_stazen(model):  # stažený, jen ještě neověřený model se nestahuje – jen ověří
         text += "\n" + t("presnost.stahne_se", velikost=f"{modely.velikost(model) / 1e9:.1f} GB")
     return text
@@ -121,13 +131,14 @@ def vyber_jazyk_reci(rodic, nazev_videa="", delka=0.0):
         vysvetleni.setText(t(f"presnost.{klic}.popis"))
         # zvolený jazyk bez modelu přesného časování (a MMS není zapnutý) → zůstanou časy z přepisu
         jde = volba.currentData() == AUTO or zarovnani.ma_model(volba.currentData())
-        text = popis_prepisu(klic, delka, presne.isChecked() and jde, hw)
+        text = popis_prepisu(klic, delka, presne.isChecked() and jde, hw, hlas.isChecked())
         if presne.isChecked() and not jde:
             text += "\n" + t("reci.presne_bez_modelu")
         info.setText(text)
     model.currentIndexChanged.connect(obnov)
     volba.currentIndexChanged.connect(obnov)
     presne.toggled.connect(obnov)
+    hlas.toggled.connect(obnov)
     obnov()
 
     tlacitka = QDialogButtonBox(QDialogButtonBox.Ok | QDialogButtonBox.Cancel)

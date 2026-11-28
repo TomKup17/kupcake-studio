@@ -2,7 +2,7 @@
 
 [English](TERMS.md) | **Čeština**
 
-Poslední změna: 12. 11. 2026
+Poslední změna: 28. 11. 2026
 
 Tyto podmínky platí pro aplikaci kupcake.studio. Instalací nebo používáním aplikace s nimi souhlasíš.
 
@@ -30,6 +30,9 @@ samostatně, upravovat ani zpětně analyzovat.
 Aplikace se poskytuje **tak, jak je, bez jakékoli záruky**, v rozsahu, v jakém to zákon dovoluje. Jde
 o testovací verzi (beta): může obsahovat chyby a funkce se mohou měnit. Ukládej si práci, měj zálohy videí
 a výsledek si před zveřejněním zkontroluj.
+
+Přepis a export zatěžují grafickou kartu, procesor, paměť a disk. Jak moc a co po nich zůstává v paměti,
+popisuje se změřenými čísly sekce [Zátěž počítače](README.cs.md#zátěž-počítače) v README.
 
 V rozsahu, v jakém to zákon dovoluje, poskytovatel neodpovídá za škodu způsobenou používáním aplikace nebo
 tím, že ji používat nejde. Nic v těchto podmínkách nevylučuje ani neomezuje odpovědnost a práva, která podle

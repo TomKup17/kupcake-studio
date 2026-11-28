@@ -86,6 +86,31 @@ def nacti_model(zarizeni, cesta, compute=None):
     return _modely[klic]
 
 
+def je_nacten(zarizeni, cesta, compute):
+    """Je tenhle model přepisu ještě v paměti (příští přepis ho nemusí načítat)?"""
+    return (zarizeni, compute, str(cesta)) in _modely
+
+
+def uvolni_pamet():
+    """Zahodí modely držené v paměti – Whisper, přesné časování (wav2vec2) i Demucs – a vrátí paměť grafické
+    karty, kterou si PyTorch nechává v zásobě (torch.cuda.empty_cache). Volá se po přepisu a po „Znovu zarovnat
+    výběr“ (Nastavení → Uvolnit paměť grafické karty po přepisu); další přepis pak modely načte znovu.
+    Nevrátí se jen pracovní kontext CUDA – ten grafická karta drží, dokud aplikace běží (změřené hodnoty:
+    docs/MERENI_ZATEZE.md). Volat až po skončení práce, mimo zpracování výjimky – jinak modely drží její zásobník."""
+    import gc
+    bylo = bool(_modely)
+    _modely.clear()
+    for jmeno in ("zarovnani", "hlas"):
+        modul = sys.modules.get(jmeno)
+        if modul is not None:
+            bylo = modul.uvolni() or bylo
+    gc.collect()
+    torch = sys.modules.get("torch")  # jen když už je načtený – kvůli úklidu se PyTorch nenačítá
+    if torch is not None and torch.cuda.is_available():
+        torch.cuda.empty_cache()
+    return bylo
+
+
 def _je_nedostatek_pameti(chyba):
     text = str(chyba).lower()
     return "out of memory" in text or "cudaerrormemoryallocation" in text or "cublas_status_alloc_failed" in text

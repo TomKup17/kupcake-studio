@@ -25,8 +25,16 @@ RYCHLOST = {
     ("cpu", "int8"): {"large-v3": 1.2, "turbo": 3.1, "medium": 1.9},
 }
 VLAKNA_MERENI = 20
-NACTENI_S = {"cuda": 7.0, "cpu": 6.0}       # načtení modelu (na GPU i CUDA knihoven) + zvuk
 ZAROVNANI = {"cuda": 65.0, "cpu": 8.0}      # přesné časování jako násobek reálného času
+# Načítání (s) – změřeno 28. 11. 2026 na stejném počítači (docs/MERENI_ZATEZE.md), zaokrouhleno nahoru. Se zapnutým
+# „Uvolnit paměť grafické karty po přepisu“ (výchozí) se modely načítají před každým přepisem. Platí pro soubor
+# modelu, který už má Windows v mezipaměti; první načtení po startu počítače čte z disku a trvá déle.
+NACTENI_S = {"cuda": {"large-v3": 3.5, "turbo": 2.0, "medium": 2.0},   # model přepisu (na GPU i knihovny CUDA) + zvuk
+             "cpu": {"large-v3": 5.5, "turbo": 3.0, "medium": 3.0}}
+NACTENI_ZAROVNANI_S = {"cuda": 6.0, "cpu": 5.5}  # model přesného časování + PyTorch (ten jen poprvé po spuštění)
+ZVUK_S = 0.5                                # jen zvuk z videa – model přepisu je ještě v paměti z minula
+DEMUCS = {"cuda": 56.0, "cpu": 3.9}         # oddělení hlasu jako násobek reálného času (změřeno tamtéž)
+NACTENI_DEMUCS_S = 2.0                      # model Demucs a jeho knihovny
 
 
 @dataclass
@@ -185,14 +193,19 @@ def popis(zarizeni, hw=None):
     return t("hw.procesor", cpu=hw.cpu or "CPU", vlakna=hw.vlakna)
 
 
-def odhad_s(delka, model, zarizeni, compute, presne=True, vlakna=None):
-    """Odhad doby přepisu (s) videa o délce delka (s) – počítá se souvislou řečí (ticho jde rychleji)."""
+def odhad_s(delka, model, zarizeni, compute, presne=True, vlakna=None, nacteny=False, oddelit_hlas=False):
+    """Odhad doby přepisu (s) videa o délce delka (s) – počítá se souvislou řečí (ticho jde rychleji).
+    nacteny = model přepisu ještě drží paměť z minula (vypnuté „Uvolnit paměť grafické karty po přepisu“),
+    takže se nenačítá znovu; jinak se s načtením počítá u každého přepisu. oddelit_hlas = navíc Demucs."""
     rychlost = RYCHLOST.get((zarizeni, compute), RYCHLOST[("cpu", "int8")]).get(model, 1.0)
-    zarovnani = ZAROVNANI[zarizeni]
+    zarovnani, demucs = ZAROVNANI[zarizeni], DEMUCS[zarizeni]
     if zarizeni == "cpu":  # slabší procesor = pomaleji (zhruba úměrně počtu vláken, s rezervou)
         k = min(max((vlakna or os.cpu_count() or 4) / VLAKNA_MERENI, 0.15), 1.0) ** 0.8
-        rychlost, zarovnani = rychlost * k, zarovnani * k
-    cas = NACTENI_S[zarizeni] + delka / rychlost
+        rychlost, zarovnani, demucs = rychlost * k, zarovnani * k, demucs * k
+    nacteni = NACTENI_S[zarizeni]
+    cas = (ZVUK_S if nacteny else nacteni.get(model, nacteni["large-v3"])) + delka / rychlost
     if presne:
-        cas += 2 + delka / zarovnani
+        cas += (0 if nacteny else NACTENI_ZAROVNANI_S[zarizeni]) + delka / zarovnani
+    if oddelit_hlas:
+        cas += (0 if nacteny else NACTENI_DEMUCS_S) + delka / demucs
     return cas

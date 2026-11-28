@@ -81,9 +81,10 @@ class Uloha(QThread):
     chyba = Signal(str)
     zruseno = Signal()
 
-    def __init__(self, fn):
+    def __init__(self, fn, nakonec=None):
         super().__init__()
         self.fn = fn
+        self.nakonec = nakonec  # úklid ve vlákně po skončení práce – i po chybě a po zrušení
         self._zrusit = False
 
     def zrus(self):
@@ -98,6 +99,17 @@ class Uloha(QThread):
             self.faze.emit(faze)
 
     def run(self):
+        try:
+            self._prace()
+        finally:
+            # až tady: výjimka z práce už je zpracovaná, takže její zásobník nedrží modely v paměti
+            if self.nakonec is not None:
+                try:
+                    self.nakonec()
+                except Exception:
+                    logging.getLogger("kupcake").exception("Úklid po úloze selhal")
+
+    def _prace(self):
         from prubeh import Zruseno
         from stahovani import Odmitnuto
         try:
@@ -113,6 +125,16 @@ class Uloha(QThread):
             stderr = getattr(e, "stderr", None)
             text = stderr.decode("utf-8", "replace").strip() if isinstance(stderr, bytes) else str(stderr or e)
             self.chyba.emit(logy.srozumitelne(e, text))
+
+
+def uvolni_po_praci():
+    """Po přepisu a po „Znovu zarovnat výběr“ (i po chybě a zrušení): zahodí modely z paměti, je-li zapnuté
+    Nastavení → Uvolnit paměť grafické karty po přepisu. Vypnuté = modely zůstanou načtené do zavření aplikace."""
+    from dialogy import uvolnit_pamet
+    if uvolnit_pamet():
+        from prepis import uvolni_pamet
+        if uvolni_pamet():
+            logging.getLogger("kupcake").info("Modely uvolněny z paměti.")
 
 
 class SouhlasSeStazenim(QObject):
@@ -1037,6 +1059,13 @@ class Okno(QMainWindow):
         self.akce_mms.setChecked(zarovnani.mms_zapnuto())
         prekladej(lambda: self.akce_mms.setText(t("mms.nastaveni")))
         self.akce_mms.toggled.connect(self.prepni_mms)
+        # po přepisu zahodit modely z paměti (výchozí zapnuto); vypnuté = rychlejší další přepis
+        from dialogy import uvolnit_pamet
+        self.akce_uvolnit = m.addAction("")
+        self.akce_uvolnit.setCheckable(True)
+        self.akce_uvolnit.setChecked(uvolnit_pamet())
+        prekladej(lambda: self.akce_uvolnit.setText(t("pamet.nastaveni")))
+        self.akce_uvolnit.toggled.connect(self.prepni_uvolneni)
         m.addSeparator()
         self.akce_pripominky = m.addAction("")
         self.akce_pripominky.setCheckable(True)
@@ -1269,6 +1298,15 @@ class Okno(QMainWindow):
         s = i18n.nastaveni()
         s.setValue("aktualizace/zapnuto", "true" if zapnuto else "false")
         s.sync()
+
+    def prepni_uvolneni(self, zapnuto):
+        """Nastavení → Uvolnit paměť grafické karty po přepisu. Zapnutí uvolní i modely, které v paměti
+        zůstaly z dřívějška (když zrovna neběží práce, která je používá)."""
+        from dialogy import uloz_prepis
+        uloz_prepis("prepis/uvolnit_pamet", "true" if zapnuto else "false")
+        uvolni = getattr(sys.modules.get("prepis"), "uvolni_pamet", None)  # jen když už je přepis načtený
+        if zapnuto and uvolni and not self.zaneprazdneno():
+            uvolni()
 
     def prepni_mms(self, zapnout):
         """Nastavení → přesné časování i pro jazyky bez vlastního modelu (vícejazyčný model MMS). Model je pod
@@ -1574,7 +1612,8 @@ class Okno(QMainWindow):
             return prepis(video, jazyk_reci, progress, log, presne=presne, oddelit_hlas=oddelit_hlas,
                           model=model_prepisu, rezim=rezim)
 
-        self.spust(prace, self.prepis_hotov, "prepis", prekryti=True, zruseno=self.prepis_zrusen)
+        self.spust(prace, self.prepis_hotov, "prepis", prekryti=True, zruseno=self.prepis_zrusen,
+                   nakonec=uvolni_po_praci)
 
     def _nacti_video(self, video, info, titulky=None, znacky=None):
         """Video do editoru (přehrávač, vlna, časová osa) – bez přepisu; volá ho otevri() i otevření projektu."""
@@ -1888,7 +1927,7 @@ class Okno(QMainWindow):
             self.nastav_stav(t("stav.zarovnano", n=len(vybrana)), 1.0)
 
         self.nastav_ovladani(False)
-        self.spust(prace, hotovo, "zarovnani")
+        self.spust(prace, hotovo, "zarovnani", nakonec=uvolni_po_praci)
 
     def smazat_slova(self, s_posunem=False):
         vybrana = self._vybrana()
@@ -2498,11 +2537,12 @@ class Okno(QMainWindow):
         self.zrusit_export()
 
     # ---------- společné ----------
-    def spust(self, fn, hotovo, nazev, prekryti=False, hotovo_po_animaci=False, zruseno=None):
+    def spust(self, fn, hotovo, nazev, prekryti=False, hotovo_po_animaci=False, zruseno=None, nakonec=None):
         """Spustí fn ve vlákně. prekryti=True = velká obrazovka zpracování s cupcakem (přepis, export),
         jinak jen malý cupcake a tenká linka průběhu u stavového řádku. hotovo_po_animaci = hotovo() až po
-        rozplynutí překrytí (export ukazuje zprávu); jinak hned, ať se pod překrytím připraví editor."""
-        self.uloha = Uloha(fn)
+        rozplynutí překrytí (export ukazuje zprávu); jinak hned, ať se pod překrytím připraví editor.
+        nakonec = úklid ve vlákně po skončení práce (i po chybě a zrušení), viz uvolni_po_praci."""
+        self.uloha = Uloha(fn, nakonec)
         self.uloha.progress.connect(lambda p: self.bar.setValue(int(p * 1000)))
         self.uloha.log.connect(lambda t: self.stav.setText(t))
         self.uloha.log.connect(logging.getLogger("kupcake").info)  # průběh práce i do logu

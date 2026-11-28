@@ -94,6 +94,100 @@ runs – that's a Windows feature, not the app.
 Approximate transcription speed (60 s of continuous speech): RTX 4070 SUPER about 5 s, i7-12700KF CPU about
 50 s (Most accurate), with Fast accuracy about 1.5 s / 20 s.
 
+## Hardware load
+
+Transcription and export are compute-heavy and the computer works hard during them – that is the point, not
+a bug. Here is exactly what the app loads and how much. The numbers were **measured** on 28 Nov 2026 with
+`nastroje/zmer_zatez.py` on one computer (RTX 4070 SUPER 12 GB, driver 621.40, i7-12700KF with 20 threads,
+32 GB RAM, Windows 11) on a 1920×1080, 30 fps, 3 min 9 s video. They will differ on another computer and with
+another video. Full tables, method and raw data (in Czech): [docs/MERENI_ZATEZE.md](docs/MERENI_ZATEZE.md).
+
+| Activity | What it loads | How much | How long (3 min 9 s video) |
+|---|---|---|---|
+| Editing subtitles, window idle | almost nothing | CPU under 1%, RAM 0.35 GB, VRAM 0.2 GB (video loaded) | while you work |
+| Preview playback | graphics card (mpv) | graphics card 17% on average, 66% peak; CPU about 1%; RAM 0.4 GB | while playing |
+| Transcription on the graphics card (Most accurate) | graphics card, partly CPU | graphics card 75% on average, 97% peak, up to 125 W; VRAM 4.5 GB; CPU 19%; RAM peak 3.1 GB | 10 s + 3 s model loading |
+| Transcription on the CPU (Most accurate) | CPU | CPU 96% on average, 99% peak; RAM 3.2 GB; graphics card nothing | 100 s + 5 s model loading |
+| Precise timing | graphics card, or CPU | card: 46% on average, 76% peak, VRAM 2.1 GB · CPU: 62% on average, RAM 2.3 GB | card 1 s, CPU 13 s; loading the model and PyTorch about 6 s |
+| Voice separation (Demucs) | graphics card and CPU | card: 64% on average, 92% peak, CPU 58%, VRAM 1.0 GB · CPU only: 62% on average, RAM 2.3 GB | card 3 s, CPU 49 s |
+| **Whole transcription** – Most accurate + precise timing (default) | as in the rows above | card: VRAM peak **6.1 GB**, up to 130 W, 55 °C · CPU: 84% on average, 97% peak, RAM 4.0 GB | card 19 s, CPU 2 min |
+| Whole transcription + voice separation | as in the rows above | card: VRAM 5.9 GB, RAM 4.5 GB, up to 154 W, 60 °C · CPU: 80% on average, RAM 5.3 GB | card 22 s, CPU 2 min 52 s |
+| H.264 / H.265 export on the graphics card (NVENC) | the card's encoder, partly CPU | encoder 100%, the card's compute part 6–7%, up to 58 W; CPU 16–19% (reading the video and subtitles); VRAM 0.3 GB | 20 s / 16 s |
+| H.264 export on the CPU (x264) | CPU | 93% on average, 99% peak; RAM 1.3 GB | 41 s |
+| H.265 export on the CPU (x265) | CPU | 68% on average, 86% peak; RAM 1.0 GB | 1 min 48 s |
+| MOV ProRes export / transparent subtitles ProRes 4444 | CPU, disk | 99% / 94% on average, 100% peak; file 4.6 GB / 1.2 GB | 61 s / 69 s |
+
+CPU percentages cover all cores together (100% = all cores fully busy) and include other running programs –
+the computer alone, without the app, was at 7–9% during the measurement (graphics card 0–18%).
+
+**Memory of the individual models** (peak while working, measured):
+
+| Model | VRAM, float16 | VRAM, economical int8_float16 | RAM when computing on the CPU | On disk |
+|---|---|---|---|---|
+| Transcription, Most accurate (large-v3) | 4.5 GB | 2.4 GB | 3.2 GB | 2.9 GB |
+| Transcription, Fast (large-v3-turbo) | 2.4 GB | 1.4 GB | 1.8 GB | 1.5 GB |
+| Transcription, Economical (medium) | 2.3 GB | 1.4 GB | 1.8 GB | 1.5 GB |
+| Precise timing (wav2vec2, Czech) | 2.1 GB | – | 2.3 GB | 1.2 GB |
+| Voice separation (Demucs) | 1.0 GB | – | 2.3 GB | 0.08 GB |
+
+A model is loaded onto the graphics card through RAM, so RAM jumps to 3.1 GB (Most accurate) even when
+transcribing on the card. During a whole transcription the models are in memory at the same time – hence the
+6.1 GB VRAM peak. Precise-timing models for languages other than Czech have not been measured; judging by file
+size (0.4–1.3 GB) similar values can be expected – that is an estimate.
+
+**How the app chooses the computation** (`hardware.py`, by free VRAM before transcription):
+
+| Accuracy | float16 | int8_float16 | CPU (int8) |
+|---|---|---|---|
+| Most accurate | 6 GB of free VRAM or more | 4–6 GB | less than 4 GB, or no NVIDIA card |
+| Fast, Economical | 3.5 GB or more | 2.5–3.5 GB | less than 2.5 GB, or no NVIDIA card |
+
+The threshold covers only the transcription model. With precise timing the peak is 6.1 GB, so on a card with
+exactly 6 GB free the timing may not fit – the app then computes it on the CPU. If the graphics card runs out
+of memory during transcription, it finishes on the CPU and the app tells you.
+
+**What stays in memory after transcription.** By default (Settings → **Free graphics card memory after
+transcription**, on) the app drops the models after transcription – also after an error or a cancel. Measured:
+of 6.1 GB VRAM everything is returned except 0.2–0.3 GB; that rest is the CUDA working context, which the
+graphics card keeps until you close the app. With the option off, 6.1 GB VRAM stays occupied until you close
+the app (the next transcription then does not have to load the models and starts about 4 s sooner). RAM is not
+fully returned even with freeing: the measuring process held 1.7–2.1 GB after transcription (1.2–2.3 GB after
+transcription on the CPU) until it ended – PyTorch and CTranslate2 keep part of the memory.
+
+**Disk.** The app takes 7.1 GB, models as in the table above. While working the app writes only small
+temporary files (`%LOCALAPPDATA%\KupcakeStudio\tmp`) and a log; it keeps the video's audio in RAM (about 4 MB
+per minute). An export can be large: ProRes from a three-minute 1080p video is 4.6 GB.
+
+**What the app does not do** (verified in the code and in `installer/*.iss`):
+
+- it does not change power settings, sleep mode, clock speeds, voltages, fan speeds or drivers, and it does not
+  change process priority; it uses the graphics card and CPU only through standard libraries (CUDA, FFmpeg),
+- it does not start with Windows – the installer adds no startup entry, service or scheduled task (only
+  shortcuts, optionally a right-click menu item and the `.kupcake` file type),
+- nothing runs in the background after you close the window – no tray icon, no helper process; closing the
+  window during transcription or export asks first and then cancels the work,
+- when idle it does not load the graphics card or CPU; it loads the transcription libraries right after start
+  (RAM only) and the models only when transcribing.
+
+**What is normal during transcription and export:** louder fans, higher temperature and power draw (the
+graphics card reached at most 63 °C and 154 W in the measurement), faster battery drain on a laptop and slower
+other programs – mainly games and other apps that want the same graphics card or CPU. Battery consumption, CPU
+temperature and power, and behaviour on laptops have **not been measured**. The computation loads the
+components the same way a game or a render does; their cooling and protection are managed by the computer, not
+by the app.
+
+**How to reduce the load:**
+
+- **Fast** accuracy – 2.4 GB VRAM instead of 4.5 GB and a third of the time (3.6 s instead of 10 s),
+- turn off **precise timing** (2.1 GB VRAM less) and **voice separation** (1.0 GB VRAM less, 49 s shorter on
+  the CPU),
+- keep **Free graphics card memory after transcription** on,
+- export with **Graphics card (NVENC)** – CPU 16–19% instead of 93%; ProRes and H.265 on the CPU are the most
+  demanding,
+- **Settings → Run transcription on → CPU only** leaves the graphics card free (for a game, say), but the CPU
+  will run at close to full load for 2–3 minutes,
+- a longer video means proportionally longer load; the app shows a time estimate before transcription.
+
 ## Installation
 
 **Recommended – one file:** from the author's website **[tomkup.cz](https://tomkup.cz)** or from this

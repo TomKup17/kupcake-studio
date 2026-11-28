@@ -1,5 +1,47 @@
 # Změny
 
+## Připravuje se
+
+### Zátěž počítače – změřeno a popsáno předem
+- Nový skript `nastroje/zmer_zatez.py` měří, jak moc aplikace zatěžuje počítač: přepis (Nejpřesnější, Rychlá,
+  Úsporná; float16, int8_float16 i procesor), přesné časování, oddělení hlasu, celý přepis, export (NVENC, x264,
+  x265, ProRes, průhledné titulky) a editor s přehráváním. Čte paměť, vytížení, příkon a teplotu grafické karty
+  (NVML), vytížení procesoru a RAM. Nic nestahuje a nepřidává žádnou závislost.
+- Výsledky z 28. 11. 2026 (RTX 4070 SUPER, i7-12700KF) jsou v `docs/MERENI_ZATEZE.md`, surová data
+  v `docs/MERENI_ZATEZE.json`.
+- README má za Systémovými požadavky novou sekci **Zátěž počítače** (anglicky **Hardware load**): tabulka
+  činností se změřenými čísly, paměť jednotlivých modelů, prahy volby výpočtu, co zůstává v paměti po přepisu,
+  co aplikace nedělá (napájení, takty, ovladače, spouštění po startu Windows, běh na pozadí – ověřeno v kódu
+  a v instalátoru), co je při přepisu a exportu běžné a jak zátěž snížit. Co změřené není (baterie, notebooky,
+  teplota procesoru, modely časování jiných jazyků), je tak označené.
+- Podmínky použití (`TERMS.cs.md`, `TERMS.md`) v části Bez záruky na tuto sekci odkazují.
+
+### Paměť grafické karty se po přepisu uvolní
+- Dosud zůstávaly modely (Whisper, přesné časování, Demucs) načtené v paměti až do zavření aplikace – po celém
+  přepisu to bylo změřených 6,1 GB VRAM.
+- Nové **Nastavení → Uvolnit paměť grafické karty po přepisu**, ve výchozím stavu zapnuté. Po přepisu – i po
+  chybě a po zrušení – a po „Znovu zarovnat výběr“ aplikace modely zahodí a vrátí paměť (`prepis.uvolni_pamet`).
+  Změřeno: vrátí se všechno kromě 0,2–0,3 GB (pracovní kontext CUDA drží grafická karta do zavření aplikace).
+- Vypnutá volba zachová dosavadní chování: modely zůstanou v paměti a další přepis začne asi o 4 s dřív.
+- Zapnutí volby uvolní i modely, které v paměti zůstaly z dřívějška.
+
+### Upozornění na zátěž v aplikaci
+- Dialog před přepisem říká jednou větou, co přepis vytíží (grafickou kartu, nebo procesor) a jestli modely po
+  přepisu zůstanou v paměti.
+- Panel exportu u exportu na procesoru (H.264 a H.265 bez NVENC, ProRes, průhledné titulky) upozorní, že export
+  vytíží většinu výkonu procesoru.
+- Texty jsou ve všech pěti jazycích.
+
+### Odhad doby přepisu
+- Odhad počítá s načtením modelu podle zvolené přesnosti (změřené hodnoty místo dosavadních 7 s / 6 s) a s načtením
+  modelu přesného časování; když je model ještě v paměti z minula, načtení se nepočítá.
+- Odhad nově zahrnuje oddělení hlasu a mění se hned po zaškrtnutí volby v dialogu (dřív s ním nepočítal vůbec).
+
+### Testy
+- Nový `tests\test_zatez.py`: uvolnění modelů po dokončení, chybě i zrušení, odhad doby, upozornění v dialogu,
+  texty v pěti jazycích a sekce v dokumentaci. Samokontrola (`selftest.py`) ověřuje, že po přepisu v paměti
+  nezůstaly modely.
+
 ## 1.0.0-beta.3 – 2026-11-16
 
 ### Nastavení z dlaždic

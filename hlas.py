@@ -70,6 +70,14 @@ def _nacti(log):
     return _model
 
 
+def uvolni():
+    """Zahodí načtený model Demucs (prepis.uvolni_pamet). Vrátí, jestli nějaký byl."""
+    global _model
+    bylo = _model is not None
+    _model = None
+    return bylo
+
+
 def oddel_hlas(video, sr_vystup, log=_log, progress=lambda p: None):
     """Vrátí jen hlas z videa jako mono float32 se vzorkovací frekvencí sr_vystup."""
     import julius

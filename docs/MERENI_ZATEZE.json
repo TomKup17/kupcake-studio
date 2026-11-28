@@ -1,0 +1,3646 @@
+{
+ "datum": "2026-11-28",
+ "system": {
+  "popis": "kupcake.studio 1.0.0-beta.3 (sestaveno 2026-11-16) – ze zdrojového kódu\nWindows: Windows 11 Home 26H2 (build 26300.10075)\nProcesor: 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)\nGrafická karta: NVIDIA GeForce RTX 4070 SUPER, 12.0 GB VRAM (9.4 GB volné)\nOvladač NVIDIA: 621.40\nCUDA: ano (1 zařízení, CTranslate2 4.8.4)\nPřepis by běžel na: cuda / float16\nPython 3.12.4, PySide6 6.12.0",
+  "ram_gb": 31.814090728759766,
+  "vram_mb": 12282.0,
+  "ffmpeg": "ffmpeg version 9.0.2-full_build-www.gyan.dev",
+  "ovladac": "621.40",
+  "jadra": 20
+ },
+ "disk": {
+  "Whisper large-v3": 2947.6509675979614,
+  "Whisper turbo": 1546.5415506362915,
+  "Whisper medium": 1459.6672382354736,
+  "časování cs (comodoro/wav2vec2-xls-r-300m-cs-250)": 1203.5369148254395,
+  "Demucs htdemucs": 80.24412059783936,
+  "sestavená aplikace (dist\\KupcakeStudio)": 7088.576068878174
+ },
+ "video": {
+  "rozliseni": "1920×1080",
+  "delka_s": 189.010998,
+  "fps": 30.0,
+  "kodek": "h264",
+  "velikost_mb": 220.46947765350342,
+  "jazyk": "cs"
+ },
+ "opakovani": 2,
+ "mereni": {
+  "gpu": {
+   "pozadi": [
+    {
+     "faze": "pozadi",
+     "zaklad": {
+      "vram_mb": 2576.3671875,
+      "ram_mb": 43.1796875,
+      "ram_soukroma_mb": 34.2109375
+     },
+     "extra": {},
+     "useky": {
+      "pozadi": {
+       "s": 15.005474000005051,
+       "vram_spicka_mb": 95.0,
+       "ram_spicka_mb": 43.390625,
+       "ram_soukroma_spicka_mb": 34.27734375,
+       "cpu_prumer": 8.38844051028378,
+       "cpu_spicka": 16.163141993957705,
+       "cpu_procesu": 0.29676669993886906,
+       "gpu_prumer": 14.528169014084508,
+       "gpu_spicka": 33,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 28.63269718309859,
+       "prikon_spicka_w": 37.395,
+       "teplota_max_c": 40
+      }
+     }
+    },
+    {
+     "faze": "pozadi",
+     "zaklad": {
+      "vram_mb": 2532.109375,
+      "ram_mb": 43.22265625,
+      "ram_soukroma_mb": 34.25390625
+     },
+     "extra": {},
+     "useky": {
+      "pozadi": {
+       "s": 15.005268499997328,
+       "vram_spicka_mb": 183.8984375,
+       "ram_spicka_mb": 43.43359375,
+       "ram_soukroma_spicka_mb": 34.3203125,
+       "cpu_prumer": 9.975529754776904,
+       "cpu_spicka": 18.84272997032641,
+       "cpu_procesu": 0.24470571786173995,
+       "gpu_prumer": 20.755244755244757,
+       "gpu_spicka": 57,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 26.01432867132867,
+       "prikon_spicka_w": 36.985,
+       "teplota_max_c": 39
+      }
+     }
+    }
+   ],
+   "prepis:large-v3": [
+    {
+     "faze": "prepis:large-v3",
+     "zaklad": {
+      "vram_mb": 2540.75390625,
+      "ram_mb": 43.06640625,
+      "ram_soukroma_mb": 34.09375
+     },
+     "po": {
+      "vram_mb": 4208.01171875,
+      "ram_mb": 804.5,
+      "ram_soukroma_mb": 5817.82421875
+     },
+     "po_uvolneni": {
+      "vram_mb": 182.88671875,
+      "ram_mb": 787.1015625,
+      "ram_soukroma_mb": 1888.85546875
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.22585640000761487,
+       "vram_spicka_mb": -6.5625,
+       "ram_spicka_mb": 166.828125,
+       "ram_soukroma_spicka_mb": 746.11328125,
+       "cpu_prumer": 20.714285714285715,
+       "cpu_spicka": 20.714285714285715,
+       "cpu_procesu": 9.685357598572576,
+       "gpu_prumer": 29.5,
+       "gpu_spicka": 30,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.697499999999998,
+       "prikon_spicka_w": 21.71,
+       "teplota_max_c": 37
+      },
+      "nacteni": {
+       "s": 2.71145410000463,
+       "vram_spicka_mb": 4028.94921875,
+       "ram_spicka_mb": 3145.9296875,
+       "ram_soukroma_spicka_mb": 4819.2109375,
+       "cpu_prumer": 11.593358578502768,
+       "cpu_spicka": 16.00609756097561,
+       "cpu_procesu": 5.215144523366947,
+       "gpu_prumer": 16.185185185185187,
+       "gpu_spicka": 52,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 32.83885185185185,
+       "prikon_spicka_w": 42.879,
+       "teplota_max_c": 39
+      },
+      "prepis": {
+       "s": 10.090459999992163,
+       "vram_spicka_mb": 4398.76171875,
+       "ram_spicka_mb": 813.84765625,
+       "ram_soukroma_spicka_mb": 6017.3203125,
+       "cpu_prumer": 20.139588987979838,
+       "cpu_spicka": 46.372688477951634,
+       "cpu_procesu": 9.863896195027511,
+       "gpu_prumer": 78.44329896907216,
+       "gpu_spicka": 97,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 110.5110412371134,
+       "prikon_spicka_w": 125.35,
+       "teplota_max_c": 53
+      },
+      "uvolneni": {
+       "s": 0.04091090000292752,
+       "vram_spicka_mb": 4085.13671875,
+       "ram_spicka_mb": 804.50390625,
+       "ram_soukroma_spicka_mb": 5785.7578125,
+       "cpu_prumer": 11.764705882352942,
+       "cpu_spicka": 11.764705882352942,
+       "cpu_procesu": 3.8192755473191498,
+       "gpu_prumer": 3.0,
+       "gpu_spicka": 3,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 50.993,
+       "prikon_spicka_w": 50.993,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "prepis:large-v3",
+     "zaklad": {
+      "vram_mb": 2538.31640625,
+      "ram_mb": 43.26171875,
+      "ram_soukroma_mb": 34.3046875
+     },
+     "po": {
+      "vram_mb": 4246.51171875,
+      "ram_mb": 805.37109375,
+      "ram_soukroma_mb": 5818.63671875
+     },
+     "po_uvolneni": {
+      "vram_mb": 342.51171875,
+      "ram_mb": 787.796875,
+      "ram_soukroma_mb": 1889.4765625
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.28582400000595953,
+       "vram_spicka_mb": 197.0625,
+       "ram_spicka_mb": 166.796875,
+       "ram_soukroma_spicka_mb": 745.48828125,
+       "cpu_prumer": 25.714285714285715,
+       "cpu_spicka": 25.714285714285715,
+       "cpu_procesu": 11.479966692550608,
+       "gpu_prumer": 10.5,
+       "gpu_spicka": 12,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 38.1635,
+       "prikon_spicka_w": 38.235,
+       "teplota_max_c": 40
+      },
+      "nacteni": {
+       "s": 2.6938391999865416,
+       "vram_spicka_mb": 4165.13671875,
+       "ram_spicka_mb": 3138.015625,
+       "ram_soukroma_spicka_mb": 4818.6640625,
+       "cpu_prumer": 11.104651162790697,
+       "cpu_spicka": 13.828238719068413,
+       "cpu_procesu": 5.191243412030631,
+       "gpu_prumer": 12.62962962962963,
+       "gpu_spicka": 52,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 38.361037037037036,
+       "prikon_spicka_w": 42.624,
+       "teplota_max_c": 41
+      },
+      "prepis": {
+       "s": 10.469380700000329,
+       "vram_spicka_mb": 4502.57421875,
+       "ram_spicka_mb": 814.71484375,
+       "ram_soukroma_spicka_mb": 6020.42578125,
+       "cpu_prumer": 17.971902555671797,
+       "cpu_spicka": 28.65497076023392,
+       "cpu_procesu": 9.544201119746926,
+       "gpu_prumer": 72.31,
+       "gpu_spicka": 95,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 109.32794,
+       "prikon_spicka_w": 123.748,
+       "teplota_max_c": 54
+      },
+      "uvolneni": {
+       "s": 0.042849999997997656,
+       "vram_spicka_mb": 4246.51171875,
+       "ram_spicka_mb": 805.375,
+       "ram_soukroma_spicka_mb": 5786.57421875,
+       "cpu_prumer": 15.189873417721518,
+       "cpu_spicka": 15.189873417721518,
+       "cpu_procesu": 1.8232205368413235,
+       "gpu_prumer": 5.0,
+       "gpu_spicka": 5,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 49.315,
+       "prikon_spicka_w": 49.315,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "prepis:turbo": [
+    {
+     "faze": "prepis:turbo",
+     "zaklad": {
+      "vram_mb": 2678.31640625,
+      "ram_mb": 43.2734375,
+      "ram_soukroma_mb": 34.296875
+     },
+     "po": {
+      "vram_mb": 2345.63671875,
+      "ram_mb": 803.0703125,
+      "ram_soukroma_mb": 4053.45703125
+     },
+     "po_uvolneni": {
+      "vram_mb": 76.51171875,
+      "ram_mb": 786.07421875,
+      "ram_soukroma_mb": 1888.1640625
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.23789989999204408,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 167.01171875,
+       "ram_soukroma_spicka_mb": 745.53125,
+       "cpu_prumer": 19.205298013245034,
+       "cpu_spicka": 19.205298013245034,
+       "cpu_procesu": 10.180227062226562,
+       "gpu_prumer": 24.0,
+       "gpu_spicka": 27,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 22.957,
+       "prikon_spicka_w": 23.046,
+       "teplota_max_c": 39
+      },
+      "nacteni": {
+       "s": 1.4977964999998221,
+       "vram_spicka_mb": 2199.57421875,
+       "ram_spicka_mb": 1733.72265625,
+       "ram_soukroma_spicka_mb": 3055.109375,
+       "cpu_prumer": 10.194429847609038,
+       "cpu_spicka": 10.703812316715542,
+       "cpu_procesu": 5.007355805679136,
+       "gpu_prumer": 12.8125,
+       "gpu_spicka": 49,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 29.575312500000003,
+       "prikon_spicka_w": 38.846,
+       "teplota_max_c": 41
+      },
+      "prepis": {
+       "s": 3.5835401999938767,
+       "vram_spicka_mb": 2441.63671875,
+       "ram_spicka_mb": 813.48828125,
+       "ram_soukroma_spicka_mb": 4159.06640625,
+       "cpu_prumer": 19.96512641673932,
+       "cpu_spicka": 22.85276073619632,
+       "cpu_procesu": 12.208597520428194,
+       "gpu_prumer": 61.52777777777778,
+       "gpu_spicka": 98,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 91.18780555555556,
+       "prikon_spicka_w": 122.153,
+       "teplota_max_c": 53
+      },
+      "uvolneni": {
+       "s": 0.037541100013186224,
+       "vram_spicka_mb": 2345.63671875,
+       "ram_spicka_mb": 803.07421875,
+       "ram_soukroma_spicka_mb": 4021.39453125,
+       "cpu_prumer": 3.7037037037037037,
+       "cpu_spicka": 3.7037037037037037,
+       "cpu_procesu": 4.16210499812519,
+       "gpu_prumer": 3.0,
+       "gpu_spicka": 3,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 50.246,
+       "prikon_spicka_w": 50.246,
+       "teplota_max_c": 41
+      }
+     }
+    },
+    {
+     "faze": "prepis:turbo",
+     "zaklad": {
+      "vram_mb": 2576.25390625,
+      "ram_mb": 43.08203125,
+      "ram_soukroma_mb": 34.1328125
+     },
+     "po": {
+      "vram_mb": 2423.94921875,
+      "ram_mb": 802.578125,
+      "ram_soukroma_mb": 3925.0
+     },
+     "po_uvolneni": {
+      "vram_mb": 303.94921875,
+      "ram_mb": 785.63671875,
+      "ram_soukroma_mb": 1888.17578125
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.23065530000894796,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 166.97265625,
+       "ram_soukroma_spicka_mb": 746.20703125,
+       "cpu_prumer": 17.704918032786885,
+       "cpu_spicka": 17.704918032786885,
+       "cpu_procesu": 9.483848842472463,
+       "gpu_prumer": 24.0,
+       "gpu_spicka": 24,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 23.18675,
+       "prikon_spicka_w": 23.441,
+       "teplota_max_c": 39
+      },
+      "nacteni": {
+       "s": 1.4960073999973247,
+       "vram_spicka_mb": 2177.01171875,
+       "ram_spicka_mb": 1734.15625,
+       "ram_soukroma_spicka_mb": 3055.87109375,
+       "cpu_prumer": 10.95890410958904,
+       "cpu_spicka": 11.376404494382022,
+       "cpu_procesu": 5.222233526394302,
+       "gpu_prumer": 14.9375,
+       "gpu_spicka": 36,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 29.821375,
+       "prikon_spicka_w": 37.852,
+       "teplota_max_c": 40
+      },
+      "prepis": {
+       "s": 3.6390914999938104,
+       "vram_spicka_mb": 2423.94921875,
+       "ram_spicka_mb": 811.96875,
+       "ram_soukroma_spicka_mb": 4126.80078125,
+       "cpu_prumer": 18.9453125,
+       "cpu_spicka": 21.524663677130047,
+       "cpu_procesu": 11.67873904793883,
+       "gpu_prumer": 52.97142857142857,
+       "gpu_spicka": 81,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 89.62765714285713,
+       "prikon_spicka_w": 117.848,
+       "teplota_max_c": 54
+      },
+      "uvolneni": {
+       "s": 0.03207010000187438,
+       "vram_spicka_mb": 2447.94921875,
+       "ram_spicka_mb": 802.58203125,
+       "ram_soukroma_spicka_mb": 3925.0,
+       "cpu_prumer": 8.19672131147541,
+       "cpu_spicka": 8.19672131147541,
+       "cpu_procesu": 2.4360697345949616,
+       "gpu_prumer": 6.0,
+       "gpu_spicka": 6,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 47.066,
+       "prikon_spicka_w": 47.066,
+       "teplota_max_c": 41
+      }
+     }
+    }
+   ],
+   "prepis:medium": [
+    {
+     "faze": "prepis:medium",
+     "zaklad": {
+      "vram_mb": 2591.25390625,
+      "ram_mb": 43.06640625,
+      "ram_soukroma_mb": 34.09375
+     },
+     "po": {
+      "vram_mb": 2247.63671875,
+      "ram_mb": 804.3203125,
+      "ram_soukroma_mb": 3894.87890625
+     },
+     "po_uvolneni": {
+      "vram_mb": 263.57421875,
+      "ram_mb": 786.140625,
+      "ram_soukroma_mb": 1888.77734375
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.2342521999962628,
+       "vram_spicka_mb": -16.3125,
+       "ram_spicka_mb": 164.03125,
+       "ram_soukroma_spicka_mb": 742.67578125,
+       "cpu_prumer": 20.344827586206897,
+       "cpu_spicka": 20.344827586206897,
+       "cpu_procesu": 9.338226065902045,
+       "gpu_prumer": 25.0,
+       "gpu_spicka": 26,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 22.009999999999998,
+       "prikon_spicka_w": 22.031,
+       "teplota_max_c": 39
+      },
+      "nacteni": {
+       "s": 1.4289234000025317,
+       "vram_spicka_mb": 2032.69921875,
+       "ram_spicka_mb": 1705.21875,
+       "ram_soukroma_spicka_mb": 2927.22265625,
+       "cpu_prumer": 10.179640718562874,
+       "cpu_spicka": 10.02865329512894,
+       "cpu_procesu": 5.358054882428572,
+       "gpu_prumer": 15.75,
+       "gpu_spicka": 49,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 29.52225,
+       "prikon_spicka_w": 38.282,
+       "teplota_max_c": 40
+      },
+      "prepis": {
+       "s": 7.136637699994026,
+       "vram_spicka_mb": 2343.63671875,
+       "ram_spicka_mb": 809.26171875,
+       "ram_soukroma_spicka_mb": 3996.03125,
+       "cpu_prumer": 18.537228201186032,
+       "cpu_spicka": 25.74404761904762,
+       "cpu_procesu": 10.377786166735351,
+       "gpu_prumer": 66.98529411764706,
+       "gpu_spicka": 84,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 94.82616176470589,
+       "prikon_spicka_w": 109.922,
+       "teplota_max_c": 52
+      },
+      "uvolneni": {
+       "s": 0.035427399998297915,
+       "vram_spicka_mb": 2247.57421875,
+       "ram_spicka_mb": 804.32421875,
+       "ram_soukroma_spicka_mb": 3798.6875,
+       "cpu_prumer": 25.0,
+       "cpu_spicka": 25.0,
+       "cpu_procesu": 2.205214043473511,
+       "gpu_prumer": 3.5,
+       "gpu_spicka": 5,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 49.213499999999996,
+       "prikon_spicka_w": 51.539,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "prepis:medium",
+     "zaklad": {
+      "vram_mb": 2699.87890625,
+      "ram_mb": 43.1171875,
+      "ram_soukroma_mb": 34.1484375
+     },
+     "po": {
+      "vram_mb": 2039.328125,
+      "ram_mb": 803.8515625,
+      "ram_soukroma_mb": 3766.1015625
+     },
+     "po_uvolneni": {
+      "vram_mb": 157.265625,
+      "ram_mb": 786.4296875,
+      "ram_soukroma_mb": 1889.96875
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.22718359999998938,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 166.40625,
+       "ram_soukroma_spicka_mb": 744.99609375,
+       "cpu_prumer": 21.47887323943662,
+       "cpu_spicka": 21.47887323943662,
+       "cpu_procesu": 11.692085168120077,
+       "gpu_prumer": 27.75,
+       "gpu_spicka": 28,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 22.2945,
+       "prikon_spicka_w": 22.39,
+       "teplota_max_c": 39
+      },
+      "nacteni": {
+       "s": 1.4406470999965677,
+       "vram_spicka_mb": 2049.01171875,
+       "ram_spicka_mb": 1669.546875,
+       "ram_soukroma_spicka_mb": 2927.05078125,
+       "cpu_prumer": 10.543478260869565,
+       "cpu_spicka": 10.37463976945245,
+       "cpu_procesu": 5.205993889841494,
+       "gpu_prumer": 13.625,
+       "gpu_spicka": 28,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 29.6688125,
+       "prikon_spicka_w": 40.171,
+       "teplota_max_c": 41
+      },
+      "prepis": {
+       "s": 7.225144000010914,
+       "vram_spicka_mb": 2209.26171875,
+       "ram_spicka_mb": 808.80078125,
+       "ram_soukroma_spicka_mb": 3931.37109375,
+       "cpu_prumer": 19.12242686890574,
+       "cpu_spicka": 30.279503105590063,
+       "cpu_procesu": 10.315538347732227,
+       "gpu_prumer": 64.57971014492753,
+       "gpu_spicka": 86,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 94.6636231884058,
+       "prikon_spicka_w": 108.547,
+       "teplota_max_c": 50
+      },
+      "uvolneni": {
+       "s": 0.033361199995852076,
+       "vram_spicka_mb": 2141.265625,
+       "ram_spicka_mb": 803.85546875,
+       "ram_soukroma_spicka_mb": 3766.1015625,
+       "cpu_prumer": 4.25531914893617,
+       "cpu_spicka": 4.25531914893617,
+       "cpu_procesu": 4.683584523920817,
+       "gpu_prumer": 3.5,
+       "gpu_spicka": 5,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 50.471999999999994,
+       "prikon_spicka_w": 51.473,
+       "teplota_max_c": 43
+      }
+     }
+    }
+   ],
+   "casovani": [
+    {
+     "faze": "casovani",
+     "zaklad": {
+      "vram_mb": 2701.6953125,
+      "ram_mb": 43.22265625,
+      "ram_soukroma_mb": 34.25390625
+     },
+     "po": {
+      "vram_mb": 1993.8828125,
+      "ram_mb": 1182.765625,
+      "ram_soukroma_mb": 4346.34375
+     },
+     "po_uvolneni": {
+      "vram_mb": 77.8828125,
+      "ram_mb": 1182.79296875,
+      "ram_soukroma_mb": 2642.83203125
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "model": "comodoro/wav2vec2-xls-r-300m-cs-250",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "torch": "2.11.0+cu128"
+     },
+     "useky": {
+      "knihovny": {
+       "s": 4.9105137000005925,
+       "vram_spicka_mb": 44.30859375,
+       "ram_spicka_mb": 738.62109375,
+       "ram_soukroma_spicka_mb": 1752.1328125,
+       "cpu_prumer": 13.375694996028594,
+       "cpu_spicka": 22.818791946308725,
+       "cpu_procesu": 4.597915081674098,
+       "gpu_prumer": 27.543478260869566,
+       "gpu_spicka": 99,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 23.618065217391305,
+       "prikon_spicka_w": 35.642,
+       "teplota_max_c": 40
+      },
+      "nacteni": {
+       "s": 1.2345166000013705,
+       "vram_spicka_mb": 1483.0078125,
+       "ram_spicka_mb": 2065.54296875,
+       "ram_soukroma_spicka_mb": 3338.34765625,
+       "cpu_prumer": 21.008939974457217,
+       "cpu_spicka": 11.794871794871796,
+       "cpu_procesu": 17.276499157626816,
+       "gpu_prumer": 1.2857142857142858,
+       "gpu_spicka": 3,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 36.184714285714286,
+       "prikon_spicka_w": 38.073,
+       "teplota_max_c": 40
+      },
+      "casovani": {
+       "s": 1.0517145000048913,
+       "vram_spicka_mb": 2033.0078125,
+       "ram_spicka_mb": 1182.76171875,
+       "ram_soukroma_spicka_mb": 4346.34375,
+       "cpu_prumer": 7.674772036474164,
+       "cpu_spicka": 8.433734939759036,
+       "cpu_procesu": 4.605574992051049,
+       "gpu_prumer": 39.583333333333336,
+       "gpu_spicka": 67,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 63.56733333333333,
+       "prikon_spicka_w": 142.593,
+       "teplota_max_c": 55
+      },
+      "uvolneni": {
+       "s": 0.08475720000569709,
+       "vram_spicka_mb": 1993.8828125,
+       "ram_spicka_mb": 1182.79296875,
+       "ram_soukroma_spicka_mb": 4346.34375,
+       "cpu_prumer": 6.504065040650406,
+       "cpu_spicka": 6.504065040650406,
+       "cpu_procesu": 5.530503602861966,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 47.453,
+       "prikon_spicka_w": 47.453,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "casovani",
+     "zaklad": {
+      "vram_mb": 2550.56640625,
+      "ram_mb": 43.20703125,
+      "ram_soukroma_mb": 34.25
+     },
+     "po": {
+      "vram_mb": 2141.76171875,
+      "ram_mb": 1181.80078125,
+      "ram_soukroma_mb": 4345.5390625
+     },
+     "po_uvolneni": {
+      "vram_mb": 225.63671875,
+      "ram_mb": 1181.828125,
+      "ram_soukroma_mb": 2638.765625
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "model": "comodoro/wav2vec2-xls-r-300m-cs-250",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "torch": "2.11.0+cu128"
+     },
+     "useky": {
+      "knihovny": {
+       "s": 4.308837799995672,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 738.81640625,
+       "ram_soukroma_spicka_mb": 1752.13671875,
+       "cpu_prumer": 8.147341680275812,
+       "cpu_spicka": 10.945945945945946,
+       "cpu_procesu": 4.587228834656958,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.863024390243904,
+       "prikon_spicka_w": 22.763,
+       "teplota_max_c": 38
+      },
+      "nacteni": {
+       "s": 1.2353202999947825,
+       "vram_spicka_mb": 1367.01171875,
+       "ram_spicka_mb": 2112.63671875,
+       "ram_soukroma_spicka_mb": 3333.46875,
+       "cpu_prumer": 21.86904005085823,
+       "cpu_spicka": 7.886435331230284,
+       "cpu_procesu": 17.960928837722257,
+       "gpu_prumer": 7.0,
+       "gpu_spicka": 28,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.901625,
+       "prikon_spicka_w": 22.627,
+       "teplota_max_c": 38
+      },
+      "casovani": {
+       "s": 1.02300909999758,
+       "vram_spicka_mb": 2145.07421875,
+       "ram_spicka_mb": 1181.80078125,
+       "ram_soukroma_spicka_mb": 4345.5390625,
+       "cpu_prumer": 9.225957779515246,
+       "cpu_spicka": 10.685805422647528,
+       "cpu_procesu": 5.269381279221027,
+       "gpu_prumer": 52.63636363636363,
+       "gpu_spicka": 76,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 59.11772727272727,
+       "prikon_spicka_w": 125.316,
+       "teplota_max_c": 54
+      },
+      "uvolneni": {
+       "s": 0.08256369999435265,
+       "vram_spicka_mb": 2141.76171875,
+       "ram_spicka_mb": 1181.828125,
+       "ram_soukroma_spicka_mb": 4345.5390625,
+       "cpu_prumer": 6.0,
+       "cpu_spicka": 6.0,
+       "cpu_procesu": 4.731195428823063,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 48.834,
+       "prikon_spicka_w": 48.834,
+       "teplota_max_c": 40
+      }
+     }
+    }
+   ],
+   "demucs": [
+    {
+     "faze": "demucs",
+     "zaklad": {
+      "vram_mb": 2557.69140625,
+      "ram_mb": 43.25390625,
+      "ram_soukroma_mb": 34.29296875
+     },
+     "po": {
+      "vram_mb": 951.01171875,
+      "ram_mb": 1521.8828125,
+      "ram_soukroma_mb": 3562.83203125
+     },
+     "po_uvolneni": {
+      "vram_mb": 227.01171875,
+      "ram_mb": 1521.9140625,
+      "ram_soukroma_mb": 3054.03515625
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "delka_s": 189.0104375
+     },
+     "useky": {
+      "knihovny": {
+       "s": 1.5898531999991974,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 565.39453125,
+       "ram_soukroma_spicka_mb": 1550.46875,
+       "cpu_prumer": 7.517309594460929,
+       "cpu_spicka": 8.04093567251462,
+       "cpu_procesu": 4.324298620780504,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.16375,
+       "prikon_spicka_w": 21.199,
+       "teplota_max_c": 37
+      },
+      "nacteni": {
+       "s": 0.4216193000029307,
+       "vram_spicka_mb": 341.01171875,
+       "ram_spicka_mb": 898.26171875,
+       "ram_soukroma_spicka_mb": 2179.62890625,
+       "cpu_prumer": 52.50463821892394,
+       "cpu_spicka": 52.50463821892394,
+       "cpu_procesu": 47.992051122563296,
+       "gpu_prumer": 8.666666666666666,
+       "gpu_spicka": 26,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.139666666666667,
+       "prikon_spicka_w": 21.162,
+       "teplota_max_c": 37
+      },
+      "demucs": {
+       "s": 3.357864099991275,
+       "vram_spicka_mb": 951.01171875,
+       "ram_spicka_mb": 1868.8515625,
+       "ram_soukroma_spicka_mb": 3942.7265625,
+       "cpu_prumer": 58.24610374505699,
+       "cpu_spicka": 63.6896046852123,
+       "cpu_procesu": 55.280676785127284,
+       "gpu_prumer": 67.0,
+       "gpu_spicka": 92,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 101.83672727272727,
+       "prikon_spicka_w": 152.789,
+       "teplota_max_c": 54
+      },
+      "uvolneni": {
+       "s": 0.038572000004933216,
+       "vram_spicka_mb": 951.01171875,
+       "ram_spicka_mb": 1521.9140625,
+       "ram_soukroma_spicka_mb": 3562.83203125,
+       "cpu_prumer": 8.333333333333334,
+       "cpu_spicka": 8.333333333333334,
+       "cpu_procesu": 2.0254329562897464,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 50.994,
+       "prikon_spicka_w": 56.791,
+       "teplota_max_c": 41
+      }
+     }
+    },
+    {
+     "faze": "demucs",
+     "zaklad": {
+      "vram_mb": 2551.21875,
+      "ram_mb": 43.26953125,
+      "ram_soukroma_mb": 34.30078125
+     },
+     "po": {
+      "vram_mb": 951.26171875,
+      "ram_mb": 1522.9609375,
+      "ram_soukroma_mb": 3563.65625
+     },
+     "po_uvolneni": {
+      "vram_mb": 227.19921875,
+      "ram_mb": 1522.9921875,
+      "ram_soukroma_mb": 3055.7421875
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "delka_s": 189.0104375
+     },
+     "useky": {
+      "knihovny": {
+       "s": 1.5564520999905653,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 565.33203125,
+       "ram_soukroma_spicka_mb": 1550.30078125,
+       "cpu_prumer": 7.060590886329495,
+       "cpu_spicka": 7.518796992481203,
+       "cpu_procesu": 4.417097063277228,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.6065,
+       "prikon_spicka_w": 22.1,
+       "teplota_max_c": 38
+      },
+      "nacteni": {
+       "s": 0.4107126999879256,
+       "vram_spicka_mb": 341.26171875,
+       "ram_spicka_mb": 918.65234375,
+       "ram_soukroma_spicka_mb": 2177.328125,
+       "cpu_prumer": 51.301115241635685,
+       "cpu_spicka": 51.301115241635685,
+       "cpu_procesu": 47.364313303610764,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.469,
+       "prikon_spicka_w": 21.469,
+       "teplota_max_c": 37
+      },
+      "demucs": {
+       "s": 3.332242900010897,
+       "vram_spicka_mb": 951.26171875,
+       "ram_spicka_mb": 1810.03125,
+       "ram_soukroma_spicka_mb": 3795.484375,
+       "cpu_prumer": 58.59154929577465,
+       "cpu_spicka": 66.0,
+       "cpu_procesu": 55.752613352223655,
+       "gpu_prumer": 61.84848484848485,
+       "gpu_spicka": 92,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 98.43569696969698,
+       "prikon_spicka_w": 152.951,
+       "teplota_max_c": 54
+      },
+      "uvolneni": {
+       "s": 0.038846699986606836,
+       "vram_spicka_mb": 951.19921875,
+       "ram_spicka_mb": 1522.9921875,
+       "ram_soukroma_spicka_mb": 3563.65625,
+       "cpu_prumer": 12.962962962962964,
+       "cpu_spicka": 12.962962962962964,
+       "cpu_procesu": 8.044441358152444,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 46.548,
+       "prikon_spicka_w": 46.548,
+       "teplota_max_c": 40
+      }
+     }
+    }
+   ],
+   "cely": [
+    {
+     "faze": "cely",
+     "zaklad": {
+      "vram_mb": 2547.40625,
+      "ram_mb": 43.01953125,
+      "ram_soukroma_mb": 34.03125
+     },
+     "po": {
+      "vram_mb": 6069.94921875,
+      "ram_mb": 1709.578125,
+      "ram_soukroma_mb": 8912.61328125
+     },
+     "po_uvolneni": {
+      "vram_mb": 246.44921875,
+      "ram_mb": 1702.3515625,
+      "ram_soukroma_mb": 3289.296875
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 19.313229199993657,
+       "vram_spicka_mb": 6069.94921875,
+       "ram_spicka_mb": 3146.6171875,
+       "ram_soukroma_spicka_mb": 8924.171875,
+       "cpu_prumer": 12.410559081537777,
+       "cpu_spicka": 22.48175182481752,
+       "cpu_procesu": 7.447129815041352,
+       "gpu_prumer": 44.0,
+       "gpu_spicka": 96,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 79.03824277456647,
+       "prikon_spicka_w": 129.682,
+       "teplota_max_c": 55
+      },
+      "uvolneni": {
+       "s": 0.11428069999965373,
+       "vram_spicka_mb": 6069.94921875,
+       "ram_spicka_mb": 1709.578125,
+       "ram_soukroma_spicka_mb": 8887.4453125,
+       "cpu_prumer": 8.450704225352112,
+       "cpu_spicka": 8.450704225352112,
+       "cpu_procesu": 4.101742463963034,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 44.797333333333334,
+       "prikon_spicka_w": 47.438,
+       "teplota_max_c": 41
+      }
+     }
+    },
+    {
+     "faze": "cely",
+     "zaklad": {
+      "vram_mb": 2544.84375,
+      "ram_mb": 43.16015625,
+      "ram_soukroma_mb": 34.19140625
+     },
+     "po": {
+      "vram_mb": 6063.07421875,
+      "ram_mb": 1709.625,
+      "ram_soukroma_mb": 8911.31640625
+     },
+     "po_uvolneni": {
+      "vram_mb": 243.07421875,
+      "ram_mb": 1702.40234375,
+      "ram_soukroma_mb": 3289.76171875
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 18.889052400001674,
+       "vram_spicka_mb": 6063.07421875,
+       "ram_spicka_mb": 3067.11328125,
+       "ram_soukroma_spicka_mb": 8922.875,
+       "cpu_prumer": 10.935043442283822,
+       "cpu_spicka": 25.25399129172714,
+       "cpu_procesu": 7.535780354973624,
+       "gpu_prumer": 45.24260355029586,
+       "gpu_spicka": 96,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 80.14184615384615,
+       "prikon_spicka_w": 128.739,
+       "teplota_max_c": 55
+      },
+      "uvolneni": {
+       "s": 0.10945790000550915,
+       "vram_spicka_mb": 6063.07421875,
+       "ram_spicka_mb": 1709.625,
+       "ram_soukroma_spicka_mb": 8887.8984375,
+       "cpu_prumer": 5.095541401273885,
+       "cpu_spicka": 5.095541401273885,
+       "cpu_procesu": 3.5687236826244555,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 45.349,
+       "prikon_spicka_w": 45.349,
+       "teplota_max_c": 43
+      }
+     }
+    }
+   ],
+   "cely_hlas": [
+    {
+     "faze": "cely_hlas",
+     "zaklad": {
+      "vram_mb": 2542.90625,
+      "ram_mb": 43.046875,
+      "ram_soukroma_mb": 34.078125
+     },
+     "po": {
+      "vram_mb": 5877.01171875,
+      "ram_mb": 2123.109375,
+      "ram_soukroma_mb": 9109.19140625
+     },
+     "po_uvolneni": {
+      "vram_mb": 245.01171875,
+      "ram_mb": 2115.8828125,
+      "ram_soukroma_mb": 3685.1953125
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 22.77074310000171,
+       "vram_spicka_mb": 5877.01171875,
+       "ram_spicka_mb": 4437.921875,
+       "ram_soukroma_spicka_mb": 9299.32421875,
+       "cpu_prumer": 19.96291718170581,
+       "cpu_spicka": 64.20454545454545,
+       "cpu_procesu": 15.765158538017719,
+       "gpu_prumer": 48.858536585365854,
+       "gpu_spicka": 99,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 89.10641463414633,
+       "prikon_spicka_w": 153.312,
+       "teplota_max_c": 59
+      },
+      "uvolneni": {
+       "s": 0.10929769999347627,
+       "vram_spicka_mb": 5877.01171875,
+       "ram_spicka_mb": 2123.109375,
+       "ram_soukroma_spicka_mb": 9109.19140625,
+       "cpu_prumer": 11.764705882352942,
+       "cpu_spicka": 11.764705882352942,
+       "cpu_procesu": 5.0035362137779815,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 52.523,
+       "prikon_spicka_w": 68.319,
+       "teplota_max_c": 44
+      }
+     }
+    },
+    {
+     "faze": "cely_hlas",
+     "zaklad": {
+      "vram_mb": 2542.90625,
+      "ram_mb": 43.21875,
+      "ram_soukroma_mb": 34.265625
+     },
+     "po": {
+      "vram_mb": 5814.26171875,
+      "ram_mb": 2111.3984375,
+      "ram_soukroma_mb": 9056.12109375
+     },
+     "po_uvolneni": {
+      "vram_mb": 222.26171875,
+      "ram_mb": 2104.171875,
+      "ram_soukroma_mb": 3672.328125
+     },
+     "extra": {
+      "zarizeni": "NVIDIA GeForce RTX 4070 SUPER (12 GB)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 22.01301660000172,
+       "vram_spicka_mb": 5814.26171875,
+       "ram_spicka_mb": 4499.078125,
+       "ram_soukroma_spicka_mb": 9287.44921875,
+       "cpu_prumer": 20.16120441714306,
+       "cpu_spicka": 64.05135520684736,
+       "cpu_procesu": 16.40719586791988,
+       "gpu_prumer": 49.42929292929293,
+       "gpu_spicka": 96,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 89.62502020202021,
+       "prikon_spicka_w": 154.001,
+       "teplota_max_c": 60
+      },
+      "uvolneni": {
+       "s": 0.11288500000955537,
+       "vram_spicka_mb": 5814.26171875,
+       "ram_spicka_mb": 2111.3984375,
+       "ram_soukroma_spicka_mb": 9056.12109375,
+       "cpu_prumer": 9.67741935483871,
+       "cpu_spicka": 9.67741935483871,
+       "cpu_procesu": 5.536608051974095,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 47.832,
+       "prikon_spicka_w": 47.832,
+       "teplota_max_c": 43
+      }
+     }
+    }
+   ],
+   "zruseni": [
+    {
+     "faze": "zruseni",
+     "zaklad": {
+      "vram_mb": 2520.15625,
+      "ram_mb": 43.26171875,
+      "ram_soukroma_mb": 34.3125
+     },
+     "po": {
+      "vram_mb": 4083.01171875,
+      "ram_mb": 803.359375,
+      "ram_soukroma_mb": 5817.4296875
+     },
+     "po_uvolneni": {
+      "vram_mb": 179.01171875,
+      "ram_mb": 786.5078125,
+      "ram_soukroma_mb": 1888.8515625
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "float16",
+      "delka_s": 189.0104375
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21450659999391064,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 161.20703125,
+       "ram_soukroma_spicka_mb": 746.26171875,
+       "cpu_prumer": 16.071428571428573,
+       "cpu_spicka": 16.071428571428573,
+       "cpu_procesu": 7.28415815664579,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.311,
+       "prikon_spicka_w": 21.311,
+       "teplota_max_c": 40
+      },
+      "nacteni": {
+       "s": 2.5260826000012457,
+       "vram_spicka_mb": 3937.01171875,
+       "ram_spicka_mb": 3070.02734375,
+       "ram_soukroma_spicka_mb": 4819.09375,
+       "cpu_prumer": 8.160703075957313,
+       "cpu_spicka": 9.72423802612482,
+       "cpu_procesu": 5.072082757703046,
+       "gpu_prumer": 8.6,
+       "gpu_spicka": 50,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 30.646720000000002,
+       "prikon_spicka_w": 39.819,
+       "teplota_max_c": 42
+      },
+      "prepis": {
+       "s": 3.8388600000034785,
+       "vram_spicka_mb": 4275.01171875,
+       "ram_spicka_mb": 811.87109375,
+       "ram_soukroma_spicka_mb": 6017.74609375,
+       "cpu_prumer": 13.582516339869281,
+       "cpu_spicka": 23.579545454545453,
+       "cpu_procesu": 9.40220534220245,
+       "gpu_prumer": 61.36842105263158,
+       "gpu_spicka": 89,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 94.34107894736843,
+       "prikon_spicka_w": 127.794,
+       "teplota_max_c": 52
+      },
+      "uvolneni": {
+       "s": 0.04182050000235904,
+       "vram_spicka_mb": 4083.01171875,
+       "ram_spicka_mb": 803.36328125,
+       "ram_soukroma_spicka_mb": 5785.36328125,
+       "cpu_prumer": 6.122448979591836,
+       "cpu_spicka": 6.122448979591836,
+       "cpu_procesu": 1.868102963752061,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 61.993,
+       "prikon_spicka_w": 61.993,
+       "teplota_max_c": 43
+      }
+     }
+    },
+    {
+     "faze": "zruseni",
+     "zaklad": {
+      "vram_mb": 2520.15625,
+      "ram_mb": 43.109375,
+      "ram_soukroma_mb": 34.12890625
+     },
+     "po": {
+      "vram_mb": 4083.01171875,
+      "ram_mb": 803.65234375,
+      "ram_soukroma_mb": 5816.91796875
+     },
+     "po_uvolneni": {
+      "vram_mb": 179.01171875,
+      "ram_mb": 786.9296875,
+      "ram_soukroma_mb": 1888.66015625
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "float16",
+      "delka_s": 189.0104375
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21839389999513514,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 161.09765625,
+       "ram_soukroma_spicka_mb": 746.07421875,
+       "cpu_prumer": 13.970588235294118,
+       "cpu_spicka": 13.970588235294118,
+       "cpu_procesu": 4.650427507465289,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 22.747,
+       "prikon_spicka_w": 23.473,
+       "teplota_max_c": 40
+      },
+      "nacteni": {
+       "s": 2.5514242999925045,
+       "vram_spicka_mb": 3937.01171875,
+       "ram_spicka_mb": 3189.75,
+       "ram_soukroma_spicka_mb": 4818.5,
+       "cpu_prumer": 7.515337423312883,
+       "cpu_spicka": 7.738998482549317,
+       "cpu_procesu": 5.2666661519369695,
+       "gpu_prumer": 12.807692307692308,
+       "gpu_spicka": 49,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 31.00846153846154,
+       "prikon_spicka_w": 37.277,
+       "teplota_max_c": 41
+      },
+      "prepis": {
+       "s": 3.752278700005263,
+       "vram_spicka_mb": 4275.01171875,
+       "ram_spicka_mb": 812.10546875,
+       "ram_soukroma_spicka_mb": 6016.421875,
+       "cpu_prumer": 13.498336106489184,
+       "cpu_spicka": 24.963072378138847,
+       "cpu_procesu": 9.24438262007333,
+       "gpu_prumer": 64.78378378378379,
+       "gpu_spicka": 88,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 96.42508108108109,
+       "prikon_spicka_w": 127.313,
+       "teplota_max_c": 54
+      },
+      "uvolneni": {
+       "s": 0.03853619999426883,
+       "vram_spicka_mb": 4083.01171875,
+       "ram_spicka_mb": 803.65625,
+       "ram_soukroma_spicka_mb": 5784.8515625,
+       "cpu_prumer": 8.695652173913043,
+       "cpu_spicka": 8.695652173913043,
+       "cpu_procesu": 6.081943731734231,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 53.371,
+       "prikon_spicka_w": 61.292,
+       "teplota_max_c": 43
+      }
+     }
+    }
+   ],
+   "export:h264_nvenc": [
+    {
+     "faze": "export:h264_nvenc",
+     "zaklad": {
+      "vram_mb": 2520.15625,
+      "ram_mb": 43.30859375,
+      "ram_soukroma_mb": 34.33984375
+     },
+     "po": {
+      "vram_mb": -0.5,
+      "ram_mb": 60.23828125,
+      "ram_soukroma_mb": 43.5
+     },
+     "extra": {
+      "kodek": "h264_nvenc",
+      "velikost_mb": 249.53238201141357,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 19.592980399989756,
+       "vram_spicka_mb": 273.07421875,
+       "ram_spicka_mb": 539.9453125,
+       "ram_soukroma_spicka_mb": 790.80078125,
+       "cpu_prumer": 15.574685158616292,
+       "cpu_spicka": 20.059435364041605,
+       "cpu_procesu": 13.441516789356749,
+       "gpu_prumer": 5.946524064171123,
+       "gpu_spicka": 10,
+       "koder_spicka": 100,
+       "prikon_prumer_w": 53.12801604278075,
+       "prikon_spicka_w": 55.114,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "export:h264_nvenc",
+     "zaklad": {
+      "vram_mb": 2519.65625,
+      "ram_mb": 43.2109375,
+      "ram_soukroma_mb": 34.23046875
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 60.24609375,
+      "ram_soukroma_mb": 43.7265625
+     },
+     "extra": {
+      "kodek": "h264_nvenc",
+      "velikost_mb": 249.53238201141357,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 19.569215900002746,
+       "vram_spicka_mb": 269.82421875,
+       "ram_spicka_mb": 540.26171875,
+       "ram_soukroma_spicka_mb": 788.44921875,
+       "cpu_prumer": 15.536926147704591,
+       "cpu_spicka": 21.865889212827987,
+       "cpu_procesu": 13.553653675003034,
+       "gpu_prumer": 5.870967741935484,
+       "gpu_spicka": 10,
+       "koder_spicka": 100,
+       "prikon_prumer_w": 52.90605376344086,
+       "prikon_spicka_w": 55.034,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "export:hevc_nvenc": [
+    {
+     "faze": "export:hevc_nvenc",
+     "zaklad": {
+      "vram_mb": 2519.65625,
+      "ram_mb": 43.421875,
+      "ram_soukroma_mb": 34.4296875
+     },
+     "po": {
+      "vram_mb": -4.5625,
+      "ram_mb": 59.6875,
+      "ram_soukroma_mb": 43.125
+     },
+     "extra": {
+      "kodek": "hevc_nvenc",
+      "velikost_mb": 169.0741662979126,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 15.590286799997557,
+       "vram_spicka_mb": 271.23046875,
+       "ram_spicka_mb": 525.59375,
+       "ram_soukroma_spicka_mb": 775.515625,
+       "cpu_prumer": 19.222289035878934,
+       "cpu_spicka": 23.042168674698797,
+       "cpu_procesu": 17.158119246404237,
+       "gpu_prumer": 7.25503355704698,
+       "gpu_spicka": 27,
+       "koder_spicka": 100,
+       "prikon_prumer_w": 54.80475838926174,
+       "prikon_spicka_w": 57.743,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "export:hevc_nvenc",
+     "zaklad": {
+      "vram_mb": 2511.34375,
+      "ram_mb": 43.16015625,
+      "ram_soukroma_mb": 34.1796875
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 59.97265625,
+      "ram_soukroma_mb": 43.16796875
+     },
+     "extra": {
+      "kodek": "hevc_nvenc",
+      "velikost_mb": 169.0741662979126,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 15.593077900004573,
+       "vram_spicka_mb": 271.23046875,
+       "ram_spicka_mb": 525.7265625,
+       "ram_soukroma_spicka_mb": 776.6796875,
+       "cpu_prumer": 19.703570176756298,
+       "cpu_spicka": 26.053042121684868,
+       "cpu_procesu": 17.260262965781827,
+       "gpu_prumer": 7.10738255033557,
+       "gpu_spicka": 11,
+       "koder_spicka": 100,
+       "prikon_prumer_w": 54.86358389261745,
+       "prikon_spicka_w": 57.718,
+       "teplota_max_c": 41
+      }
+     }
+    }
+   ],
+   "export:libx264": [
+    {
+     "faze": "export:libx264",
+     "zaklad": {
+      "vram_mb": 2511.34375,
+      "ram_mb": 42.93359375,
+      "ram_soukroma_mb": 33.96484375
+     },
+     "po": {
+      "vram_mb": -0.125,
+      "ram_mb": 59.640625,
+      "ram_soukroma_mb": 42.87109375
+     },
+     "extra": {
+      "kodek": "libx264",
+      "velikost_mb": 151.02888679504395,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 40.84138379999786,
+       "vram_spicka_mb": 3.625,
+       "ram_spicka_mb": 1264.5,
+       "ram_soukroma_spicka_mb": 1439.0078125,
+       "cpu_prumer": 92.70158129218532,
+       "cpu_spicka": 99.48387096774194,
+       "cpu_procesu": 90.0645138032809,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.1053489010989,
+       "prikon_spicka_w": 21.477,
+       "teplota_max_c": 38
+      }
+     }
+    },
+    {
+     "faze": "export:libx264",
+     "zaklad": {
+      "vram_mb": 2511.21875,
+      "ram_mb": 43.30078125,
+      "ram_soukroma_mb": 34.33203125
+     },
+     "po": {
+      "vram_mb": 50.53515625,
+      "ram_mb": 60.04296875,
+      "ram_soukroma_mb": 43.4921875
+     },
+     "extra": {
+      "kodek": "libx264",
+      "velikost_mb": 151.02888679504395,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 41.18209000000206,
+       "vram_spicka_mb": 130.125,
+       "ram_spicka_mb": 1265.09765625,
+       "ram_soukroma_spicka_mb": 1439.625,
+       "cpu_prumer": 92.88776749127334,
+       "cpu_spicka": 99.05405405405405,
+       "cpu_procesu": 89.79935209698718,
+       "gpu_prumer": 1.0546448087431695,
+       "gpu_spicka": 44,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.94689617486339,
+       "prikon_spicka_w": 21.409,
+       "teplota_max_c": 37
+      }
+     }
+    }
+   ],
+   "export:libx265": [
+    {
+     "faze": "export:libx265",
+     "zaklad": {
+      "vram_mb": 2559.21875,
+      "ram_mb": 43.00390625,
+      "ram_soukroma_mb": 34.01171875
+     },
+     "po": {
+      "vram_mb": -85.25,
+      "ram_mb": 60.00390625,
+      "ram_soukroma_mb": 44.08984375
+     },
+     "extra": {
+      "kodek": "libx265",
+      "velikost_mb": 83.27249336242676,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 102.48510439999518,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1045.59375,
+       "ram_soukroma_spicka_mb": 1064.96484375,
+       "cpu_prumer": 68.44515912693574,
+       "cpu_spicka": 82.84457478005865,
+       "cpu_procesu": 65.94250978779623,
+       "gpu_prumer": 0.008376963350785341,
+       "gpu_spicka": 4,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.151130890052357,
+       "prikon_spicka_w": 20.299,
+       "teplota_max_c": 38
+      }
+     }
+    },
+    {
+     "faze": "export:libx265",
+     "zaklad": {
+      "vram_mb": 2481.21875,
+      "ram_mb": 43.1953125,
+      "ram_soukroma_mb": 34.21875
+     },
+     "po": {
+      "vram_mb": 95.28515625,
+      "ram_mb": 60.0859375,
+      "ram_soukroma_mb": 43.96875
+     },
+     "extra": {
+      "kodek": "libx265",
+      "velikost_mb": 83.27249336242676,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 114.01262419999694,
+       "vram_spicka_mb": 318.86328125,
+       "ram_spicka_mb": 1037.04296875,
+       "ram_soukroma_spicka_mb": 1062.921875,
+       "cpu_prumer": 68.39176938941915,
+       "cpu_spicka": 86.32352941176471,
+       "cpu_procesu": 65.22920753016226,
+       "gpu_prumer": 2.0500472143531634,
+       "gpu_spicka": 99,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 22.42090651558074,
+       "prikon_spicka_w": 38.127,
+       "teplota_max_c": 41
+      }
+     }
+    }
+   ],
+   "export:prores": [
+    {
+     "faze": "export:prores",
+     "zaklad": {
+      "vram_mb": 2586.69140625,
+      "ram_mb": 43.03515625,
+      "ram_soukroma_mb": 34.046875
+     },
+     "po": {
+      "vram_mb": -24.84765625,
+      "ram_mb": 59.78515625,
+      "ram_soukroma_mb": 43.05078125
+     },
+     "extra": {
+      "kodek": "prores_ks",
+      "velikost_mb": 4563.0845375061035,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 61.33148950000759,
+       "vram_spicka_mb": 4.71484375,
+       "ram_spicka_mb": 475.81640625,
+       "ram_soukroma_spicka_mb": 458.74609375,
+       "cpu_prumer": 99.40012990817276,
+       "cpu_spicka": 100.0,
+       "cpu_procesu": 95.14892019701034,
+       "gpu_prumer": 0.751412429378531,
+       "gpu_spicka": 17,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.062878531073448,
+       "prikon_spicka_w": 21.306,
+       "teplota_max_c": 40
+      }
+     }
+    },
+    {
+     "faze": "export:prores",
+     "zaklad": {
+      "vram_mb": 2561.84375,
+      "ram_mb": 43.1328125,
+      "ram_soukroma_mb": 34.14453125
+     },
+     "po": {
+      "vram_mb": -1115.84765625,
+      "ram_mb": 59.8046875,
+      "ram_soukroma_mb": 43.00390625
+     },
+     "extra": {
+      "kodek": "prores_ks",
+      "velikost_mb": 4563.0845375061035,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 60.403933399997186,
+       "vram_spicka_mb": 83.25,
+       "ram_spicka_mb": 475.66015625,
+       "ram_soukroma_spicka_mb": 457.40625,
+       "cpu_prumer": 99.44642764757619,
+       "cpu_spicka": 100.0,
+       "cpu_procesu": 96.72124679880983,
+       "gpu_prumer": 2.0588235294117645,
+       "gpu_spicka": 89,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 22.72116577540107,
+       "prikon_spicka_w": 35.93,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "export:pruhledne": [
+    {
+     "faze": "export:pruhledne",
+     "zaklad": {
+      "vram_mb": 1445.99609375,
+      "ram_mb": 43.25390625,
+      "ram_soukroma_mb": 34.296875
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 59.9609375,
+      "ram_soukroma_mb": 43.109375
+     },
+     "extra": {
+      "kodek": "prores_ks",
+      "velikost_mb": 1249.6507120132446,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 68.9684993000119,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1209.16796875,
+       "ram_soukroma_spicka_mb": 1187.765625,
+       "cpu_prumer": 94.15088144382423,
+       "cpu_spicka": 100.0,
+       "cpu_procesu": 89.18133912475805,
+       "gpu_prumer": 0.03896103896103896,
+       "gpu_spicka": 3,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.28256586270872,
+       "prikon_spicka_w": 21.417,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "export:pruhledne",
+     "zaklad": {
+      "vram_mb": 1445.99609375,
+      "ram_mb": 43.25,
+      "ram_soukroma_mb": 34.296875
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 60.03515625,
+      "ram_soukroma_mb": 43.296875
+     },
+     "extra": {
+      "kodek": "prores_ks",
+      "velikost_mb": 1249.6507120132446,
+      "delka_s": 189.010998,
+      "rozliseni": "1920×1080",
+      "fps": 30.0,
+      "kvalita": "vysoka"
+     },
+     "useky": {
+      "export": {
+       "s": 68.94855039998947,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1209.30078125,
+       "ram_soukroma_spicka_mb": 1188.44921875,
+       "cpu_prumer": 94.33015383918254,
+       "cpu_spicka": 100.0,
+       "cpu_procesu": 89.22413835115147,
+       "gpu_prumer": 0.0074487895716946,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.335035381750465,
+       "prikon_spicka_w": 21.415,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "editor": [
+    {
+     "faze": "editor",
+     "zaklad": {
+      "vram_mb": 1445.99609375,
+      "ram_mb": 43.328125,
+      "ram_soukroma_mb": 34.34765625
+     },
+     "extra": {
+      "prehravac": true,
+      "rozliseni": "1920×1080",
+      "delka_s": 189.010998
+     },
+     "useky": {
+      "klid_bez_videa": {
+       "s": 10.004176200003712,
+       "vram_spicka_mb": 21.0,
+       "ram_spicka_mb": 203.8203125,
+       "ram_soukroma_spicka_mb": 767.44140625,
+       "cpu_prumer": 7.295902408507977,
+       "cpu_spicka": 10.798816568047338,
+       "cpu_procesu": 0.7028314835155933,
+       "gpu_prumer": 8.073684210526316,
+       "gpu_spicka": 10,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.322863157894737,
+       "prikon_spicka_w": 28.797,
+       "teplota_max_c": 43
+      },
+      "klid_s_videem": {
+       "s": 10.017908099995111,
+       "vram_spicka_mb": 192.5625,
+       "ram_spicka_mb": 346.73828125,
+       "ram_soukroma_spicka_mb": 1013.140625,
+       "cpu_prumer": 6.762870514820593,
+       "cpu_spicka": 8.142857142857142,
+       "cpu_procesu": 0.4913076613272587,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.389191489361703,
+       "prikon_spicka_w": 21.673,
+       "teplota_max_c": 43
+      },
+      "prehravani": {
+       "s": 19.012383199995384,
+       "vram_spicka_mb": 189.58984375,
+       "ram_spicka_mb": 378.359375,
+       "ram_soukroma_spicka_mb": 1033.21875,
+       "cpu_prumer": 8.177186061801446,
+       "cpu_spicka": 11.25925925925926,
+       "cpu_procesu": 1.3272599618130003,
+       "gpu_prumer": 15.355555555555556,
+       "gpu_spicka": 43,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 24.16683888888889,
+       "prikon_spicka_w": 34.503,
+       "teplota_max_c": 44
+      }
+     }
+    },
+    {
+     "faze": "editor",
+     "zaklad": {
+      "vram_mb": 1474.02734375,
+      "ram_mb": 43.25390625,
+      "ram_soukroma_mb": 34.27734375
+     },
+     "extra": {
+      "prehravac": true,
+      "rozliseni": "1920×1080",
+      "delka_s": 189.010998
+     },
+     "useky": {
+      "klid_bez_videa": {
+       "s": 10.006160299992189,
+       "vram_spicka_mb": 8.9375,
+       "ram_spicka_mb": 204.1953125,
+       "ram_soukroma_spicka_mb": 767.859375,
+       "cpu_prumer": 7.748789251679425,
+       "cpu_spicka": 11.192930780559646,
+       "cpu_procesu": 0.6792690498877283,
+       "gpu_prumer": 8.273684210526316,
+       "gpu_spicka": 9,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.717031578947367,
+       "prikon_spicka_w": 23.123,
+       "teplota_max_c": 44
+      },
+      "klid_s_videem": {
+       "s": 10.003102900009253,
+       "vram_spicka_mb": 182.99609375,
+       "ram_spicka_mb": 350.890625,
+       "ram_soukroma_spicka_mb": 1019.4921875,
+       "cpu_prumer": 7.007014809041309,
+       "cpu_spicka": 8.448753462603879,
+       "cpu_procesu": 0.35145344750944707,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.35095744680851,
+       "prikon_spicka_w": 21.399,
+       "teplota_max_c": 44
+      },
+      "prehravani": {
+       "s": 19.005097800007206,
+       "vram_spicka_mb": 177.62109375,
+       "ram_spicka_mb": 381.5078125,
+       "ram_soukroma_spicka_mb": 1037.0,
+       "cpu_prumer": 8.1933465085639,
+       "cpu_spicka": 12.267080745341614,
+       "cpu_procesu": 1.1468962290734297,
+       "gpu_prumer": 17.655555555555555,
+       "gpu_spicka": 66,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 22.252466666666667,
+       "prikon_spicka_w": 24.255,
+       "teplota_max_c": 44
+      }
+     }
+    }
+   ]
+  },
+  "cpu": {
+   "pozadi": [
+    {
+     "faze": "pozadi",
+     "zaklad": {
+      "vram_mb": 1474.46484375,
+      "ram_mb": 43.078125,
+      "ram_soukroma_mb": 34.1015625
+     },
+     "extra": {},
+     "useky": {
+      "pozadi": {
+       "s": 15.009372300002724,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 43.2890625,
+       "ram_soukroma_spicka_mb": 34.16796875,
+       "cpu_prumer": 6.761473146845861,
+       "cpu_spicka": 8.98379970544919,
+       "cpu_procesu": 0.3175099467683359,
+       "gpu_prumer": 0.4142857142857143,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.1301,
+       "prikon_spicka_w": 21.45,
+       "teplota_max_c": 44
+      }
+     }
+    },
+    {
+     "faze": "pozadi",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.15625,
+      "ram_soukroma_mb": 34.1640625
+     },
+     "extra": {},
+     "useky": {
+      "pozadi": {
+       "s": 15.009493200006546,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 43.3671875,
+       "ram_soukroma_spicka_mb": 34.23046875,
+       "cpu_prumer": 6.744730679156909,
+       "cpu_spicka": 9.261939218523878,
+       "cpu_procesu": 0.3851728984425323,
+       "gpu_prumer": 0.17142857142857143,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.897007142857145,
+       "prikon_spicka_w": 21.031,
+       "teplota_max_c": 44
+      }
+     }
+    }
+   ],
+   "prepis:large-v3": [
+    {
+     "faze": "prepis:large-v3",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.21875,
+      "ram_soukroma_mb": 34.25390625
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 1801.04296875,
+      "ram_soukroma_mb": 7353.75
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 203.8828125,
+      "ram_soukroma_mb": 1004.84375
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "compute": "int8",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21279150000191294,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 137.65625,
+       "ram_soukroma_spicka_mb": 729.171875,
+       "cpu_prumer": 17.735849056603772,
+       "cpu_spicka": 17.735849056603772,
+       "cpu_procesu": 6.24143821528614,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.884,
+       "prikon_spicka_w": 20.884,
+       "teplota_max_c": 44
+      },
+      "nacteni": {
+       "s": 4.729298599995673,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 3035.94921875,
+       "ram_soukroma_spicka_mb": 7704.6015625,
+       "cpu_prumer": 61.00993377483444,
+       "cpu_spicka": 96.71428571428571,
+       "cpu_procesu": 54.761688128602614,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.913391304347826,
+       "prikon_spicka_w": 20.979,
+       "teplota_max_c": 44
+      },
+      "prepis": {
+       "s": 101.00312620001205,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2542.0859375,
+       "ram_soukroma_spicka_mb": 8097.2421875,
+       "cpu_prumer": 96.22215346534654,
+       "cpu_spicka": 99.0,
+       "cpu_procesu": 88.98858221676437,
+       "gpu_prumer": 0.004352557127312296,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.915313384113166,
+       "prikon_spicka_w": 21.453,
+       "teplota_max_c": 44
+      },
+      "uvolneni": {
+       "s": 0.10369879999780096,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1801.046875,
+       "ram_soukroma_spicka_mb": 7353.75,
+       "cpu_prumer": 14.814814814814815,
+       "cpu_spicka": 14.814814814814815,
+       "cpu_procesu": 5.273686870162403,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.183,
+       "prikon_spicka_w": 21.183,
+       "teplota_max_c": 43
+      }
+     }
+    },
+    {
+     "faze": "prepis:large-v3",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.0625,
+      "ram_soukroma_mb": 34.05859375
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 1801.16015625,
+      "ram_soukroma_mb": 7354.05859375
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 204.15625,
+      "ram_soukroma_mb": 1004.7578125
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "compute": "int8",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.2164951999875484,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 136.19140625,
+       "ram_soukroma_spicka_mb": 721.7109375,
+       "cpu_prumer": 17.94871794871795,
+       "cpu_spicka": 17.94871794871795,
+       "cpu_procesu": 5.4129375619755065,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.1045,
+       "prikon_spicka_w": 21.116,
+       "teplota_max_c": 43
+      },
+      "nacteni": {
+       "s": 4.8380369000078645,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 3170.5390625,
+       "ram_soukroma_spicka_mb": 8063.33203125,
+       "cpu_prumer": 61.56957928802589,
+       "cpu_spicka": 96.14285714285714,
+       "cpu_procesu": 55.226428719377,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.106021276595744,
+       "prikon_spicka_w": 21.188,
+       "teplota_max_c": 43
+      },
+      "prepis": {
+       "s": 99.02284550000331,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2540.87109375,
+       "ram_soukroma_spicka_mb": 8096.4453125,
+       "cpu_prumer": 95.33581059225423,
+       "cpu_spicka": 99.28571428571429,
+       "cpu_procesu": 89.2178903806567,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.683736666666668,
+       "prikon_spicka_w": 21.418,
+       "teplota_max_c": 43
+      },
+      "uvolneni": {
+       "s": 0.09516869999060873,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1801.16015625,
+       "ram_soukroma_spicka_mb": 7354.05859375,
+       "cpu_prumer": 7.633587786259542,
+       "cpu_spicka": 7.633587786259542,
+       "cpu_procesu": 4.925463939785416,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.368,
+       "prikon_spicka_w": 21.368,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "prepis:turbo": [
+    {
+     "faze": "prepis:turbo",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.28125,
+      "ram_soukroma_mb": 34.33203125
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 1085.3984375,
+      "ram_soukroma_mb": 4093.18359375
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 203.71484375,
+      "ram_soukroma_mb": 1004.70703125
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "compute": "int8",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21673320000991225,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 136.1328125,
+       "ram_soukroma_spicka_mb": 721.83203125,
+       "cpu_prumer": 13.214285714285714,
+       "cpu_spicka": 13.214285714285714,
+       "cpu_procesu": 6.127925947382582,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.33175,
+       "prikon_spicka_w": 21.346,
+       "teplota_max_c": 43
+      },
+      "nacteni": {
+       "s": 2.4441179999994347,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1803.37890625,
+       "ram_soukroma_spicka_mb": 3811.140625,
+       "cpu_prumer": 56.05095541401274,
+       "cpu_spicka": 91.28571428571429,
+       "cpu_procesu": 54.62732363986963,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.299125,
+       "prikon_spicka_w": 21.327,
+       "teplota_max_c": 43
+      },
+      "prepis": {
+       "s": 38.344055099994875,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1326.7109375,
+       "ram_soukroma_spicka_mb": 4335.38671875,
+       "cpu_prumer": 91.91931540342298,
+       "cpu_spicka": 95.85714285714286,
+       "cpu_procesu": 88.76661235030551,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.179283667621775,
+       "prikon_spicka_w": 21.347,
+       "teplota_max_c": 43
+      },
+      "uvolneni": {
+       "s": 0.058940299990354106,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1085.3984375,
+       "ram_soukroma_spicka_mb": 4093.18359375,
+       "cpu_prumer": 6.730769230769231,
+       "cpu_spicka": 6.730769230769231,
+       "cpu_procesu": 3.976481287647954,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.04,
+       "prikon_spicka_w": 21.04,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "prepis:turbo",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.14453125,
+      "ram_soukroma_mb": 34.171875
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 1086.29296875,
+      "ram_soukroma_mb": 4093.45703125
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 201.37890625,
+      "ram_soukroma_mb": 1001.765625
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "compute": "int8",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21556939999572933,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 137.49609375,
+       "ram_soukroma_spicka_mb": 723.1015625,
+       "cpu_prumer": 11.552346570397113,
+       "cpu_spicka": 11.552346570397113,
+       "cpu_procesu": 6.523421227817396,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.255,
+       "prikon_spicka_w": 21.255,
+       "teplota_max_c": 42
+      },
+      "nacteni": {
+       "s": 2.406013300002087,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1637.54296875,
+       "ram_soukroma_spicka_mb": 4039.65625,
+       "cpu_prumer": 55.55194805194805,
+       "cpu_spicka": 91.57142857142857,
+       "cpu_procesu": 54.323525559848996,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.226083333333335,
+       "prikon_spicka_w": 21.285,
+       "teplota_max_c": 42
+      },
+      "prepis": {
+       "s": 37.992076700000325,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1327.84765625,
+       "ram_soukroma_spicka_mb": 4335.80859375,
+       "cpu_prumer": 91.75164473684211,
+       "cpu_spicka": 95.42857142857143,
+       "cpu_procesu": 88.87338277562414,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.22031104651163,
+       "prikon_spicka_w": 21.42,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.060432500002207235,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1086.29296875,
+       "ram_soukroma_spicka_mb": 4093.45703125,
+       "cpu_prumer": 5.47945205479452,
+       "cpu_spicka": 5.47945205479452,
+       "cpu_procesu": 5.171058618931639,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.236,
+       "prikon_spicka_w": 21.236,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "prepis:medium": [
+    {
+     "faze": "prepis:medium",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.08984375,
+      "ram_soukroma_mb": 34.1171875
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 1009.28125,
+      "ram_soukroma_mb": 5096.9609375
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 183.71875,
+      "ram_soukroma_mb": 897.4765625
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "compute": "int8",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21348690000013448,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 137.6015625,
+       "ram_soukroma_spicka_mb": 728.68359375,
+       "cpu_prumer": 10.780669144981413,
+       "cpu_spicka": 10.780669144981413,
+       "cpu_procesu": 4.7573176621111655,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.74,
+       "prikon_spicka_w": 20.74,
+       "teplota_max_c": 42
+      },
+      "nacteni": {
+       "s": 2.345320399996126,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1763.6796875,
+       "ram_soukroma_spicka_mb": 5131.3515625,
+       "cpu_prumer": 55.895051477914315,
+       "cpu_spicka": 91.57142857142857,
+       "cpu_procesu": 54.86323958134357,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.77,
+       "prikon_spicka_w": 20.799,
+       "teplota_max_c": 42
+      },
+      "prepis": {
+       "s": 60.7268264000013,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1433.85546875,
+       "ram_soukroma_spicka_mb": 5521.26953125,
+       "cpu_prumer": 92.33015954709212,
+       "cpu_spicka": 98.14285714285714,
+       "cpu_procesu": 89.19940652455838,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.623394594594597,
+       "prikon_spicka_w": 21.194,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.06163630000082776,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1009.28125,
+       "ram_soukroma_spicka_mb": 5096.9609375,
+       "cpu_prumer": 6.382978723404255,
+       "cpu_spicka": 6.382978723404255,
+       "cpu_procesu": 5.070064231561648,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.12,
+       "prikon_spicka_w": 21.12,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "prepis:medium",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.23046875,
+      "ram_soukroma_mb": 34.26953125
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 1010.72265625,
+      "ram_soukroma_mb": 5098.8359375
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 183.98828125,
+      "ram_soukroma_mb": 897.17578125
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "compute": "int8",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21304970000346657,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 139.234375,
+       "ram_soukroma_spicka_mb": 725.58203125,
+       "cpu_prumer": 12.639405204460967,
+       "cpu_spicka": 12.639405204460967,
+       "cpu_procesu": 7.3339694915063305,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.259,
+       "prikon_spicka_w": 21.259,
+       "teplota_max_c": 42
+      },
+      "nacteni": {
+       "s": 2.3016822000063257,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1581.7890625,
+       "ram_soukroma_spicka_mb": 4917.9296875,
+       "cpu_prumer": 55.74829931972789,
+       "cpu_spicka": 91.42857142857143,
+       "cpu_procesu": 54.986956930740554,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.25208695652174,
+       "prikon_spicka_w": 21.26,
+       "teplota_max_c": 42
+      },
+      "prepis": {
+       "s": 60.80772880000586,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1433.88671875,
+       "ram_soukroma_spicka_mb": 5520.41796875,
+       "cpu_prumer": 91.74890773580057,
+       "cpu_spicka": 96.0,
+       "cpu_procesu": 89.27987210072344,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.96257761732852,
+       "prikon_spicka_w": 21.323,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.059346499998355284,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1010.72265625,
+       "ram_soukroma_spicka_mb": 5098.8359375,
+       "cpu_prumer": 4.0,
+       "cpu_spicka": 4.0,
+       "cpu_procesu": 3.949264067914627,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.174,
+       "prikon_spicka_w": 21.174,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "casovani": [
+    {
+     "faze": "casovani",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.0859375,
+      "ram_soukroma_mb": 34.10546875
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 2257.06640625,
+      "ram_soukroma_mb": 3662.4609375
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 1077.92578125,
+      "ram_soukroma_mb": 2474.53515625
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "model": "comodoro/wav2vec2-xls-r-300m-cs-250",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "torch": "2.11.0+cu128"
+     },
+     "useky": {
+      "knihovny": {
+       "s": 4.596498300001258,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 739.2109375,
+       "ram_soukroma_spicka_mb": 1752.6328125,
+       "cpu_prumer": 8.079605375063787,
+       "cpu_spicka": 12.244897959183673,
+       "cpu_procesu": 4.725064295138335,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.072022727272728,
+       "prikon_spicka_w": 21.191,
+       "teplota_max_c": 42
+      },
+      "nacteni": {
+       "s": 0.9093930999952136,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1986.69921875,
+       "ram_soukroma_spicka_mb": 3033.08203125,
+       "cpu_prumer": 14.741379310344827,
+       "cpu_spicka": 8.51063829787234,
+       "cpu_procesu": 12.886341451306018,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.0924,
+       "prikon_spicka_w": 21.114,
+       "teplota_max_c": 42
+      },
+      "casovani": {
+       "s": 12.872824799997034,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2284.96875,
+       "ram_soukroma_spicka_mb": 3684.19921875,
+       "cpu_prumer": 62.10015174506829,
+       "cpu_spicka": 65.8321060382916,
+       "cpu_procesu": 60.028345526785856,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.614858333333334,
+       "prikon_spicka_w": 21.114,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.12172640000062529,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2257.06640625,
+       "ram_soukroma_spicka_mb": 3662.4609375,
+       "cpu_prumer": 4.591836734693878,
+       "cpu_spicka": 4.591836734693878,
+       "cpu_procesu": 5.776273676017595,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.975,
+       "prikon_spicka_w": 21.167,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "casovani",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.31640625,
+      "ram_soukroma_mb": 34.34765625
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 2257.59375,
+      "ram_soukroma_mb": 3662.69921875
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 1078.37890625,
+      "ram_soukroma_mb": 2473.87109375
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "model": "comodoro/wav2vec2-xls-r-300m-cs-250",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "torch": "2.11.0+cu128"
+     },
+     "useky": {
+      "knihovny": {
+       "s": 4.303244099995936,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 738.76953125,
+       "ram_soukroma_spicka_mb": 1751.95703125,
+       "cpu_prumer": 7.671282798833819,
+       "cpu_spicka": 9.55056179775281,
+       "cpu_procesu": 4.375332786726595,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.733341463414636,
+       "prikon_spicka_w": 20.861,
+       "teplota_max_c": 42
+      },
+      "nacteni": {
+       "s": 0.8867975999892224,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 1987.15625,
+       "ram_soukroma_spicka_mb": 3033.80859375,
+       "cpu_prumer": 14.925373134328359,
+       "cpu_spicka": 6.097560975609756,
+       "cpu_procesu": 11.717019757525598,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.621499999999997,
+       "prikon_spicka_w": 20.644,
+       "teplota_max_c": 42
+      },
+      "casovani": {
+       "s": 12.809915500009083,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2285.39453125,
+       "ram_soukroma_spicka_mb": 3685.38671875,
+       "cpu_prumer": 61.99390243902439,
+       "cpu_spicka": 65.3030303030303,
+       "cpu_procesu": 60.12188370793343,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.193316666666664,
+       "prikon_spicka_w": 20.599,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.1264909000019543,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2257.59375,
+       "ram_soukroma_spicka_mb": 3662.69921875,
+       "cpu_prumer": 13.10344827586207,
+       "cpu_spicka": 13.10344827586207,
+       "cpu_procesu": 5.558700270052128,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.774,
+       "prikon_spicka_w": 20.774,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "demucs": [
+    {
+     "faze": "demucs",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.2578125,
+      "ram_soukroma_mb": 34.30078125
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 2057.88671875,
+      "ram_soukroma_mb": 3503.83203125
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 2016.1015625,
+      "ram_soukroma_mb": 3451.59765625
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "delka_s": 189.0104375
+     },
+     "useky": {
+      "knihovny": {
+       "s": 1.5403895000054035,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 565.84375,
+       "ram_soukroma_spicka_mb": 1551.05859375,
+       "cpu_prumer": 7.794871794871795,
+       "cpu_spicka": 8.18452380952381,
+       "cpu_procesu": 4.463156883357023,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.6894375,
+       "prikon_spicka_w": 20.807,
+       "teplota_max_c": 42
+      },
+      "nacteni": {
+       "s": 0.24942000000737607,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 818.1640625,
+       "ram_soukroma_spicka_mb": 1876.953125,
+       "cpu_prumer": 39.55696202531646,
+       "cpu_spicka": 39.55696202531646,
+       "cpu_procesu": 39.1533357377564,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.618,
+       "prikon_spicka_w": 20.618,
+       "teplota_max_c": 42
+      },
+      "demucs": {
+       "s": 49.07515799999237,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2299.23046875,
+       "ram_soukroma_spicka_mb": 3751.66796875,
+       "cpu_prumer": 62.265592664522906,
+       "cpu_spicka": 68.75,
+       "cpu_procesu": 59.4989806247889,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.86092359550562,
+       "prikon_spicka_w": 21.262,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.05118679998849984,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2057.90234375,
+       "ram_soukroma_spicka_mb": 3503.83203125,
+       "cpu_prumer": 11.627906976744185,
+       "cpu_spicka": 11.627906976744185,
+       "cpu_procesu": 6.105089594782434,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.255,
+       "prikon_spicka_w": 21.255,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "demucs",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.05859375,
+      "ram_soukroma_mb": 34.08984375
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 2057.60546875,
+      "ram_soukroma_mb": 3503.25
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 2015.0,
+      "ram_soukroma_mb": 3450.01953125
+     },
+     "extra": {
+      "zarizeni": "cpu",
+      "delka_s": 189.0104375
+     },
+     "useky": {
+      "knihovny": {
+       "s": 1.5538847999996506,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 565.4609375,
+       "ram_soukroma_spicka_mb": 1550.34375,
+       "cpu_prumer": 7.496325330720235,
+       "cpu_spicka": 7.857142857142857,
+       "cpu_procesu": 4.424394910099864,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.23005882352941,
+       "prikon_spicka_w": 21.271,
+       "teplota_max_c": 42
+      },
+      "nacteni": {
+       "s": 0.24193849999574013,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 817.4765625,
+       "ram_soukroma_spicka_mb": 1876.49609375,
+       "cpu_prumer": 40.37854889589905,
+       "cpu_spicka": 40.37854889589905,
+       "cpu_procesu": 37.78077900028702,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.166,
+       "prikon_spicka_w": 21.166,
+       "teplota_max_c": 42
+      },
+      "demucs": {
+       "s": 48.625664399995,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2299.73046875,
+       "ram_soukroma_spicka_mb": 3750.01953125,
+       "cpu_prumer": 61.84745408679724,
+       "cpu_spicka": 67.11772665764546,
+       "cpu_procesu": 59.46094846573031,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.13453986332574,
+       "prikon_spicka_w": 21.197,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.05162410000048112,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 2057.6171875,
+       "ram_soukroma_spicka_mb": 3503.25,
+       "cpu_prumer": 7.6923076923076925,
+       "cpu_spicka": 7.6923076923076925,
+       "cpu_procesu": 7.5667178700715265,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.105,
+       "prikon_spicka_w": 21.105,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "cely": [
+    {
+     "faze": "cely",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.3046875,
+      "ram_soukroma_mb": 34.328125
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 3929.91796875,
+      "ram_soukroma_mb": 10291.82421875
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 1167.7734375,
+      "ram_soukroma_mb": 2769.12109375
+     },
+     "extra": {
+      "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 121.58232970000245,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 3968.7734375,
+       "ram_soukroma_spicka_mb": 10324.76171875,
+       "cpu_prumer": 83.89984064973784,
+       "cpu_spicka": 96.0,
+       "cpu_procesu": 81.3247802900079,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.759965454545455,
+       "prikon_spicka_w": 21.363,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.20386599999619648,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 3929.91796875,
+       "ram_soukroma_spicka_mb": 10291.82421875,
+       "cpu_prumer": 9.505703422053232,
+       "cpu_spicka": 9.505703422053232,
+       "cpu_procesu": 5.365043705278987,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.051,
+       "prikon_spicka_w": 21.051,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "cely",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.25390625,
+      "ram_soukroma_mb": 34.26953125
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 3951.8125,
+      "ram_soukroma_mb": 10315.140625
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 1189.296875,
+      "ram_soukroma_mb": 2792.421875
+     },
+     "extra": {
+      "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 121.26354129999527,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 3969.8046875,
+       "ram_soukroma_spicka_mb": 10326.69921875,
+       "cpu_prumer": 83.9200350474816,
+       "cpu_spicka": 97.20588235294117,
+       "cpu_procesu": 81.28989055014827,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.758933454876935,
+       "prikon_spicka_w": 21.295,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.20516919999499805,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 3951.8125,
+       "ram_soukroma_spicka_mb": 10315.140625,
+       "cpu_prumer": 6.884057971014493,
+       "cpu_spicka": 6.884057971014493,
+       "cpu_procesu": 4.950182581131869,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.515,
+       "prikon_spicka_w": 20.515,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ],
+   "cely_hlas": [
+    {
+     "faze": "cely_hlas",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 43.2265625,
+      "ram_soukroma_mb": 34.26953125
+     },
+     "po": {
+      "vram_mb": 0.0,
+      "ram_mb": 5172.37109375,
+      "ram_soukroma_mb": 11709.02734375
+     },
+     "po_uvolneni": {
+      "vram_mb": 0.0,
+      "ram_mb": 2303.31640625,
+      "ram_soukroma_mb": 4075.19921875
+     },
+     "extra": {
+      "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 171.3740386999998,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 5217.9765625,
+       "ram_soukroma_spicka_mb": 11749.09765625,
+       "cpu_prumer": 79.76416749850725,
+       "cpu_spicka": 95.85714285714286,
+       "cpu_procesu": 77.56927172773699,
+       "gpu_prumer": 0.0025823111684958036,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.878502905100063,
+       "prikon_spicka_w": 21.294,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.2105024000047706,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 5172.37109375,
+       "ram_soukroma_spicka_mb": 11709.02734375,
+       "cpu_prumer": 9.830508474576272,
+       "cpu_spicka": 9.830508474576272,
+       "cpu_procesu": 5.567038665466246,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 20.505,
+       "prikon_spicka_w": 20.505,
+       "teplota_max_c": 42
+      }
+     }
+    },
+    {
+     "faze": "cely_hlas",
+     "zaklad": {
+      "vram_mb": 1469.46484375,
+      "ram_mb": 116.66015625,
+      "ram_soukroma_mb": 133.84765625
+     },
+     "po": {
+      "vram_mb": 8.5625,
+      "ram_mb": 5264.11328125,
+      "ram_soukroma_mb": 11865.640625
+     },
+     "po_uvolneni": {
+      "vram_mb": 8.5625,
+      "ram_mb": 2381.83984375,
+      "ram_soukroma_mb": 4217.76953125
+     },
+     "extra": {
+      "zarizeni": "procesor 12th Gen Intel(R) Core(TM) i7-12700KF (20 vláken)",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "zarovnano": true,
+      "varovani": null
+     },
+     "useky": {
+      "cely": {
+       "s": 172.05859580000106,
+       "vram_spicka_mb": 16.1875,
+       "ram_spicka_mb": 5298.8984375,
+       "ram_soukroma_spicka_mb": 11881.26171875,
+       "cpu_prumer": 80.04358881220487,
+       "cpu_spicka": 96.28571428571429,
+       "cpu_procesu": 77.43183325456337,
+       "gpu_prumer": 0.07543520309477757,
+       "gpu_spicka": 18,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.028767891682783,
+       "prikon_spicka_w": 21.431,
+       "teplota_max_c": 42
+      },
+      "uvolneni": {
+       "s": 0.207952100012335,
+       "vram_spicka_mb": 8.5625,
+       "ram_spicka_mb": 5264.11328125,
+       "ram_soukroma_spicka_mb": 11865.640625,
+       "cpu_prumer": 7.2202166064981945,
+       "cpu_spicka": 7.2202166064981945,
+       "cpu_procesu": 5.635312170112678,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.213,
+       "prikon_spicka_w": 21.213,
+       "teplota_max_c": 42
+      }
+     }
+    }
+   ]
+  },
+  "gpu-int8": {
+   "prepis:large-v3": [
+    {
+     "faze": "prepis:large-v3",
+     "zaklad": {
+      "vram_mb": 1485.46484375,
+      "ram_mb": 43.39453125,
+      "ram_soukroma_mb": 34.41796875
+     },
+     "po": {
+      "vram_mb": 2157.38671875,
+      "ram_mb": 805.3515625,
+      "ram_soukroma_mb": 3894.6015625
+     },
+     "po_uvolneni": {
+      "vram_mb": 173.38671875,
+      "ram_mb": 788.0625,
+      "ram_soukroma_mb": 1889.42578125
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "int8_float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21443079999880865,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 161.95703125,
+       "ram_soukroma_spicka_mb": 746.8984375,
+       "cpu_prumer": 18.352059925093634,
+       "cpu_spicka": 18.352059925093634,
+       "cpu_procesu": 8.3797430220378,
+       "gpu_prumer": 2.0,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.401,
+       "prikon_spicka_w": 21.442,
+       "teplota_max_c": 43
+      },
+      "nacteni": {
+       "s": 4.245087400006014,
+       "vram_spicka_mb": 2075.38671875,
+       "ram_spicka_mb": 3405.4921875,
+       "ram_soukroma_spicka_mb": 4207.35546875,
+       "cpu_prumer": 15.013799448022079,
+       "cpu_spicka": 24.563953488372093,
+       "cpu_procesu": 12.624887299122292,
+       "gpu_prumer": 2.9523809523809526,
+       "gpu_spicka": 45,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 33.17183333333333,
+       "prikon_spicka_w": 37.132,
+       "teplota_max_c": 45
+      },
+      "prepis": {
+       "s": 9.98394879999978,
+       "vram_spicka_mb": 2413.38671875,
+       "ram_spicka_mb": 815.66796875,
+       "ram_soukroma_spicka_mb": 4129.64453125,
+       "cpu_prumer": 15.580958346382712,
+       "cpu_spicka": 25.26002971768202,
+       "cpu_procesu": 10.109977727450108,
+       "gpu_prumer": 66.38541666666667,
+       "gpu_spicka": 92,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 100.25744791666666,
+       "prikon_spicka_w": 114.127,
+       "teplota_max_c": 56
+      },
+      "uvolneni": {
+       "s": 0.029471499990904704,
+       "vram_spicka_mb": 2157.38671875,
+       "ram_spicka_mb": 805.3515625,
+       "ram_soukroma_spicka_mb": 3894.6015625,
+       "cpu_prumer": 10.869565217391305,
+       "cpu_spicka": 10.869565217391305,
+       "cpu_procesu": 2.650866091787334,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 51.087,
+       "prikon_spicka_w": 51.087,
+       "teplota_max_c": 48
+      }
+     }
+    },
+    {
+     "faze": "prepis:large-v3",
+     "zaklad": {
+      "vram_mb": 1479.83984375,
+      "ram_mb": 43.03515625,
+      "ram_soukroma_mb": 34.02734375
+     },
+     "po": {
+      "vram_mb": 2162.38671875,
+      "ram_mb": 805.83984375,
+      "ram_soukroma_mb": 3895.40625
+     },
+     "po_uvolneni": {
+      "vram_mb": 178.38671875,
+      "ram_mb": 787.8515625,
+      "ram_soukroma_mb": 1889.5859375
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "int8_float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21615610001026653,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 166.39453125,
+       "ram_soukroma_spicka_mb": 744.8046875,
+       "cpu_prumer": 15.272727272727273,
+       "cpu_spicka": 15.272727272727273,
+       "cpu_procesu": 10.842858470747212,
+       "gpu_prumer": 2.0,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.733,
+       "prikon_spicka_w": 21.75,
+       "teplota_max_c": 46
+      },
+      "nacteni": {
+       "s": 4.244579500009422,
+       "vram_spicka_mb": 2081.01171875,
+       "ram_spicka_mb": 3320.1953125,
+       "ram_soukroma_spicka_mb": 4144.0,
+       "cpu_prumer": 15.46676486834837,
+       "cpu_spicka": 24.238026124818578,
+       "cpu_procesu": 12.718427113894359,
+       "gpu_prumer": 3.142857142857143,
+       "gpu_spicka": 46,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 33.41059523809523,
+       "prikon_spicka_w": 37.299,
+       "teplota_max_c": 47
+      },
+      "prepis": {
+       "s": 10.162637499990524,
+       "vram_spicka_mb": 2419.01171875,
+       "ram_spicka_mb": 815.19140625,
+       "ram_soukroma_spicka_mb": 4161.33203125,
+       "cpu_prumer": 15.180908391070053,
+       "cpu_spicka": 26.361031518624642,
+       "cpu_procesu": 9.95527735788021,
+       "gpu_prumer": 66.65979381443299,
+       "gpu_spicka": 93,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 102.84423711340206,
+       "prikon_spicka_w": 115.018,
+       "teplota_max_c": 61
+      },
+      "uvolneni": {
+       "s": 0.033602200011955574,
+       "vram_spicka_mb": 2162.38671875,
+       "ram_spicka_mb": 805.83984375,
+       "ram_soukroma_spicka_mb": 3895.40625,
+       "cpu_prumer": 6.578947368421052,
+       "cpu_spicka": 6.578947368421052,
+       "cpu_procesu": 4.64999315355562,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 47.60999999999999,
+       "prikon_spicka_w": 47.61,
+       "teplota_max_c": 50
+      }
+     }
+    }
+   ],
+   "prepis:turbo": [
+    {
+     "faze": "prepis:turbo",
+     "zaklad": {
+      "vram_mb": 1479.21484375,
+      "ram_mb": 43.09765625,
+      "ram_soukroma_mb": 34.08984375
+     },
+     "po": {
+      "vram_mb": 1267.01171875,
+      "ram_mb": 804.4453125,
+      "ram_soukroma_mb": 2996.5859375
+     },
+     "po_uvolneni": {
+      "vram_mb": 179.01171875,
+      "ram_mb": 786.31640625,
+      "ram_soukroma_mb": 1888.671875
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "int8_float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.2149753999983659,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 162.234375,
+       "ram_soukroma_spicka_mb": 740.96875,
+       "cpu_prumer": 13.043478260869565,
+       "cpu_spicka": 13.043478260869565,
+       "cpu_procesu": 6.541446137607789,
+       "gpu_prumer": 2.0,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.883,
+       "prikon_spicka_w": 21.894,
+       "teplota_max_c": 49
+      },
+      "nacteni": {
+       "s": 2.2608832999976585,
+       "vram_spicka_mb": 1185.01171875,
+       "ram_spicka_mb": 1864.3671875,
+       "ram_soukroma_spicka_mb": 2750.34765625,
+       "cpu_prumer": 15.031098825155494,
+       "cpu_spicka": 21.973094170403588,
+       "cpu_procesu": 12.785379059604685,
+       "gpu_prumer": 4.913043478260869,
+       "gpu_spicka": 23,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 31.500043478260867,
+       "prikon_spicka_w": 36.923,
+       "teplota_max_c": 50
+      },
+      "prepis": {
+       "s": 3.2729175000131363,
+       "vram_spicka_mb": 1395.01171875,
+       "ram_spicka_mb": 813.6953125,
+       "ram_soukroma_spicka_mb": 3134.265625,
+       "cpu_prumer": 17.316017316017316,
+       "cpu_spicka": 21.875,
+       "cpu_procesu": 12.149901425819746,
+       "gpu_prumer": 44.59375,
+       "gpu_spicka": 91,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 79.11734375,
+       "prikon_spicka_w": 114.37,
+       "teplota_max_c": 60
+      },
+      "uvolneni": {
+       "s": 0.023649599999771453,
+       "vram_spicka_mb": 1267.01171875,
+       "ram_spicka_mb": 804.44921875,
+       "ram_soukroma_spicka_mb": 2996.5859375,
+       "cpu_prumer": 5.2631578947368425,
+       "cpu_spicka": 5.2631578947368425,
+       "cpu_procesu": 3.303438535990249,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 50.064,
+       "prikon_spicka_w": 50.064,
+       "teplota_max_c": 52
+      }
+     }
+    },
+    {
+     "faze": "prepis:turbo",
+     "zaklad": {
+      "vram_mb": 1479.21484375,
+      "ram_mb": 43.21875,
+      "ram_soukroma_mb": 34.2109375
+     },
+     "po": {
+      "vram_mb": 1267.01171875,
+      "ram_mb": 803.50390625,
+      "ram_soukroma_mb": 2997.16015625
+     },
+     "po_uvolneni": {
+      "vram_mb": 179.01171875,
+      "ram_mb": 785.6015625,
+      "ram_soukroma_mb": 1888.9375
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "int8_float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21947029999864753,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 161.26171875,
+       "ram_soukroma_spicka_mb": 746.17578125,
+       "cpu_prumer": 13.768115942028986,
+       "cpu_spicka": 13.768115942028986,
+       "cpu_procesu": 5.695531468302103,
+       "gpu_prumer": 2.0,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.85875,
+       "prikon_spicka_w": 21.906,
+       "teplota_max_c": 49
+      },
+      "nacteni": {
+       "s": 2.2854445999983,
+       "vram_spicka_mb": 1185.01171875,
+       "ram_spicka_mb": 1779.203125,
+       "ram_soukroma_spicka_mb": 2751.4140625,
+       "cpu_prumer": 16.453508468717594,
+       "cpu_spicka": 25.525525525525527,
+       "cpu_procesu": 12.853079002668387,
+       "gpu_prumer": 0.5217391304347826,
+       "gpu_spicka": 4,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 31.303173913043477,
+       "prikon_spicka_w": 36.503,
+       "teplota_max_c": 51
+      },
+      "prepis": {
+       "s": 3.25610990000132,
+       "vram_spicka_mb": 1395.01171875,
+       "ram_spicka_mb": 812.89453125,
+       "ram_soukroma_spicka_mb": 3134.828125,
+       "cpu_prumer": 19.54326923076923,
+       "cpu_spicka": 29.438543247344462,
+       "cpu_procesu": 12.0686574491801,
+       "gpu_prumer": 39.878787878787875,
+       "gpu_spicka": 78,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 78.99451515151515,
+       "prikon_spicka_w": 113.943,
+       "teplota_max_c": 62
+      },
+      "uvolneni": {
+       "s": 0.02355899999383837,
+       "vram_spicka_mb": 1267.01171875,
+       "ram_spicka_mb": 803.5078125,
+       "ram_soukroma_spicka_mb": 2997.16015625,
+       "cpu_prumer": 4.545454545454546,
+       "cpu_spicka": 4.545454545454546,
+       "cpu_procesu": 6.632284903470677,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 41.175,
+       "prikon_spicka_w": 41.175,
+       "teplota_max_c": 51
+      }
+     }
+    }
+   ],
+   "prepis:medium": [
+    {
+     "faze": "prepis:medium",
+     "zaklad": {
+      "vram_mb": 1479.21484375,
+      "ram_mb": 43.0,
+      "ram_soukroma_mb": 33.984375
+     },
+     "po": {
+      "vram_mb": 1203.01171875,
+      "ram_mb": 805.12109375,
+      "ram_soukroma_mb": 2836.36328125
+     },
+     "po_uvolneni": {
+      "vram_mb": 179.01171875,
+      "ram_mb": 787.38671875,
+      "ram_soukroma_mb": 1890.98828125
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "int8_float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.221886799990898,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 168.74609375,
+       "ram_soukroma_spicka_mb": 747.2421875,
+       "cpu_prumer": 18.214285714285715,
+       "cpu_spicka": 18.214285714285715,
+       "cpu_procesu": 11.619100370575254,
+       "gpu_prumer": 2.0,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 21.895,
+       "prikon_spicka_w": 21.928,
+       "teplota_max_c": 50
+      },
+      "nacteni": {
+       "s": 2.1973507000075188,
+       "vram_spicka_mb": 1121.01171875,
+       "ram_spicka_mb": 1899.23046875,
+       "ram_soukroma_spicka_mb": 2675.34375,
+       "cpu_prumer": 16.170212765957448,
+       "cpu_spicka": 24.15812591508053,
+       "cpu_procesu": 12.9772753160897,
+       "gpu_prumer": 5.478260869565218,
+       "gpu_spicka": 40,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 31.330565217391307,
+       "prikon_spicka_w": 37.322,
+       "teplota_max_c": 52
+      },
+      "prepis": {
+       "s": 7.319340599991847,
+       "vram_spicka_mb": 1363.01171875,
+       "ram_spicka_mb": 810.07421875,
+       "ram_soukroma_spicka_mb": 3029.81640625,
+       "cpu_prumer": 16.599060631938514,
+       "cpu_spicka": 26.283987915407856,
+       "cpu_procesu": 10.460300207929288,
+       "gpu_prumer": 59.33802816901409,
+       "gpu_spicka": 76,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 88.21511267605634,
+       "prikon_spicka_w": 101.642,
+       "teplota_max_c": 62
+      },
+      "uvolneni": {
+       "s": 0.025652800002717413,
+       "vram_spicka_mb": 1203.01171875,
+       "ram_spicka_mb": 805.12109375,
+       "ram_soukroma_spicka_mb": 2836.36328125,
+       "cpu_prumer": 6.25,
+       "cpu_spicka": 6.25,
+       "cpu_procesu": 6.0909530337214015,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 53.013,
+       "prikon_spicka_w": 53.013,
+       "teplota_max_c": 54
+      }
+     }
+    },
+    {
+     "faze": "prepis:medium",
+     "zaklad": {
+      "vram_mb": 1478.46484375,
+      "ram_mb": 43.09375,
+      "ram_soukroma_mb": 34.09765625
+     },
+     "po": {
+      "vram_mb": 1203.01171875,
+      "ram_mb": 804.85546875,
+      "ram_soukroma_mb": 2933.71484375
+     },
+     "po_uvolneni": {
+      "vram_mb": 179.01171875,
+      "ram_mb": 787.6953125,
+      "ram_soukroma_mb": 1892.21875
+     },
+     "extra": {
+      "zarizeni": "cuda",
+      "compute": "int8_float16",
+      "delka_s": 189.0104375,
+      "slov": 282,
+      "jazyk": "cs"
+     },
+     "useky": {
+      "zvuk": {
+       "s": 0.21606489999976475,
+       "vram_spicka_mb": 0.0,
+       "ram_spicka_mb": 160.26953125,
+       "ram_soukroma_spicka_mb": 738.74609375,
+       "cpu_prumer": 15.730337078651685,
+       "cpu_spicka": 15.730337078651685,
+       "cpu_procesu": 7.23162346129196,
+       "gpu_prumer": 2.0,
+       "gpu_spicka": 2,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 22.04875,
+       "prikon_spicka_w": 22.099,
+       "teplota_max_c": 51
+      },
+      "nacteni": {
+       "s": 2.1735726000042632,
+       "vram_spicka_mb": 1121.01171875,
+       "ram_spicka_mb": 1679.921875,
+       "ram_soukroma_spicka_mb": 2438.57421875,
+       "cpu_prumer": 16.425470332850942,
+       "cpu_spicka": 25.264750378214828,
+       "cpu_procesu": 13.19112828342783,
+       "gpu_prumer": 3.6818181818181817,
+       "gpu_spicka": 37,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 31.81531818181818,
+       "prikon_spicka_w": 38.069,
+       "teplota_max_c": 53
+      },
+      "prepis": {
+       "s": 7.347261200004141,
+       "vram_spicka_mb": 1363.01171875,
+       "ram_spicka_mb": 809.796875,
+       "ram_soukroma_spicka_mb": 3098.984375,
+       "cpu_prumer": 16.097093580325776,
+       "cpu_spicka": 23.132183908045977,
+       "cpu_procesu": 10.40991641891769,
+       "gpu_prumer": 59.23943661971831,
+       "gpu_spicka": 75,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 88.40745070422535,
+       "prikon_spicka_w": 102.213,
+       "teplota_max_c": 63
+      },
+      "uvolneni": {
+       "s": 0.025492500004475005,
+       "vram_spicka_mb": 1203.01171875,
+       "ram_spicka_mb": 804.859375,
+       "ram_soukroma_spicka_mb": 2869.58203125,
+       "cpu_prumer": 31.11111111111111,
+       "cpu_spicka": 31.11111111111111,
+       "cpu_procesu": 6.129253700993295,
+       "gpu_prumer": 0.0,
+       "gpu_spicka": 0,
+       "koder_spicka": 0,
+       "prikon_prumer_w": 51.102,
+       "prikon_spicka_w": 51.102,
+       "teplota_max_c": 55
+      }
+     }
+    }
+   ]
+  }
+ }
+}

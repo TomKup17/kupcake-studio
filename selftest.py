@@ -139,6 +139,9 @@ class Selftest:
             import zarovnani
             self.kontrola("přesné časování (wav2vec2)", lambda: (
                 self.w.zarovnano, f"PyTorch {torch.__version__}, {zarovnani.zarizeni()}"))
+            import prepis as modul_prepisu
+            self.kontrola("modely po přepisu uvolněny z paměti", lambda: (
+                not modul_prepisu._modely and not zarovnani._zarovnavace, "Whisper i časování"))
             self.kontrola("oddělení hlasu (Demucs)", lambda: (
                 __import__("demucs.apply").apply is not None and __import__("julius") is not None, "knihovna načtena"))
             self.dalsi()
