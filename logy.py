@@ -113,7 +113,8 @@ _otevreno = [False]
 
 def ukaz_chybu(rodic, zprava, detail="", uvod=None):
     """Srozumitelná chybová hláška: co se stalo, že aplikace běží dál, a „Zkopírovat hlášení“."""
-    if _otevreno[0]:  # další chyba během otevřené hlášky – jen do logu
+    # další chyba během otevřené hlášky nebo při zavírání okna – jen do logu
+    if _otevreno[0] or getattr(rodic, "_zavira_se", False):
         return
     from PySide6.QtCore import Qt, QTimer
     from PySide6.QtGui import QGuiApplication

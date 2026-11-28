@@ -4,6 +4,7 @@
 import json
 import logging
 import sys
+import time
 import traceback
 from copy import deepcopy
 from dataclasses import replace
@@ -582,6 +583,7 @@ class Okno(QMainWindow):
         self.projekt_cesta = None  # uložený projekt .kupcake (None = zatím neuložený)
         self.neulozeno = False     # změny od posledního uložení
         self.uloha = None
+        self._zavira_se = False    # okno se zavírá – už žádné hlášky (logy.ukaz_chybu)
         self.export = None
         self.nahled_uloha = None
         self.nahled_ceka = False
@@ -1411,10 +1413,11 @@ class Okno(QMainWindow):
     def uloz_projekt_jako(self):
         return self.uloz_projekt(jako=True)
 
-    def uloz_projekt(self, jako=False):
-        """Ctrl+S (Ctrl+Shift+S = jako). Vrátí True, když se uložilo."""
+    def uloz_projekt(self, jako=False, i_behem_prace=False):
+        """Ctrl+S (Ctrl+Shift+S = jako). Vrátí True, když se uložilo. i_behem_prace = při zavírání okna
+        se ukládá i během exportu nebo časování (titulky se mění jen v hlavním vlákně)."""
         import projekt
-        if not self.video or self.zaneprazdneno():
+        if not self.video or (self.zaneprazdneno() and not i_behem_prace):
             return False
         cesta = None if jako else self.projekt_cesta
         if not cesta:
@@ -1446,7 +1449,7 @@ class Okno(QMainWindow):
                            else self.video.name),
             QMessageBox.Save | QMessageBox.Discard | QMessageBox.Cancel, QMessageBox.Save)
         if odpoved == QMessageBox.Save:
-            return self.uloz_projekt()
+            return self.uloz_projekt(i_behem_prace=True)
         return odpoved == QMessageBox.Discard
 
     def otevri_soubor(self):
@@ -2709,26 +2712,49 @@ class Okno(QMainWindow):
         self.tab.selectRow(i)
         self.obnov_nahled()
 
+    ZAVRENI_LIMIT_S = 5  # jak dlouho se při zavírání čeká, než zrušená práce na pozadí doběhne
+
     def closeEvent(self, e):
-        if self.zaneprazdneno():
-            if QMessageBox.question(self, NAZEV, t("dotaz.zavrit")) != QMessageBox.Yes:
-                e.ignore()
-                return
-            self.zrus_ulohu()
-            self.uloha.wait(3000)
-            self.prekryti.zavri()
-        elif not self._neulozene_ok():  # neuložené změny: uložit / zahodit / zůstat
+        if self._zavira_se:
+            e.accept()
+            return
+        if self.zaneprazdneno() and QMessageBox.question(self, NAZEV, t("dotaz.zavrit")) != QMessageBox.Yes:
             e.ignore()
             return
+        if not self._neulozene_ok():  # neuložené změny (i během práce): uložit / zahodit / zůstat
+            e.ignore()
+            return
+        self._zavira_se = True
         import projekt
+        self.autosave_timer.stop()
         projekt.AUTOSAVE.unlink(missing_ok=True)  # řádné zavření – obnova po pádu není potřeba
-        for u in (self.nahled_uloha, self.vlna_uloha):
-            if u is not None:
-                u.wait(5000)
+        ulohy = [u for u in (self.uloha, self.nahled_uloha, self.vlna_uloha) if u is not None]
+        for u in ulohy:
+            u.blockSignals(True)  # výsledek ani chyba zrušené práce už se neukazují
+            u.zrus()
+        self.zrusit_export()
+        self.prekryti.zavri()
+        self.uloz_rozlozeni()
+        self.hide()
         if self.prehravac:
             self.prehravac.ukonci()
-        self.uloz_rozlozeni()
+        konec = time.monotonic() + self.ZAVRENI_LIMIT_S
+        if not all([u.wait(max(int((konec - time.monotonic()) * 1000), 1)) for u in ulohy]):
+            # přepis kontroluje zrušení jen mezi úseky; zničit běžící QThread by proces shodilo (0xC0000409)
+            logging.getLogger("kupcake").info("Práce na pozadí nedoběhla včas, proces se ukončuje.")
+            ukonci_proces()
         e.accept()
+
+
+def ukonci_proces():
+    """Okamžitý konec bez úklidu knihoven – vše potřebné už je uložené a vlákno v CTranslate2/PyTorch přerušit
+    nejde. TerminateProcess, ne os._exit: ten by při odpojování DLL mohl na to vlákno čekat."""
+    logging.shutdown()
+    import ctypes
+    k = ctypes.WinDLL("kernel32")
+    k.GetCurrentProcess.restype = ctypes.c_void_p
+    k.TerminateProcess.argtypes = [ctypes.c_void_p, ctypes.c_uint]
+    k.TerminateProcess(k.GetCurrentProcess(), 0)
 
 
 def tmavy_motiv(app):

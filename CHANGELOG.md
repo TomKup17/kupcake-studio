@@ -2,6 +2,15 @@
 
 ## Neuvydáno – změny po 1.0.0-beta.4
 
+### Zavírání okna během práce
+- Oprava: zavření okna během přepisu shodilo aplikaci (0xC0000409), protože se zničilo ještě běžící vlákno. Okno
+  se teď hned skryje a práce se zruší; když nedoběhne do 5 s, proces se řízeně ukončí.
+- Oprava: zavření během exportu nebo časování se neptalo na neuložené změny a smazalo i automatickou zálohu. Teď se
+  ptá vždy a záloha se maže až potom; uložit jde i během práce.
+- Po zavření se už neukazují chybové hlášky.
+- Zrušený export vždy ukončí FFmpeg a smaže nedokončený soubor.
+- Nový `tests	est_zavreni.py`.
+
 ### Dokumentace: bezpečnost pro počítač
 - Sekce Zátěž počítače v README má novou podsekci **Je to pro počítač bezpečné?** (anglicky **Is it safe for my
   computer?**): ochrany v hardwaru, do čeho aplikace nezasahuje, co obvykle znamenají potíže při zátěži a co zkusit.

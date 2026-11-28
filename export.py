@@ -248,13 +248,23 @@ class Export:
         with open(err_path, "w", encoding="utf-8", errors="replace") as err:
             self.proc = subprocess.Popen(cmd, cwd=DATA_DIR, stdout=subprocess.PIPE, stderr=err,
                                          text=True, creationflags=NO_WINDOW)
-            for line in self.proc.stdout:
-                if line.startswith("out_time_us=") and delka > 0:
-                    try:
-                        progress(min(int(line.split("=")[1]) / 1e6 / delka, 1.0))
-                    except ValueError:
-                        pass
-            self.proc.wait()
+            try:
+                if self.zruseno:  # zrušeno dřív, než FFmpeg vůbec začal
+                    self.proc.terminate()
+                for line in self.proc.stdout:
+                    if line.startswith("out_time_us=") and delka > 0:
+                        try:
+                            progress(min(int(line.split("=")[1]) / 1e6 / delka, 1.0))
+                        except ValueError:
+                            pass
+                self.proc.wait()
+            except BaseException:  # zrušení z progress(): FFmpeg nesmí běžet dál a půlka souboru nemá zůstat
+                if self.proc.poll() is None:
+                    self.proc.terminate()
+                self.proc.wait()
+                self.proc.stdout.close()
+                Path(vystup).unlink(missing_ok=True)
+                raise
         if self.zruseno:
             Path(vystup).unlink(missing_ok=True)
             raise RuntimeError(t("export.zrusen"))
