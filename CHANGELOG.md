@@ -1,6 +1,6 @@
 # Změny
 
-## Nevydáno
+## 1.0.0-beta.7 – 2026-11-29
 
 ### Aplikace se jmenuje Cherrytop
 - Název kupcake.studio teď patří studiu, které aplikaci vydává; aplikace se jmenuje **Cherrytop**

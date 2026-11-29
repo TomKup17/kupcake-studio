@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: GPL-3.0-only
 # Jediné místo s číslem verze (a datem sestavení) aplikace Cherrytop – propisuje se do aplikace (O aplikaci), do Cherrytop.exe
 # (Vlastnosti → Podrobnosti) i do názvu instalátoru. Mění ho build.bat, ručně ho upravovat netřeba.
-VERZE = "1.0.0-beta.6"
+VERZE = "1.0.0-beta.7"
 DATUM = "2026-11-29"  # datum sestavení – build.bat ho zapíše spolu s verzí
 
 if __name__ == "__main__":
