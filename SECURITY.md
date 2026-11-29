@@ -2,7 +2,7 @@
 
 ## Jak nahlásit bezpečnostní problém
 
-Našel jsi v kupcake.studio bezpečnostní chybu (např. spuštění cizího kódu, podvržený model, únik
+Našel jsi v Cherrytop bezpečnostní chybu (např. spuštění cizího kódu, podvržený model, únik
 souborů, problém v instalátoru)? **Nehlas ji veřejně** (ne v Issues, diskuzích ani na sociálních sítích),
 ať ji nikdo nezneužije dřív, než bude opravená.
 

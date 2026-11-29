@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Načítání modelu Demucs: omezený unpickler přijme tvar oficiálního souboru a odmítne pickle s cizím kódem.
 (Načítá PyTorch a Demucs – trvá několik sekund.) Je-li oficiální soubor stažený, ověří se i na něm."""
@@ -74,7 +74,7 @@ class TestNacteniDemucs(unittest.TestCase):
         from manifest_modelu import DEMUCS
         skutecne = Path(os.environ.get("KUPCAKE_SKUTECNE_LOCALAPPDATA", "")) if os.environ.get(
             "KUPCAKE_SKUTECNE_LOCALAPPDATA") else None
-        cesta = (skutecne / "KupcakeStudio" / "models" / "demucs" / DEMUCS["url"].rsplit("/", 1)[1]) if skutecne else None
+        cesta = (skutecne / "Cherrytop" / "models" / "demucs" / DEMUCS["url"].rsplit("/", 1)[1]) if skutecne else None
         if not cesta or not cesta.is_file():
             self.skipTest("oficiální soubor Demucs není k dispozici (nastav KUPCAKE_SKUTECNE_LOCALAPPDATA)")
         from demucs.states import load_model

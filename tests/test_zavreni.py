@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Zavření okna během práce: dotaz na neuložené změny, konec bez pádu a bez hlášek, export bez zbytků."""
 import _zaklad  # noqa: F401  – izolace a sys.path

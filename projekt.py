@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Projekt kupcake.studio (.kupcake): rozpracovaná práce v jednom souboru – video (cesta), titulky se slovy
+"""Projekt Cherrytop (.kupcake): rozpracovaná práce v jednom souboru – video (cesta), titulky se slovy
 a časy, značky, styl, časování, smyčka a rozvržení sekcí.
 
 Formát je čitelný JSON (nikdy pickle), zapisuje se atomicky (dočasný soubor + přejmenování), takže pád
@@ -11,7 +11,7 @@ Načítání nevěří obsahu souboru: každá hodnota se převede na očekávan
 cokoli jiného skončí srozumitelnou ChybaProjektu místo pádu uvnitř aplikace. Projekt nikdy nespouští
 kód – cesta k videu je jen cesta k souboru, který se otevře přes FFmpeg/mpv (jen místní soubory).
 
-Automatické ukládání: každé 2 minuty (jsou-li neuložené změny) do %LOCALAPPDATA%\\KupcakeStudio\\autosave.
+Automatické ukládání: každé 2 minuty (jsou-li neuložené změny) do %LOCALAPPDATA%\\Cherrytop\\autosave.
 Při běžném zavření se soubor smaže; když tam po spuštění leží, aplikace minule nedoběhla a nabídne obnovu.
 """
 import base64
@@ -27,11 +27,11 @@ PRIPONA = ".kupcake"
 FORMAT = 1
 AUTOSAVE = DATA_DIR / "autosave" / ("obnova" + PRIPONA)
 AUTOSAVE_MS = 2 * 60 * 1000
-MAX_VELIKOST = 64 * 2**20  # projekt větší než 64 MB není projekt kupcake.studio (titulky mají desítky kB)
+MAX_VELIKOST = 64 * 2**20  # projekt větší než 64 MB není projekt Cherrytop (titulky mají desítky kB)
 
 
 class ChybaProjektu(Exception):
-    """Soubor není projekt kupcake.studio nebo je poškozený / z novější verze."""
+    """Soubor není projekt Cherrytop nebo je poškozený / z novější verze."""
 
 
 # ---------- převod ----------
@@ -128,12 +128,12 @@ def nacti(cesta):
     cesta = Path(cesta)
     try:
         if cesta.stat().st_size > MAX_VELIKOST:
-            raise ChybaProjektu("soubor je příliš velký na projekt kupcake.studio")
+            raise ChybaProjektu("soubor je příliš velký na projekt Cherrytop")
         data = json.loads(cesta.read_text(encoding="utf-8-sig"))
     except (OSError, ValueError) as e:
         raise ChybaProjektu(str(e)) from e
     if not isinstance(data, dict) or "kupcake.studio" not in data:
-        raise ChybaProjektu("není to projekt kupcake.studio")
+        raise ChybaProjektu("není to projekt Cherrytop")
     try:
         format_souboru = int(data["kupcake.studio"])
     except (TypeError, ValueError) as e:

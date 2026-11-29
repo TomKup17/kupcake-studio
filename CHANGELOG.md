@@ -1,5 +1,22 @@
 # Změny
 
+## Nevydáno
+
+### Aplikace se jmenuje Cherrytop
+- Název kupcake.studio teď patří studiu, které aplikaci vydává; aplikace se jmenuje **Cherrytop**
+  („Cherrytop by kupcake.studio“). Mění se název v rozhraní, `Cherrytop.exe`, složky
+  `%APPDATA%\Cherrytop` a `%LOCALAPPDATA%\Cherrytop`, instalátory `Cherrytop-Setup…` a vydavatel v instalátoru.
+- Nastavení, presety, stažené modely, automaticky uložená práce a logy se při prvním spuštění přesunou ze
+  složek `KupcakeStudio`. Instalátor nahradí starou verzi (AppId se nemění), smaže starou složku programu,
+  staré zástupce a starou položku kontextové nabídky. Stahovací instalátor nestahuje modely, které už jsou
+  ve staré složce.
+- Nová ikona a logo: **třešeň na titulku** – oranžová třešeň sedí na řádku titulků s jedním modře vybraným
+  slovem (`tresen.py`, `cherrytop.ico`). Nahrazuje cupcake v ikoně aplikace a instalátorů, v záhlaví okna,
+  v animaci při přepisu a exportu (značka se plní, na konci třešeň poskočí), na uvítací kartě, v okně
+  O aplikaci a na úvodní obrazovce. Cupcake zůstává značkou studia kupcake.studio.
+- Beze změny: projekty `.kupcake` (přípona i formát), adresa repozitáře `TomKup17/kupcake-studio` a znění
+  `ADDITIONAL_PERMISSION.md`.
+
 ## 1.0.0-beta.6 – 2026-11-29
 
 ### Okno jde během přepisu a exportu ovládat

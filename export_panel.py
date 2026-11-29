@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Panel s možnostmi exportu: ztlumí aplikaci (stejná vrstva jako překrytí s cupcakem) a uprostřed ukáže kartu
+"""Panel s možnostmi exportu: ztlumí aplikaci (stejná vrstva jako překrytí s průběhem) a uprostřed ukáže kartu
 „● EXPORT“ – co exportovat, rychlé presety, základní nastavení, soubor a shrnutí.
 
 Je to samostatné průhledné okno přes hlavní okno (jako Prekryti) – nativní okno přehrávače mpv by obyčejný
@@ -523,7 +523,7 @@ class ExportPanel(QDialog):
 
     def paintEvent(self, e):
         p = QPainter(self)
-        p.fillRect(self.rect(), QColor(*theme.ZTLUMENI))  # stejné ztlumení jako překrytí s cupcakem
+        p.fillRect(self.rect(), QColor(*theme.ZTLUMENI))  # stejné ztlumení jako překrytí s průběhem
         p.end()
 
     def done(self, r):

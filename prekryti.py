@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Velká překryvná obrazovka zpracování: cupcake se plní zdola nahoru podle skutečného průběhu.
+"""Velká překryvná obrazovka zpracování: značka aplikace (třešeň na titulku) se plní zdola nahoru podle skutečného průběhu.
 
 Překrytí je samostatné průhledné okno nad hlavním oknem (ne jen widget uvnitř): přehrávač mpv kreslí do
 nativního okna, přes které by běžný widget nebyl vidět. Drží se velikosti a polohy obsahu hlavního okna;
@@ -9,7 +9,7 @@ Modální není – klikání a klávesy do zbytku aplikace (editor, zkratky, sa
 zpracování zahazuje filtr událostí; dialogy (dotazy, souhlas se stažením) fungují normálně.
 
 Průběh: nastav_prubeh(p) nastaví cíl (nikdy necouvne), zobrazená náplň se k němu plynule blíží (60 fps).
-Konec: dokonci() – náplň dojede na 100 %, dopadne třešnička s odskokem, probliknou jiskřičky a překrytí se
+Konec: dokonci() – náplň dojede na 100 %, třešeň poskočí, probliknou jiskřičky a překrytí se
 rozplyne. Průběh se zároveň ukazuje na ikoně v hlavním panelu Windows (PrubehNaPanelu).
 """
 import math
@@ -21,12 +21,12 @@ from PySide6.QtCore import QEasingCurve, QElapsedTimer, QEvent, QPointF, QProper
 from PySide6.QtGui import QColor, QFont, QFontMetricsF, QImage, QPainter, QPainterPath, QPixmap, QRadialGradient
 from PySide6.QtWidgets import QApplication, QMessageBox, QPushButton, QWidget
 
-import kupcake
+import tresen
 import theme
 from i18n import prekladej, t
 
-DOPAD_S = 0.6       # pád třešničky s odskokem
-JISKRY_S = 0.55     # jiskřičky po dopadu
+DOPAD_S = 0.6       # poskok třešně na konci
+JISKRY_S = 0.55     # jiskřičky po poskoku
 ROZPLYNUTI_MS = 400
 
 
@@ -207,7 +207,7 @@ class Prekryti(QWidget):
         self.setGeometry(self.okno.geometry())
 
     def resizeEvent(self, e):
-        s = int(min(max(min(self.width(), self.height()) * 0.36, 160), 280))  # cupcake 220–280 px, v malém okně menší
+        s = int(min(max(min(self.width(), self.height()) * 0.36, 160), 280))  # značka 220–280 px, v malém okně menší
         if s != self._velikost:
             self._velikost = s
             self._priprav_kresbu(s)
@@ -231,13 +231,15 @@ class Prekryti(QWidget):
     # ---------- kresba ----------
     def _priprav_kresbu(self, s):
         dpr = self.devicePixelRatioF() or 1.0
-        barva = kupcake.vykresli(kupcake.svg(kupcake.VARIANTA, 256, False, ("telo",)), int(s * dpr)).toImage()
+        barva = tresen.vykresli(tresen.svg(256, False), int(s * dpr)).toImage()  # celá značka – ta se plní
         self.barva = QPixmap.fromImage(barva)
-        self.tresen = kupcake.vykresli(kupcake.svg(kupcake.VARIANTA, 256, False, ("tresen",)), int(s * dpr))
-        for pix in (self.barva, self.tresen):
+        # vrstvy pro závěrečný poskok: řádek titulků stojí, třešeň skáče
+        self.radek = tresen.vykresli(tresen.svg(256, False, ("telo",)), int(s * dpr))
+        self.tresen = tresen.vykresli(tresen.svg(256, False, ("tresen",)), int(s * dpr))
+        for pix in (self.barva, self.radek, self.tresen):
             pix.setDevicePixelRatio(dpr)
         self.silueta = _silueta(barva, dpr)
-        # svislý rozsah těla (kde je něco nakresleno) – náplň jde od jeho spodku po vršek
+        # svislý rozsah kresby (kde je něco nakresleno) – náplň jde od jeho spodku po vršek
         img = barva.convertToFormat(QImage.Format_ARGB32)
         data = np.frombuffer(img.constBits(), np.uint8, img.sizeInBytes()).reshape(img.height(), img.bytesPerLine())
         radky = np.nonzero((data[:, 3:img.width() * 4:4] > 20).any(axis=1))[0]
@@ -258,12 +260,14 @@ class Prekryti(QWidget):
         x0, y0 = self.width() / 2 - s / 2, self.height() / 2 - s * 0.62
         ted = self.hodiny.elapsed() / 1000 if self.hodiny.isValid() else 0.0
 
-        # tlumená silueta celého cupcaku, přes ni náplň v plných barvách ohraničená vlnkou
-        p.drawPixmap(QPointF(x0, y0), self.silueta)
+        # tlumená silueta celé značky, přes ni náplň v plných barvách ohraničená vlnkou
+        dokonceni = self.konec is not None and self.konec >= 0
+        if not dokonceni:
+            p.drawPixmap(QPointF(x0, y0), self.silueta)
         vyska = self.telo_do - self.telo_od
         amplituda = s * 0.014
         hladina = y0 + self.telo_do - self.zobrazeno * (vyska + amplituda * 3)
-        if self.zobrazeno > 0:
+        if self.zobrazeno > 0 and not dokonceni:
             vlna = QPainterPath(QPointF(x0, y0 + s + 2))
             vlnova_delka, faze = s / 2.6, ted * 2.2
             krok = max(s / 64, 2)
@@ -278,18 +282,16 @@ class Prekryti(QWidget):
             p.drawPixmap(QPointF(x0, y0), self.barva)
             p.restore()
 
-        # dokončení: dopad třešničky s odskokem a jiskřičky
-        if self.konec is not None and self.konec >= 0:
+        # dokončení: značka je plná, třešeň jednou poskočí na titulku a probliknou jiskřičky
+        if dokonceni:
             k = ted - self.konec
             u = min(k / DOPAD_S, 1.0)
-            pad = 1 - QEasingCurve(QEasingCurve.OutBounce).valueForProgress(u)
-            p.setOpacity(min(u * 4, 1.0))
-            p.drawPixmap(QPointF(x0, y0 - pad * s * 0.55), self.tresen)
-            p.setOpacity(1.0)
+            p.drawPixmap(QPointF(x0, y0), self.radek)
+            p.drawPixmap(QPointF(x0, y0 - 4 * u * (1 - u) * s * 0.16), self.tresen)
             j = (k - DOPAD_S * 0.55) / JISKRY_S
             if 0 < j < 1:
                 p.setPen(Qt.NoPen)
-                for jx, jy, faze_j in kupcake.JISKRY:
+                for jx, jy, faze_j in tresen.JISKRY:
                     f = min(max((j - faze_j * 0.5) / 0.5, 0), 1)
                     sila = math.sin(f * math.pi)
                     if sila <= 0:
@@ -297,7 +299,7 @@ class Prekryti(QWidget):
                     c = QColor(theme.AKCENT)
                     c.setAlphaF(sila)
                     p.setBrush(c)
-                    p.drawPath(kupcake._jiskra(QPointF(x0 + (jx - 0.5) * 1.3 * s + s / 2,
+                    p.drawPath(tresen.jiskra(QPointF(x0 + (jx - 0.5) * 1.3 * s + s / 2,
                                                        y0 + (jy - 0.5) * 1.2 * s + s / 2), s * 0.05 * (0.6 + 0.4 * sila)))
 
         # procenta, fáze, zbývající čas
@@ -336,7 +338,7 @@ class Prekryti(QWidget):
 
 
 def _silueta(barva, dpr):
-    """Tlumená silueta: tvar cupcaku v tmavé šedi s jemným světlejším obrysem."""
+    """Tlumená silueta: tvar značky v tmavé šedi s jemným světlejším obrysem."""
     w, h = barva.width(), barva.height()
     maska = QImage(barva)
 

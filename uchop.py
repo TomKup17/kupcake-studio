@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Uchopení titulku myší přímo ve videu (sekce Náhled): tažením se titulek přesune kamkoli, tažením za roh
 rámečku se změní velikost písma.

@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Zátěž počítače: uvolnění modelů z paměti po přepisu (i po chybě a zrušení), odhad doby s načtením modelu,
 upozornění na zátěž v dialogu přepisu a texty ve všech jazycích."""

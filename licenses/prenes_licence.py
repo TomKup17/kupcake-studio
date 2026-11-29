@@ -1,4 +1,4 @@
-﻿# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+﻿# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Doplní do licenses/ plná znění licencí přibalených knihoven a vygeneruje úplný seznam balíčků Pythonu,
 které jsou skutečně v sestavené aplikaci: licenses/PYTHON_PACKAGES.md (název, verze, licence) a
@@ -7,7 +7,7 @@ licenses/python/<balíček>.txt (plné znění licencí každého balíčku).
 Spouští se ručně po změně závislostí – nejlépe po sestavení, aby seznam odpovídal obsahu instalátoru:
     .venv\\Scripts\\python.exe licenses\\prenes_licence.py
 
-Které balíčky jsou přibalené, se pozná ze seznamů PyInstalleru (build\\KupcakeStudio\\PYZ-00.toc a
+Které balíčky jsou přibalené, se pozná ze seznamů PyInstalleru (build\\Cherrytop\\PYZ-00.toc a
 COLLECT-00.toc): balíček se počítá, když je v sestavení aspoň jeden jeho soubor. Bez sestavení se vezmou
 všechny balíčky z .venv kromě nástrojů pro vývoj. Nepotřebuje nic mimo standardní knihovnu (importlib.metadata).
 
@@ -26,7 +26,7 @@ CIL = Path(__file__).resolve().parent
 KOREN = CIL.parent
 SLOZKA_BALICKU = CIL / "python"
 SEZNAM = CIL / "PYTHON_PACKAGES.md"
-SESTAVENI = KOREN / "build" / "KupcakeStudio"
+SESTAVENI = KOREN / "build" / "Cherrytop"
 
 # ---------- 1. pojmenované kopie hlavních licencí (odkazuje na ně THIRD_PARTY_LICENSES.md) ----------
 # (balík, soubor v metadatech nebo None = první licenční soubor, cílový název)
@@ -231,7 +231,7 @@ def zdroje_sestaveni():
 def pribalene_balicky():
     zdroje = zdroje_sestaveni()
     if zdroje is None:
-        print("POZOR: sestavení (build\\KupcakeStudio) chybí – beru všechny balíčky z .venv kromě nástrojů.")
+        print("POZOR: sestavení (build\\Cherrytop) chybí – beru všechny balíčky z .venv kromě nástrojů.")
     balicky = {}
     for d in distributions():
         jmeno = d.metadata["Name"]
@@ -300,7 +300,7 @@ def nahradni_text(jmeno):
         return ("Balíček licenční soubor neobsahuje; standardní znění Apache License 2.0 "
                 "(https://github.com/huggingface/tokenizers, LICENSE)."), precti(licencni_soubor("transformers", None))
     if jmeno in QT:
-        poznamka = ("Balíček nese jen odkaz na komerční licenci Qt. kupcake.studio používá Qt for Python pod LGPL v3; "
+        poznamka = ("Balíček nese jen odkaz na komerční licenci Qt. Cherrytop používá Qt for Python pod LGPL v3; "
                     "níže je standardní znění GNU LGPL v3, které navazuje na GNU GPL v3 (soubor LICENSE v kořeni "
                     "projektu). Zdrojové kódy: THIRD_PARTY_LICENSES.md, oddíl Zdrojové kódy přibalených programů.")
         return poznamka, precti(licencni_soubor("lameenc", None))
@@ -336,7 +336,7 @@ def seznam_balicku():
         if stary.name not in zapsane:
             stary.unlink()
             print("smazáno", stary.name)
-    zdroj = ("obsahu sestavení (`build\\KupcakeStudio\\*.toc`)" if zdroje_sestaveni() is not None
+    zdroj = ("obsahu sestavení (`build\\Cherrytop\\*.toc`)" if zdroje_sestaveni() is not None
              else "balíčkům v `.venv` (sestavení nebylo k dispozici)")
     SEZNAM.write_text("\n".join([
         "# Balíčky Pythonu přibalené v aplikaci",

@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Vypíše celý aktuální zdrojový kód kupcake.studio do jednoho souboru kod_programu.md v kořeni projektu.
+"""Vypíše celý aktuální zdrojový kód Cherrytop do jednoho souboru kod_programu.md v kořeni projektu.
 
 Spouští se přes export_kodu.bat (nebo  .venv\\Scripts\\python.exe nastroje\\export_kodu.py). Kód nemění.
 Pořadí: main.py, ostatní Python soubory po složkách, skripty .bat, instalátor .iss, jazykové soubory,
@@ -88,7 +88,7 @@ def main():
     radku = {f: len(text.splitlines()) for f, text in obsahy}
 
     vystup = [
-        "# kupcake.studio – zdrojový kód",
+        "# Cherrytop – zdrojový kód",
         "",
         f"- **Datum:** {datetime.date.today():%d. %m. %Y}",
         f"- **Verze:** {VERZE} (z `version.py`)",

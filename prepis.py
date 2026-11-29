@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Přepis řeči na slova s časy (faster-whisper large-v3, CUDA; jazyk zvolený nebo rozpoznaný).
 
@@ -23,7 +23,7 @@ NO_WINDOW = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
 
 def _pridej_cuda_dll():
     """cuBLAS a cuDNN z pip balíčků nvidia-* musí být vidět pro ctranslate2
-    (ve venv v site-packages, v KupcakeStudio.exe ve složce _internal)."""
+    (ve venv v site-packages, v Cherrytop.exe ve složce _internal)."""
     zaklady = [Path(sys.prefix) / "Lib" / "site-packages" / "nvidia"]
     if hasattr(sys, "_MEIPASS"):
         zaklady.insert(0, Path(sys._MEIPASS) / "nvidia")

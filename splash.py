@@ -1,23 +1,25 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Úvodní splash screen: cupcake (assets/splash/cupcake.png), pod ním „kupcake.studio“ a „by iamtom.kup“.
+"""Úvodní splash screen: třešeň na titulku (značka aplikace), pod ní „Cherrytop“ a „by kupcake.studio“.
 
 Okno bez rámečku a titulkové lišty (Qt.SplashScreen – bez vlastní položky na hlavním panelu), vycentrované
 na obrazovce. Plynulý fade-in, zobrazení, fade-out; pak vyšle hotovo. Klik nebo Esc ho přeskočí.
 Hlavní okno se mezitím staví na pozadí (main.py), takže po splashi se nečeká na nic dalšího.
-Když obrázek chybí, ukáže se jen text.
+Vlastní obrázek jde dát do assets/splash/cherrytop.png; když tam není, nakreslí se značka z tresen.py.
 """
 from PySide6.QtCore import QEasingCurve, QPropertyAnimation, QRectF, Qt, QTimer, Signal
 from PySide6.QtGui import QColor, QFont, QFontMetricsF, QGuiApplication, QPainter, QPixmap
 from PySide6.QtWidgets import QWidget
 
 import theme
+import tresen
 from cesty import APP_DIR, LOGO
 
 DELKA_S = 3.0         # jak dlouho je splash vidět celkem (včetně prolínání) – změň tady
 PROLINANI_MS = 400     # fade-in i fade-out
-OBRAZEK = APP_DIR / "assets" / "splash" / "cupcake.png"
+OBRAZEK = APP_DIR / "assets" / "splash" / "cherrytop.png"  # nepovinný vlastní obrázek
 VYSKA_OBRAZKU = 230    # px (logické), obrázek se zmenší / zvětší se zachováním poměru stran
+VYSKA_ZNACKY = 150     # px (logické) – kreslená značka, když vlastní obrázek není
 MEZERA = 16            # mezi obrázkem a textem
 OKRAJ = 44             # vnitřní okraj karty
 
@@ -36,7 +38,7 @@ class Splash(QWidget):
         self.pismo_nazvu.setWeight(QFont.Bold)
         self.pismo_podpisu = QFont(theme.PISMO_UI)
         self.pismo_podpisu.setPointSizeF(10.5)
-        self.nazev = LOGO  # ("kupcake", ".studio")
+        self.nazev = LOGO  # ("Cherrytop", "")
         self._rozmer()
         self.pruhlednost = QPropertyAnimation(self, b"windowOpacity", self)
         self.pruhlednost.setEasingCurve(QEasingCurve.InOutQuad)
@@ -47,15 +49,17 @@ class Splash(QWidget):
 
     # ---------- obsah ----------
     def _nacti_obrazek(self):
-        if not OBRAZEK.is_file():
-            return None
-        pix = QPixmap(str(OBRAZEK))
-        if pix.isNull():
-            return None
         dpr = QGuiApplication.primaryScreen().devicePixelRatio() if QGuiApplication.primaryScreen() else 1.0
-        pix = pix.scaledToHeight(int(VYSKA_OBRAZKU * dpr), Qt.SmoothTransformation)
+        pix = QPixmap(str(OBRAZEK)) if OBRAZEK.is_file() else QPixmap()
+        if pix.isNull():  # bez vlastního obrázku: značka aplikace
+            pix = tresen.vykresli(tresen.svg(256, False), int(VYSKA_ZNACKY * dpr))
+        else:
+            pix = pix.scaledToHeight(int(VYSKA_OBRAZKU * dpr), Qt.SmoothTransformation)
         pix.setDevicePixelRatio(dpr)
         return pix
+
+    def _vyska_obrazku(self):
+        return self.obrazek.height() / self.obrazek.devicePixelRatio()
 
     def _rozmer(self):
         fm_n, fm_p = QFontMetricsF(self.pismo_nazvu), QFontMetricsF(self.pismo_podpisu)
@@ -63,7 +67,7 @@ class Splash(QWidget):
         vyska = fm_n.height() + 4 + fm_p.height()
         if self.obrazek is not None:
             w_obr = self.obrazek.width() / self.obrazek.devicePixelRatio()
-            vyska += VYSKA_OBRAZKU + MEZERA
+            vyska += self._vyska_obrazku() + MEZERA
         else:
             w_obr = 0
         self.setFixedSize(int(max(sirka_textu, w_obr, 300) + 2 * OKRAJ), int(vyska + 2 * OKRAJ))
@@ -81,8 +85,8 @@ class Splash(QWidget):
         if self.obrazek is not None:
             w_obr = self.obrazek.width() / self.obrazek.devicePixelRatio()
             p.drawPixmap(int((self.width() - w_obr) / 2), y, self.obrazek)
-            y += VYSKA_OBRAZKU + MEZERA
-        # „kupcake.studio“ – jako logo: první část teplá bílá, „.studio“ vedlejší šedá
+            y += int(self._vyska_obrazku()) + MEZERA
+        # „Cherrytop“ – jako logo: první část teplá bílá, případná druhá vedlejší šedá
         fm_n = QFontMetricsF(self.pismo_nazvu)
         hlavni, pripona = self.nazev
         x = (self.width() - fm_n.horizontalAdvance(hlavni + pripona)) / 2
@@ -96,7 +100,7 @@ class Splash(QWidget):
         p.setFont(self.pismo_podpisu)
         p.setPen(QColor(theme.TEXT_2))
         p.drawText(QRectF(0, y, self.width(), QFontMetricsF(self.pismo_podpisu).height()),
-                   Qt.AlignHCenter | Qt.AlignTop, "by iamtom.kup")
+                   Qt.AlignHCenter | Qt.AlignTop, "by kupcake.studio")
         p.end()
 
     # ---------- průběh ----------

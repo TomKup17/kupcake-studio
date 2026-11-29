@@ -2,7 +2,7 @@
 
 Python packages bundled in the app – name, version, licence and the file with the full licence text.
 
-Vygenerováno skriptem `licenses/prenes_licence.py` – neupravovat ručně. Seznam odpovídá obsahu sestavení (`build\KupcakeStudio\*.toc`):
+Vygenerováno skriptem `licenses/prenes_licence.py` – neupravovat ručně. Seznam odpovídá obsahu sestavení (`build\Cherrytop\*.toc`):
 55 balíčků. Knihovny, které nejsou balíčky Pythonu (FFmpeg, mpv, knihovny uvnitř PyAV, Qt-ADS,
 Intel MKL, běhové knihovny Microsoft, Python sám), popisuje `THIRD_PARTY_LICENSES.md`.
 

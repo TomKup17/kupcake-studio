@@ -1,9 +1,9 @@
-﻿; kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+﻿; Cherrytop – Copyright (C) 2026 Tomáš Kupec
 ; SPDX-License-Identifier: GPL-3.0-only
-; Malý stahovací instalátor kupcake.studio (Inno Setup 6.5+): jeden soubor KupcakeStudio-Setup.exe o pár MB.
-; Kompiluje ho build.bat po plném instalátoru (KupcakeStudio.iss):
+; Malý stahovací instalátor Cherrytop (Inno Setup 6.5+): jeden soubor Cherrytop-Setup.exe o pár MB.
+; Kompiluje ho build.bat po plném instalátoru (Cherrytop.iss):
 ;   python nastroje\web_instalator.py <verze>     -> build\web_casti.iss, build\web_modely.iss
-;   ISCC /DAppVersion=<verze> installer\KupcakeStudio-Web.iss  ->  dist\KupcakeStudio-Setup.exe
+;   ISCC /DAppVersion=<verze> installer\Cherrytop-Web.iss  ->  dist\Cherrytop-Setup.exe
 ; Soubor musí zůstat v UTF-8 s BOM (kvůli češtině).
 ;
 ; Co dělá:
@@ -15,7 +15,7 @@
 ; Sám nic neregistruje ani neodinstalovává (Uninstallable=no) – aplikaci spravuje plný instalátor.
 ;
 ; Test bez GitHubu (soubory z místního serveru, jiný název aplikace a složka dat):
-;   ISCC /DAppVersion=… /DZakladUrl=http://127.0.0.1:8124/ /DTechName=… /DDataDir=… installer\KupcakeStudio-Web.iss
+;   ISCC /DAppVersion=… /DZakladUrl=http://127.0.0.1:8124/ /DTechName=… /DDataDir=… installer\Cherrytop-Web.iss
 
 #ifndef AppVersion
   #error Verzi předává build.bat (/DAppVersion=…) z version.py – spusť build.bat.
@@ -24,18 +24,18 @@
   #define AppVersionNum AppVersion
 #endif
 #ifndef AppName
-  #define AppName "kupcake.studio"
+  #define AppName "Cherrytop"
 #endif
 #ifndef TechName
-  #define TechName "KupcakeStudio"
+  #define TechName "Cherrytop"
 #endif
-#define AppPublisher "iamtom.kup"
+#define AppPublisher "kupcake.studio"
 #define AppExe TechName + ".exe"
 ; odkud se stahují části plného instalátoru – konkrétní vydání (pre-release nenajde odkaz /releases/latest)
 #ifndef ZakladUrl
   #define ZakladUrl "https://github.com/TomKup17/kupcake-studio/releases/download/v" + AppVersion + "/"
 #endif
-; složka dat aplikace (cesty.py: %LOCALAPPDATA%\KupcakeStudio) – modely do \models
+; složka dat aplikace (cesty.py: %LOCALAPPDATA%\Cherrytop) – modely do \models
 #ifndef DataDir
   #define DataDir "{localappdata}\" + TechName
 #endif
@@ -63,9 +63,9 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 OutputDir=..\dist
-; bez čísla verze – po vydání stabilní verze na něj může vést trvalý odkaz …/releases/latest/download/KupcakeStudio-Setup.exe
+; bez čísla verze – po vydání stabilní verze na něj může vést trvalý odkaz …/releases/latest/download/Cherrytop-Setup.exe
 OutputBaseFilename={#TechName}-Setup
-SetupIconFile=..\kupcake.ico
+SetupIconFile=..\cherrytop.ico
 LicenseFile=PODMINKY.txt
 VersionInfoVersion={#AppVersionNum}
 VersionInfoCompany={#AppPublisher}
@@ -74,7 +74,7 @@ VersionInfoProductName={#AppName}
 VersionInfoProductVersion={#AppVersionNum}
 WizardStyle=modern
 ; běžící aplikace by plný instalátor bez průvodce zastavila – zeptat se hned na začátku
-AppMutex=KupcakeStudioBeziMutex,tkStudioBeziMutex,SpellcastBeziMutex
+AppMutex=CherrytopBeziMutex,KupcakeStudioBeziMutex,tkStudioBeziMutex,SpellcastBeziMutex
 CloseApplications=no
 SetupLogging=yes
 Compression=lzma2/max
@@ -88,24 +88,24 @@ czech.SkupinaModely=AI modely – stáhnout hned, jinak se stáhnou až v aplika
 czech.SkupinaCasovani=Přesné časování slov podle jazyka tvých videí:
 czech.SkupinaHlas=Volitelné:
 czech.SkupinaZastupci=Zástupci a integrace do Windows:
-czech.StahujiNadpis=Stahuje se kupcake.studio
+czech.StahujiNadpis=Stahuje se Cherrytop
 czech.StahujiPopis=Instalátor stahuje aplikaci (asi %1) z GitHubu. Podle rychlosti internetu to může trvat i desítky minut.
-czech.InstalujiPopis=Instaluje se kupcake.studio. Chvíli to potrvá.
+czech.InstalujiPopis=Instaluje se Cherrytop. Chvíli to potrvá.
 czech.MaloMista=Na disku %1 je volných %2, instalace potřebuje asi %3 (stažené soubory, aplikace a vybrané modely).%n%nUvolni místo nebo zruš výběr některých modelů a zkus to znovu.
 czech.ChybaInstalace=Instalace aplikace se nezdařila (kód %1).%n%nZkus instalaci spustit znovu. Pokud to nepomůže, stáhni z GitHub Releases plný instalátor (.exe a všechny .bin do jedné složky).
 czech.ChybaSpusteni=Instalátor aplikace se nepodařilo spustit:%n%1
 czech.PamStahne=Stáhne se z internetu:
-czech.PamAplikace=aplikace kupcake.studio %1 – %2 z github.com
+czech.PamAplikace=aplikace Cherrytop %1 – %2 z github.com
 czech.PamModely=vybrané AI modely – %1 z huggingface.co
 czech.PamDemucs=model Demucs – %1 z dl.fbaipublicfiles.com
 czech.PamNic=AI modely se stáhnou až v aplikaci, po tvém souhlasu.
 czech.PamUzStazene=vybrané AI modely už v počítači máš – znovu se stahovat nebudou.
-czech.SpustitAplikaci=Spustit kupcake.studio
+czech.SpustitAplikaci=Spustit Cherrytop
 
 [Tasks]
 ; stejné názvy jako v plném instalátoru – předávají se mu (/TASKS=…)
 Name: "desktopicon"; Description: "Vytvořit zástupce na ploše"; GroupDescription: "{cm:SkupinaZastupci}"; Flags: unchecked
-Name: "kontextmenu"; Description: "Přidat k videím do nabídky pravého tlačítka položku „Otevřít v kupcake.studio“"; GroupDescription: "{cm:SkupinaZastupci}"; Flags: unchecked
+Name: "kontextmenu"; Description: "Přidat k videím do nabídky pravého tlačítka položku „Otevřít v Cherrytop“"; GroupDescription: "{cm:SkupinaZastupci}"; Flags: unchecked
 
 ; volby a soubory AI modelů (vygenerované z manifest_modelu.py)
 #include "..\build\web_modely.iss"
@@ -119,11 +119,20 @@ var
   JazykVybran: Boolean;
 
 // Soubor modelu chybí nebo nemá správnou velikost → stáhnout (už stažený model se znovu nestahuje).
+// Za stažený se počítá i model ve složce dřívějšího názvu (%LOCALAPPDATA%\KupcakeStudio\models) – aplikace
+// si ho při prvním spuštění přesune (cesty.py: migruj_stara_data).
 function ChybiSoubor(Cesta, Velikost: String): Boolean;
 var
   Skutecna: Int64;
+  Stara: String;
 begin
   Result := not (FileSize64(ExpandConstant(Cesta), Skutecna) and (Skutecna = StrToInt64(Velikost)));
+  if Result then
+  begin
+    Stara := ExpandConstant(Cesta);
+    if StringChangeEx(Stara, '\{#TechName}\models\', '\KupcakeStudio\models\', True) > 0 then
+      Result := not (FileSize64(Stara, Skutecna) and (Skutecna = StrToInt64(Velikost)));
+  end;
 end;
 
 function AplikaceNainstalovana(): Boolean;

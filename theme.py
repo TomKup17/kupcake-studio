@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Vzhled aplikace kupcake.studio na jednom místě: paleta, písma, stylesheet, ikony, záře a animace.
+"""Vzhled aplikace Cherrytop na jednom místě: paleta, písma, stylesheet, ikony, záře a animace.
 
 Barvy značky iamtom.kup střídmě, jako akcenty – dvě role, které se nemíchají:
 - modrá #00B4FF = výběr a aktivní/fokusované prvky: označená slova a řádky, pole s fokusem, záložky,
@@ -186,7 +186,7 @@ def tecka(barva=AKCENT, velikost=16, prumer=6):
 
 
 def logo_html(velikost_pt=12, tecka_barva=AKCENT):
-    """Logo „• kupcake.studio“: modrá tečka, „kupcake“ tučně v teplé bílé, „.studio“ ve vedlejší šedé
+    """Logo „• Cherrytop“: modrá tečka, název tučně v teplé bílé, případná přípona ve vedlejší šedé
     (stejný princip jako „• iamtom.kup“ na webu). tecka_barva=None = bez tečky (záhlaví aplikace má
     vlastní pulzující tečku, PulzujiciTecka)."""
     hlavni, pripona = LOGO

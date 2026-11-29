@@ -1,14 +1,14 @@
-# kupcake.studio – Podmínky použití
+# Cherrytop – Podmínky použití
 
 [English](TERMS.md) | **Čeština**
 
 Poslední změna: 28. 11. 2026
 
-Tyto podmínky platí pro aplikaci kupcake.studio. Instalací nebo používáním aplikace s nimi souhlasíš.
+Tyto podmínky platí pro aplikaci Cherrytop. Instalací nebo používáním aplikace s nimi souhlasíš.
 
 ## 1. Kdo aplikaci poskytuje
 
-kupcake.studio poskytuje **Tomáš Kupec (iamtom.kup)**.
+Cherrytop poskytuje **Tomáš Kupec (kupcake.studio)**.
 Kontakt: <https://tomkup.cz> nebo [GitHub Issues](https://github.com/TomKup17/kupcake-studio/issues).
 
 ## 2. Cena a licence
@@ -19,7 +19,7 @@ této licence ji smíš používat, zkoumat, upravovat a šířit.
 
 Aplikace obsahuje i programy a knihovny třetích stran (například FFmpeg, mpv, Qt, PyTorch a běhové knihovny
 NVIDIA a Intel). Každá má vlastní licenci, seznam je v souboru `THIRD_PARTY_LICENSES.md`; knihovny NVIDIA,
-Intel a Microsoft jsou proprietární a pod GPL nespadají. Název kupcake.studio a logo nejsou součástí licence kódu.
+Intel a Microsoft jsou proprietární a pod GPL nespadají. Název Cherrytop a logo nejsou součástí licence kódu.
 
 Knihovny NVIDIA (CUDA, cuDNN) poskytuje společnost NVIDIA za podmínek vlastních licenčních smluv; jejich plná
 znění jsou ve složce `licenses`. Tyto knihovny smíš používat jen spolu s touto aplikací. Nesmíš je šířit
@@ -82,7 +82,7 @@ oddíl Soukromí.
 ## 8. Ochranné známky třetích stran
 
 ProRes (Apple), TikTok, Instagram, YouTube, DaVinci Resolve, Premiere (Adobe), CapCut, NVIDIA, CUDA a další
-názvy jsou ochranné známky svých vlastníků. Jsou použité jen k popisu kompatibility. Aplikace kupcake.studio
+názvy jsou ochranné známky svých vlastníků. Jsou použité jen k popisu kompatibility. Aplikace Cherrytop
 s těmito společnostmi **není spojená, není jimi schválená ani podporovaná**.
 
 ## 9. Rozhodné právo

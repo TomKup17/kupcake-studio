@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Přesné časování: vícejazyčný model MMS (jen nekomerční licence) je ve výchozím stavu vypnutý; jazyky bez
 vlastního modelu pak čistě zůstávají na časech z přepisu. Model Whisper turbo pod novou adresou repozitáře

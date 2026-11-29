@@ -1,7 +1,7 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Oddělení hlasu od hudby (Demucs htdemucs, MIT) – pro videa s hudbou v pozadí, která mate přepis
-i časování. Model (~80 MB) se stáhne při prvním použití do %LOCALAPPDATA%\\KupcakeStudio\\models\\demucs.
+i časování. Model (~80 MB) se stáhne při prvním použití do %LOCALAPPDATA%\\Cherrytop\\models\\demucs.
 
 Bezpečnost načtení: soubor .th Demucsu je pickle (torch.save slovníku {klass, args, kwargs, state, …}) –
 safetensors pro něj autoři nevydávají. Proto:

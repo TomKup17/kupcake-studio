@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Název aplikace, verze a cesty – zdroje (fonty, ikony, mpv, FFmpeg) a uživatelská data."""
 import os
@@ -18,17 +18,18 @@ os.environ["HF_HUB_DISABLE_IMPLICIT_TOKEN"] = "1"
 os.environ.setdefault("HF_HUB_DISABLE_PROGRESS_BARS", "1")
 os.environ.setdefault("DO_NOT_TRACK", "1")
 
-NAZEV = "kupcake.studio"      # zobrazovaný název – vždy přesně takto: malými písmeny, s tečkou
-TECH_NAZEV = "KupcakeStudio"   # soubory a složky: KupcakeStudio.exe, %APPDATA%\KupcakeStudio…
-LOGO = ("kupcake", ".studio")  # v logu: první část tučně v teplé bílé, druhá ve vedlejší šedé
-AUTOR = "iamtom.kup"
+NAZEV = "Cherrytop"        # zobrazovaný název aplikace – vždy přesně takto
+TECH_NAZEV = "Cherrytop"   # soubory a složky: Cherrytop.exe, %APPDATA%\Cherrytop…
+LOGO = ("Cherrytop", "")    # v logu: první část tučně v teplé bílé, druhá (teď prázdná) ve vedlejší šedé
+AUTOR = "kupcake.studio"   # vydavatel – studio, které aplikaci vydává
 AUTOR_JMENO = "Tomáš Kupec"
 WEB = "https://tomkup.cz"
-APP_ID = "iamtomkup.kupcakestudio"  # AppUserModelID – ikona a seskupení na hlavním panelu Windows
-MUTEX = "KupcakeStudioBeziMutex"    # podle něj instalátor pozná, že aplikace běží
-# dřívější názvy (Spellcast do 1.1, tkStudio 1.2) – jen kvůli přesunu nastavení (migruj_stara_data);
-# novější první: když existují obě složky, má přednost obsah z tkStudio
-STARE_NAZVY = ("tkStudio", "Spellcast")
+APP_ID = "kupcakestudio.cherrytop"  # AppUserModelID – ikona a seskupení na hlavním panelu Windows
+MUTEX = "CherrytopBeziMutex"    # podle něj instalátor pozná, že aplikace běží
+# dřívější názvy (Spellcast do 1.1, tkStudio 1.2, kupcake.studio = složky KupcakeStudio do 1.0.0-beta.6) –
+# jen kvůli přesunu nastavení (migruj_stara_data); novější první: když existuje víc složek, má přednost
+# obsah z novější
+STARE_NAZVY = ("KupcakeStudio", "tkStudio", "Spellcast")
 
 # zdroje leží vedle skriptů; v buildu z PyInstalleru ve složce _internal (sys._MEIPASS)
 APP_DIR = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
@@ -36,14 +37,14 @@ FONTY_DIR = APP_DIR / "fonts"
 IKONY_DIR = APP_DIR / "ikony"
 MPV_DIR = APP_DIR / "mpv"
 FFMPEG_DIR = APP_DIR / "ffmpeg"  # jen v buildu; ze zdrojáků se použije FFmpeg z PATH
-IKONA = APP_DIR / "kupcake.ico"
+IKONA = APP_DIR / "cherrytop.ico"
 
 _ROAMING = Path(os.environ.get("APPDATA") or Path.home())
 _LOKALNI = Path(os.environ.get("LOCALAPPDATA") or Path.home())
-# nastavení (roaming) – %APPDATA%\KupcakeStudio
+# nastavení (roaming) – %APPDATA%\Cherrytop
 NASTAVENI_DIR = _ROAMING / TECH_NAZEV
 STYL_SOUBOR = NASTAVENI_DIR / "styl.json"
-# velká a dočasná data (lokální) – %LOCALAPPDATA%\KupcakeStudio
+# velká a dočasná data (lokální) – %LOCALAPPDATA%\Cherrytop
 DATA_DIR = _LOKALNI / TECH_NAZEV
 TMP_DIR = DATA_DIR / "tmp"
 MODELY_DIR = DATA_DIR / "models"
@@ -52,8 +53,9 @@ MODELY_DIR = DATA_DIR / "models"
 STARE_SLOZKY = [(_ROAMING / n, _LOKALNI / n) for n in STARE_NAZVY]
 # dřívější umístění stylu: %LOCALAPPDATA%\Spellcast (verze 1.0), vedle skriptů (Titulkovač)
 STARE_NASTAVENI = [_LOKALNI / "Spellcast" / "styl.json", Path(__file__).resolve().parent / "styl.json"]
-# z lokální složky stojí za přesun jen model (~3 GB); tmp, fonts a tema si aplikace vytvoří znovu
-STARA_DATA = ["models"]
+# z lokální složky se přesouvají modely (~3 GB), automaticky uložená práce a logy; tmp, fonts a tema si
+# aplikace vytvoří znovu
+STARA_DATA = ["models", "autosave", "logs"]
 ZNACKA_MIGRACE = ".migrace"
 
 
@@ -89,7 +91,7 @@ def _presun(zdroj, cil):
 
 
 def migruj_stara_data():
-    """Spellcast / tkStudio → kupcake.studio: nastavení, presety, rozvržení, styl a stažený model se přesunou
+    """Spellcast / tkStudio / kupcake.studio → Cherrytop: nastavení, presety, rozvržení, styl a stažený model se přesunou
     do nových složek. Proběhne jednou (značka v nové složce); staré složky se smažou, jen když zůstaly prázdné."""
     znacka = NASTAVENI_DIR / ZNACKA_MIGRACE
     if znacka.exists() or not any(n.is_dir() or d.is_dir() for n, d in STARE_SLOZKY):
@@ -112,7 +114,7 @@ def migruj_stara_data():
                 slozka.rmdir()  # jen prázdnou
             except OSError:
                 pass
-    znacka.write_text("Nastavení přesunuto ze složek tkStudio / Spellcast (dřívější názvy).\n", encoding="utf-8")
+    znacka.write_text("Nastavení přesunuto ze složek KupcakeStudio / tkStudio / Spellcast (dřívější názvy).\n", encoding="utf-8")
 
 def priprav():
     """Vytvoří složky, přesune staré nastavení, zpřístupní přibalený FFmpeg a fonty pro něj."""

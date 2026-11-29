@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Licenční dokumenty a podmínky použití: hlavičky ve zdrojových souborech, dodatečné svolení, podmínky
 v aplikaci i v instalátoru, seznam licencí třetích stran a texty rozhraní ve všech jazycích."""
@@ -74,7 +74,7 @@ class TestPodminky(unittest.TestCase):
         en, cs = cti("TERMS.md"), cti("TERMS.cs.md")
         self.assertEqual(len(re.findall(r"(?m)^## ", en)), len(re.findall(r"(?m)^## ", cs)))
         for text in (en, cs):
-            for slovo in ("Tomáš Kupec (iamtom.kup)", "https://tomkup.cz", "github.com/TomKup17/kupcake-studio/issues",
+            for slovo in ("Tomáš Kupec (kupcake.studio)", "https://tomkup.cz", "github.com/TomKup17/kupcake-studio/issues",
                           "GPL-3.0-only", "CC BY-NC 4.0", "api.github.com", "ProRes"):
                 self.assertIn(slovo, text)
             self.assertNotIn("IČO", text)
@@ -100,7 +100,7 @@ class TestPodminky(unittest.TestCase):
         self.assertIn("Podmínky použití", text)
 
     def test_instalator(self):
-        data = (KOREN / "installer" / "KupcakeStudio.iss").read_bytes()
+        data = (KOREN / "installer" / "Cherrytop.iss").read_bytes()
         self.assertTrue(data.startswith(b"\xef\xbb\xbf"))        # .iss musí zůstat UTF-8 s BOM
         text = data[3:].decode("utf-8")
         self.assertIn("LicenseFile=PODMINKY.txt", text)
@@ -108,7 +108,7 @@ class TestPodminky(unittest.TestCase):
         self.assertIn("nastroje\\podminky_txt.py", cti("build.bat"))
 
     def test_pribaleno_v_aplikaci(self):
-        spec = cti("KupcakeStudio.spec")
+        spec = cti("Cherrytop.spec")
         for soubor in ("TERMS.md", "TERMS.cs.md", "ADDITIONAL_PERMISSION.md", "LICENSE", "THIRD_PARTY_LICENSES.md",
                        '("licenses", "licenses")'):
             self.assertIn(soubor, spec)

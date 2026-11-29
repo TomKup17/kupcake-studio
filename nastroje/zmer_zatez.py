@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Změří, jak moc aplikace zatěžuje počítač: přepis (large-v3, turbo, medium), přesné časování, oddělení
 hlasu (Demucs), export (NVENC, x264, x265, ProRes) a editor s přehráváním. Výsledek: docs/MERENI_ZATEZE.md
@@ -567,7 +567,7 @@ def velikosti_na_disku():
     for jazyk, repo in zarovnani.MODELY.items():
         disk[f"časování {jazyk} ({repo})"] = slozka(MODELY_DIR / "zarovnani" / repo.replace("/", "--"))
     disk["Demucs htdemucs"] = slozka(MODELY_DIR / "demucs")
-    disk["sestavená aplikace (dist\\KupcakeStudio)"] = slozka(KOREN / "dist" / "KupcakeStudio")
+    disk["sestavená aplikace (dist\\Cherrytop)"] = slozka(KOREN / "dist" / "Cherrytop")
     return {k: v for k, v in disk.items() if v}
 
 

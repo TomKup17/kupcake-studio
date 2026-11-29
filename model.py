@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Modely Whisper pro přepis – nepřibalují se, při prvním použití se připraví do %LOCALAPPDATA%\\KupcakeStudio\\models.
+"""Modely Whisper pro přepis – nepřibalují se, při prvním použití se připraví do %LOCALAPPDATA%\\Cherrytop\\models.
 
 Tři přesnosti (volba „Přesnost přepisu“): large-v3 (nejpřesnější), large-v3-turbo (rychlá), medium (úsporná).
 Když je model už v cache Hugging Face (~/.cache/huggingface), jen se zkopíruje; jinak se stáhne

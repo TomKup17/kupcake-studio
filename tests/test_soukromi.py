@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Soukromí: knihovny Hugging Face jsou offline a bez telemetrie; hlášení chyby neobsahuje uživatelské jméno."""
 import _zaklad  # noqa: F401
@@ -26,9 +26,9 @@ class TestHlaseni(unittest.TestCase):
     def test_bez_profilu(self):
         import logy
         local = os.environ["LOCALAPPDATA"]
-        text = logy.bez_profilu(f"Log: {local}\\KupcakeStudio\\logs\\kupcake.log a {local.replace(chr(92), '/')}/x")
+        text = logy.bez_profilu(f"Log: {local}\\Cherrytop\\logs\\cherrytop.log a {local.replace(chr(92), '/')}/x")
         self.assertNotIn(local, text)
-        self.assertIn("%LOCALAPPDATA%\\KupcakeStudio\\logs\\kupcake.log", text)
+        self.assertIn("%LOCALAPPDATA%\\Cherrytop\\logs\\cherrytop.log", text)
         self.assertNotIn(os.environ["LOCALAPPDATA"], logy.hlaseni("chyba", "detail"))
 
 

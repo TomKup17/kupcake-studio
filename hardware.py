@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Rozpoznání hardwaru pro přepis a volba výpočtu.
 
@@ -160,7 +160,7 @@ def info_o_systemu():
     if vynuceny_procesor():
         cuda_text += " – vynucen procesor (KUPCAKE_CPU)"
     radky = [
-        f"kupcake.studio {VERZE} (sestaveno {DATUM}){'' if getattr(sys, 'frozen', False) else ' – ze zdrojového kódu'}",
+        f"Cherrytop {VERZE} (sestaveno {DATUM}){'' if getattr(sys, 'frozen', False) else ' – ze zdrojového kódu'}",
         f"Windows: {_windows()}",
         f"Procesor: {hw.cpu or '?'} ({hw.vlakna} vláken)",
         f"Grafická karta: {f'{hw.gpu}, {hw.vram_celkem:.1f} GB VRAM ({hw.vram_volna:.1f} GB volné)' if hw.gpu else 'NVIDIA nenalezena'}",

@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Uchopení titulku myší ve videu: vodorovná pozice ve stylu a v ASS, výpočet rámečku titulku, vrstva
 s rámečkem a převod pohybu myši na změnu stylu. Běží bez obrazovky a bez mpv (rozměry obrazu jsou zadané)."""

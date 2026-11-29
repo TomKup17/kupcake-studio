@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Dlaždice sekce Nastavení: skládání do sloupců, převody hodnot, panel stylu, kolečko myši a vysouvací okna.
 Běží bez obrazovky (QT_QPA_PLATFORM=offscreen) a v izolovaném nastavení."""

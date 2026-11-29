@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """FFmpeg a soubory: argumenty jako seznam bez shellu, jen místní soubory, zdroj se nepřepisuje, ASS escapování."""
 import _zaklad  # noqa: F401

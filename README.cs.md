@@ -1,11 +1,13 @@
-# kupcake.studio
+# Cherrytop
 
 [English](README.md) | **Čeština**
 
-Aplikace značky iamtom.kup. Zobrazovaný název se píše vždy `kupcake.studio`, technický název
-(soubory, složky) je `KupcakeStudio`. Dřívější pracovní názvy: Spellcast, tkStudio.
+Aplikace studia kupcake.studio, kreativního studia Tomáše Kupce (iamtom.kup). Název se píše vždy
+`Cherrytop`, v aplikaci i v souborech a složkách. Dřívější pracovní názvy: Spellcast, tkStudio,
+kupcake.studio (do 1.0.0-beta.6; ten název teď patří studiu a repozitář si nechává adresu
+`kupcake-studio`).
 
-> **Název a logo:** název **kupcake.studio**, logo a ikona s cupcakem a značka iamtom.kup **nejsou
+> **Název a logo:** název **Cherrytop**, jeho logo a ikona (třešeň na titulku), logo a ikona s cupcakem studia kupcake.studio a značky kupcake.studio a iamtom.kup **nejsou
 > součástí licence kódu** – nesmí se používat pro upravené verze ani jiné projekty bez souhlasu autora.
 > **Oficiální verze je ke stažení jen z webu autora [tomkup.cz](https://tomkup.cz) a z tohoto
 > repozitáře** (Releases); instalátory z jiných zdrojů
@@ -26,11 +28,11 @@ pokračuje se až po zaškrtnutí „Rozumím“ (znovu se ukáže jen u nové h
 - **Jak nahlásit chybu:** Nápověda → Nahlásit chybu / Zpětná vazba (nebo odkaz v úvodním okně). Když aplikace
   ukáže chybové okno, klikni na **„Zkopírovat hlášení“** a vlož ho do zprávy – obsahuje verzi, systém a výpis
   chyby, nikoli tvoje videa. Pomůže i popis kroků, které k chybě vedly, a log ze složky
-  `%LOCALAPPDATA%\KupcakeStudio\logs`.
+  `%LOCALAPPDATA%\Cherrytop\logs`.
 
 ## Bez záruky
 
-kupcake.studio je zdarma a **poskytuje se tak, jak je, bez jakékoli záruky** – výslovné ani předpokládané,
+Cherrytop je zdarma a **poskytuje se tak, jak je, bez jakékoli záruky** – výslovné ani předpokládané,
 včetně záruky prodejnosti nebo vhodnosti pro určitý účel. Autor neodpovídá za škody vzniklé jejím používáním,
 v rozsahu, který dovoluje zákon. Podrobně oddíly 15 a 16 licence
 [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) (plné znění v souboru [LICENSE](LICENSE)).
@@ -47,9 +49,9 @@ Nemůžeme ale tvrdit, že aplikace nikdy nekomunikuje s internetem – připoj�
 
 | Kdy | Kam | Co se posílá | Jak vypnout |
 |---|---|---|---|
-| **Kontrola nové verze** – 5 s po startu, nejvýš jednou za 24 h (ve zveřejněné verzi; dokud není v `links.py` vyplněný repozitář, kontrola neběží) | `api.github.com` (GitHub, Microsoft) | běžný HTTPS požadavek na seznam vydání; hlavička `User-Agent: kupcake.studio/<verze>`. GitHub jako každý server vidí tvoji IP adresu. Nic jiného. | Nastavení → **Kontrolovat nové verze** |
+| **Kontrola nové verze** – 5 s po startu, nejvýš jednou za 24 h (ve zveřejněné verzi; dokud není v `links.py` vyplněný repozitář, kontrola neběží) | `api.github.com` (GitHub, Microsoft) | běžný HTTPS požadavek na seznam vydání; hlavička `User-Agent: Cherrytop/<verze>`. GitHub jako každý server vidí tvoji IP adresu. Nic jiného. | Nastavení → **Kontrolovat nové verze** |
 | **Stažení modelu** – jen po tvém souhlasu v dialogu (název, velikost, zdroj) při prvním použití dané přesnosti přepisu, jazyka časování nebo oddělení hlasu | `huggingface.co` (+ jeho CDN `*.hf.co`, `*.huggingface.co`); Demucs z `dl.fbaipublicfiles.com` (Meta) | HTTPS požadavek na konkrétní soubory modelu + `User-Agent` jako výše. Server vidí IP adresu a **který model** stahuješ (tedy např. že časuješ české video). Žádné video, zvuk ani text. | nedávat souhlas (přepis pak nejde, resp. proběhne bez daného kroku) |
-| **Instalace malým instalátorem** `KupcakeStudio-Setup.exe` (ne aplikace sama) – jen během instalace | `github.com` (části instalátoru téhož vydání); AI modely zaškrtnuté na stránce s volbami z `huggingface.co` / `dl.fbaipublicfiles.com` | HTTPS požadavky na tyto soubory; servery vidí IP adresu a které soubory stahuješ. Každý soubor se ověří proti SHA-256. | použít plný instalátor (`.exe` + části `.bin`), nebo modely nezaškrtnout – aplikace se pak před stažením zeptá |
+| **Instalace malým instalátorem** `Cherrytop-Setup.exe` (ne aplikace sama) – jen během instalace | `github.com` (části instalátoru téhož vydání); AI modely zaškrtnuté na stránce s volbami z `huggingface.co` / `dl.fbaipublicfiles.com` | HTTPS požadavky na tyto soubory; servery vidí IP adresu a které soubory stahuješ. Každý soubor se ověří proti SHA-256. | použít plný instalátor (`.exe` + části `.bin`), nebo modely nezaškrtnout – aplikace se pak před stažením zeptá |
 | **Odkazy** – Nápověda → Nahlásit chybu, tlačítka v O aplikaci, „Stáhnout“ u nové verze | otevře se **tvůj prohlížeč** na stránce z `links.py`, resp. na stránce vydání na `github.com` | nic – jen se otevře stránka; aplikace sama **nikdy nestahuje ani nespouští instalátor** | kliknout jen, když chceš |
 
 Co aplikace dělá navíc, aby nic „neuteklo“ samo:
@@ -65,11 +67,11 @@ Co aplikace dělá navíc, aby nic „neuteklo“ samo:
 
 Co zůstává jen na tvém disku (a co bys měl vědět, než to někomu pošleš):
 
-- **log** `%LOCALAPPDATA%\KupcakeStudio\logs\kupcake.log` – průběh práce a chyby; může obsahovat **názvy a cesty
+- **log** `%LOCALAPPDATA%\Cherrytop\logs\cherrytop.log` – průběh práce a chyby; může obsahovat **názvy a cesty
   tvých videí a projektů** a texty chyb FFmpeg; žádné přepisy ani obsah titulků,
 - **hlášení chyby** („Zkopírovat hlášení“) – verze aplikace, verze Windows, procesor, grafická karta a ovladač,
   text chyby; cesty do tvého profilu jsou nahrazené `%LOCALAPPDATA%`, takže neobsahuje tvoje uživatelské jméno,
-- **nastavení** `%APPDATA%\KupcakeStudio\aplikace.ini` – mj. seznam nedávných projektů (cesty), poslední volby
+- **nastavení** `%APPDATA%\Cherrytop\aplikace.ini` – mj. seznam nedávných projektů (cesty), poslední volby
   exportu; **projekty `.kupcake`** – absolutní cesta k videu, přepis (slova s časy) a titulky.
 
 Mimo aplikaci: Windows SmartScreen může při prvním spuštění nepodepsaného instalátoru sám kontaktovat Microsoft –
@@ -154,7 +156,7 @@ načítat a začne asi o 4 s dřív). RAM se úplně nevrací ani s uvolněním:
 a CTranslate2 nechávají.
 
 **Disk.** Aplikace 7,1 GB, modely podle tabulky výše. Během práce aplikace zapisuje jen malé dočasné soubory
-(`%LOCALAPPDATA%\KupcakeStudio\tmp`) a log; zvuk videa drží v RAM (asi 4 MB na minutu). Velký může být export:
+(`%LOCALAPPDATA%\Cherrytop\tmp`) a log; zvuk videa drží v RAM (asi 4 MB na minutu). Velký může být export:
 ProRes z tříminutového videa 1080p má 4,6 GB.
 
 **Co aplikace nedělá** (ověřeno v kódu a v `installer/*.iss`):
@@ -229,7 +231,7 @@ Co zkusit:
 
 **Doporučeno – jeden soubor:** z webu autora **[tomkup.cz](https://tomkup.cz)** nebo z **Releases** tohoto
 repozitáře (jinde se oficiální verze nešíří) stáhni
-**`KupcakeStudio-Setup.exe`** (asi 2 MB) a spusť ho. Na stránce s volbami zaškrtneš AI modely, které se mají
+**`Cherrytop-Setup.exe`** (asi 2 MB) a spusť ho. Na stránce s volbami zaškrtneš AI modely, které se mají
 stáhnout hned (model pro přepis 2,9 GB, přesné časování asi 1,2 GB na jazyk, oddělení hlasu 80 MB). Instalátor
 pak ze stejného vydání stáhne části plného instalátoru (asi 3,1 GB), ověří jejich SHA-256, nainstaluje jimi
 aplikaci a stáhne zaškrtnuté modely, každý ověřený proti SHA-256. Celou dobu potřebuje internet, instaluje se
@@ -238,27 +240,27 @@ bez práv správce. Nezaškrtnuté modely stáhne až aplikace, po tvém souhlas
 **Plný instalátor – bez internetu během instalace:**
 
 1. Z **Releases** tohoto repozitáře stáhni **všechny** soubory instalátoru
-   do jedné složky: `KupcakeStudio-Setup-<verze>.exe` a k němu části `KupcakeStudio-Setup-<verze>-1.bin`,
+   do jedné složky: `Cherrytop-Setup-<verze>.exe` a k němu části `Cherrytop-Setup-<verze>-1.bin`,
    `-2.bin`… GitHub dovolí soubory nejvýš do 2 GB, proto je instalátor rozdělený; bez částí `.bin` se
    nespustí. Velikost: dohromady asi **3,1 GB**, po instalaci asi **6,9 GB** (obsahuje PyTorch s CUDA, FFmpeg
    a mpv), k tomu při prvním přepisu model řeči **1,5–3,1 GB** podle zvolené přesnosti.
-2. Volitelně ověř kontrolní součty – musí se shodovat se souborem `KupcakeStudio-Setup-<verze>.sha256`
-   u vydání: `Get-FileHash .\KupcakeStudio-Setup-* -Algorithm SHA256` (PowerShell ve složce se staženými soubory).
-3. Spusť `KupcakeStudio-Setup-<verze>.exe` – instaluje se **bez práv správce**, jen pro tebe
-   (`%LOCALAPPDATA%\Programs\KupcakeStudio`).
+2. Volitelně ověř kontrolní součty – musí se shodovat se souborem `Cherrytop-Setup-<verze>.sha256`
+   u vydání: `Get-FileHash .\Cherrytop-Setup-* -Algorithm SHA256` (PowerShell ve složce se staženými soubory).
+3. Spusť `Cherrytop-Setup-<verze>.exe` – instaluje se **bez práv správce**, jen pro tebe
+   (`%LOCALAPPDATA%\Programs\Cherrytop`).
 
 **Windows SmartScreen:** instalátor zatím není digitálně podepsaný, proto Windows při prvním spuštění může
 ukázat „Systém Windows ochránil váš počítač“. Klikni na **Další informace → Přesto spustit**. Udělej to jen
 u souboru staženého z Releases tohoto repozitáře se shodným SHA-256.
 
-**Odinstalace:** Nastavení → Aplikace → kupcake.studio. Odinstalátor se zeptá, jestli smazat i stažené modely
+**Odinstalace:** Nastavení → Aplikace → Cherrytop. Odinstalátor se zeptá, jestli smazat i stažené modely
 a nastavení; projekty `.kupcake` a exportovaná videa zůstanou vždy.
 
 ## Licence
 
 Copyright (C) 2026 Tomáš Kupec
 
-Zdrojový kód kupcake.studio je svobodný software pod licencí **GNU General Public License verze 3**
+Zdrojový kód Cherrytop je svobodný software pod licencí **GNU General Public License verze 3**
 (jen verze 3, `GPL-3.0-only`) – plné znění v souboru [LICENSE](LICENSE). Každý zdrojový soubor nese řádek
 s copyrightem a hlavičku `SPDX-License-Identifier: GPL-3.0-only`.
 
@@ -274,7 +276,7 @@ Dodatečné svolení (také v souboru [ADDITIONAL_PERMISSION.md](ADDITIONAL_PERM
   [licenses/PYTHON_PACKAGES.md](licenses/PYTHON_PACKAGES.md),
 - zejména běhové knihovny **NVIDIA** (CUDA, cuDNN) a **Intel** (oneMKL, OpenMP). Jsou proprietární,
   **nejsou pod GPL** a smí se používat a šířit jen za podmínek vlastních licencí,
-- **název kupcake.studio a logo** (viz poznámka nahoře na této stránce).
+- **název Cherrytop a logo** (viz poznámka nahoře na této stránce).
 
 **Zdrojové kódy přibalených programů:** přesné verze a odkazy na zdrojový kód FFmpeg, mpv, FFmpeg uvnitř
 PyAV, Qt, Qt-ADS a LAME jsou v
@@ -288,7 +290,7 @@ nekomerční použití. Ve výchozím stavu je vypnutý; zapnout jde v Nastaven�
 
 ProRes, TikTok, Instagram, YouTube, DaVinci Resolve, Premiere, CapCut, NVIDIA a další zmíněné názvy
 produktů jsou ochranné známky svých vlastníků. Jsou použité jen k popisu kompatibility; aplikace
-kupcake.studio s nimi není spojená, není jimi schválená ani podporovaná. Kodeky H.264, H.265 a AAC mohou v některých
+Cherrytop s nimi není spojená, není jimi schválená ani podporovaná. Kodeky H.264, H.265 a AAC mohou v některých
 zemích podléhat patentovým licencím.
 
 ## Co umí (verze 1.0.0-beta.6)
@@ -296,7 +298,7 @@ zemích podléhat patentovým licencím.
 - projekty `.kupcake` (Soubor → Uložit projekt, Ctrl+S / Ctrl+O, Nedávné projekty, dvojklik na soubor),
   upozornění na neuložené změny (i při zavření během exportu), automatické uložení každé 2 minuty a obnova po pádu (`projekt.py`),
 - přepis řeči na GPU s časy jednotlivých slov, jazyk řeči automaticky nebo ručně (100 jazyků);
-  během přepisu a exportu velká obrazovka s plnícím se cupcakem, skutečným průběhem, odhadem času
+  během přepisu a exportu velká obrazovka s plnící se značkou aplikace, skutečným průběhem, odhadem času
   a tlačítkem Zrušit (`prekryti.py`, průběh i na hlavním panelu Windows),
 - po přepisu uvolní paměť grafické karty (Nastavení → Uvolnit paměť grafické karty po přepisu) a předem řekne,
   co přepis a export vytíží; změřená čísla jsou v sekci [Zátěž počítače](#zátěž-počítače),
@@ -318,7 +320,7 @@ zemích podléhat patentovým licencím.
 - export přes panel s možnostmi (`export_panel.py`, příkazy FFmpeg v `export.py`): video s vypálenými
   titulky (H.264/H.265 přes NVENC nebo procesor, MOV ProRes), titulky jako SRT/VTT/ASS, průhledné titulky
   (ProRes 4444 s alfou), presety pro TikTok/Reels a YouTube, úsek videa, sjednocení hlasitosti,
-- vzhled v barvách značky s cupcakem v logu a animací při práci (viz níže).
+- vzhled v barvách značky s třešní na titulku v logu a animací při práci (viz níže).
 
 ## Vzhled
 
@@ -341,22 +343,25 @@ Plocha videa je nativní okno (kreslí do ní mpv); `prehravac.py` proto nastavu
 a ty by při přesunu sekce zůstávaly na starém místě. Grafické efekty (`QGraphicsEffect`) nepoužívej –
 záře se kreslí v `paint()`/`paintEvent`.
 
-Cupcake (ikona, logo, animace) kreslí **`kupcake.py`** – jedna kresba pro všechno, vybraná varianta
-je v `kupcake.VARIANTA`. `CupcakeAnimace` (třešnička poskakuje, kolem probliknou modré jiskřičky,
-smyčka 1,2 s) je u stavového textu během přepisu a exportu, v prázdném náhledu a v O aplikaci.
-Ikona: `python ikona/ikona.py nahledy` (návrhy v `icon_drafts/`), `python ikona/ikona.py export C`
-→ `kupcake.ico`.
+Značku aplikace – oranžovou třešeň na řádku titulků s jedním modře vybraným slovem – kreslí **`tresen.py`**:
+jedna kresba pro ikonu, logo i animaci; v 16 a 24 px je zjednodušená na třešeň nad jedním pruhem.
+`tresen.Animace` (třešeň poskakuje, kolem probliknou modré jiskřičky, smyčka 1,2 s) je u stavového textu
+během přepisu a exportu, v prázdném náhledu, na uvítací kartě a v O aplikaci.
+Ikona: `python ikona/ikona.py nahledy` (návrh v `icon_drafts/`), `python ikona/ikona.py export`
+→ `cherrytop.ico`.
+Cupcake v `kupcake.py` a `kupcake.ico` je značka studia kupcake.studio; aplikace ho už nezobrazuje,
+`tresen.py` si z něj bere jen barvy, jiskřičky a animaci.
 
 Seznam změn po verzích je v [CHANGELOG.md](CHANGELOG.md).
 
 ## Jak aplikace vzniká
 
-kupcake.studio navrhuji, rozhoduji o tom, jak funguje a vypadá, řídím její vývoj a testuji ji já. Kód vzniká
+Cherrytop navrhuji, rozhoduji o tom, jak funguje a vypadá, řídím její vývoj a testuji ji já. Kód vzniká
 s pomocí AI asistenta (Claude Code).
 
 ## Vývoj
 
-- **`run_dev.bat`** – spustí kupcake.studio přímo ze zdrojového kódu. Změny v `.py` souborech stačí uložit
+- **`run_dev.bat`** – spustí Cherrytop přímo ze zdrojového kódu. Změny v `.py` souborech stačí uložit
   a aplikaci spustit znovu, nic se nesestavuje. Okno konzole ukáže případné chyby.
   Video jde předat rovnou: `run_dev.bat video.mp4`.
 - Verze ze zdrojáků i nainstalovaná verze sdílejí stejné nastavení a model.
@@ -384,10 +389,10 @@ s pomocí AI asistenta (Claude Code).
 2. Spusť **`build.bat`** a na dotaz zadej novou verzi ve tvaru `X.Y.Z`
    (např. `1.0.1` – opravy, `1.1.0` – nové funkce). Enter ponechá současnou.
    Bez ptaní: `build.bat 1.0.1`.
-3. Počkej asi 10 minut. Výsledek ve složce `dist`: **`KupcakeStudio-Setup-X.Y.Z.exe`**, části
-   `KupcakeStudio-Setup-X.Y.Z-1.bin`, `-2.bin` (každá pod 2 GB), `KupcakeStudio-Setup-X.Y.Z.sha256`
-   s kontrolními součty všech souborů a malý instalátor **`KupcakeStudio-Setup.exe`**
-   (`installer\KupcakeStudio-Web.iss`, data z `nastroje\web_instalator.py`). Ten stahuje části z vydání
+3. Počkej asi 10 minut. Výsledek ve složce `dist`: **`Cherrytop-Setup-X.Y.Z.exe`**, části
+   `Cherrytop-Setup-X.Y.Z-1.bin`, `-2.bin` (každá pod 2 GB), `Cherrytop-Setup-X.Y.Z.sha256`
+   s kontrolními součty všech souborů a malý instalátor **`Cherrytop-Setup.exe`**
+   (`installer\Cherrytop-Web.iss`, data z `nastroje\web_instalator.py`). Ten stahuje části z vydání
    s tagem `vX.Y.Z` a ověřuje je kontrolními součty právě tohoto sestavení – funguje tedy jen se soubory
    ze stejného běhu `build.bat`. `build.bat` na konci vypíše všech pět.
 4. Instalátor spusť – nainstaluje se přes starou verzi (i přes Spellcast a tkStudio). Nastavení a model zůstanou.
@@ -395,12 +400,12 @@ s pomocí AI asistenta (Claude Code).
 6. Změny nahraj na GitHub: `git add -A`, `git commit -m "Verze X.Y.Z"`, `git push`.
 7. Na GitHubu: **Releases → Draft a new release**, tag **`vX.Y.Z`** (podle něj kontrola aktualizací pozná
    novou verzi), popis z `CHANGELOG.md` a do přílohy přetáhni **všechny** soubory z bodu 3 (všech pět,
-   i `KupcakeStudio-Setup.exe`). Beta verze
+   i `Cherrytop-Setup.exe`). Beta verze
    (`1.0.0-beta.2`) označ **Set as a pre-release** – nabídnou se jen uživatelům bety, stabilní verze
    je nedostanou.
 
 Číslo verze je jen v **`version.py`** – `build.bat` ho tam zapíše a odtud se propíše do aplikace
-(O aplikaci), do `KupcakeStudio.exe` (Vlastnosti → Podrobnosti) i do názvu instalátoru.
+(O aplikaci), do `Cherrytop.exe` (Vlastnosti → Podrobnosti) i do názvu instalátoru.
 
 ## Jazyky
 
@@ -441,19 +446,19 @@ Licence knihoven třetích stran: `THIRD_PARTY_LICENSES.md` a složka `licenses`
 
 | Co | Kde |
 |---|---|
-| Nainstalovaná aplikace | `%LOCALAPPDATA%\Programs\KupcakeStudio` (od 1.6 bez práv správce; do 1.5 `C:\Program Files\KupcakeStudio`) |
-| Nastavení (uložený styl) | `%APPDATA%\KupcakeStudio\styl.json` |
-| Jazyk rozhraní a řeči | `%APPDATA%\KupcakeStudio\aplikace.ini` |
-| Rozvržení okna / uložená rozvržení | `%APPDATA%\KupcakeStudio\rozlozeni.ini`, `rozvrzeni_vlastni.ini` |
-| Model řeči (~3 GB, stáhne se při prvním přepisu) | `%LOCALAPPDATA%\KupcakeStudio\models` |
+| Nainstalovaná aplikace | `%LOCALAPPDATA%\Programs\Cherrytop` (od 1.6 bez práv správce; do 1.5 `C:\Program Files\Cherrytop`) |
+| Nastavení (uložený styl) | `%APPDATA%\Cherrytop\styl.json` |
+| Jazyk rozhraní a řeči | `%APPDATA%\Cherrytop\aplikace.ini` |
+| Rozvržení okna / uložená rozvržení | `%APPDATA%\Cherrytop\rozlozeni.ini`, `rozvrzeni_vlastni.ini` |
+| Model řeči (~3 GB, stáhne se při prvním přepisu) | `%LOCALAPPDATA%\Cherrytop\models` |
 | Modely přesného časování (~1,2 GB na jazyk) a Demucs | `…\models\zarovnani`, `…\models\demucs` |
-| Dočasné soubory | `%LOCALAPPDATA%\KupcakeStudio\tmp` |
+| Dočasné soubory | `%LOCALAPPDATA%\Cherrytop\tmp` |
 
 Při prvním spuštění se nastavení, rozvržení, styl a stažený model automaticky přesunou ze složek
 `tkStudio` a `Spellcast` (`cesty.migruj_stara_data`; když existují obě, má přednost novější tkStudio);
 značka `.migrace` v nastavení zajistí, že se to stane jen jednou.
 
-Instalátor má pevné `AppId` (v `installer\KupcakeStudio.iss`) – **nikdy ho neměň**, jinak by se nová
+Instalátor má pevné `AppId` (v `installer\Cherrytop.iss`) – **nikdy ho neměň**, jinak by se nová
 verze nainstalovala vedle staré místo přes ni. Díky němu nová verze nahradí i nainstalovaný Spellcast nebo tkStudio
 (starou složku, zástupce a položku v kontextové nabídce odstraní).
 

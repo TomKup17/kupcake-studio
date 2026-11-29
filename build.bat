@@ -1,10 +1,10 @@
 @echo off
 chcp 65001 >nul
-rem kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+rem Cherrytop – Copyright (C) 2026 Tomáš Kupec
 rem SPDX-License-Identifier: GPL-3.0-only
 setlocal
 cd /d "%~dp0"
-rem Sestaví KupcakeStudio.exe (PyInstaller) a instalátor KupcakeStudio-Setup-<verze>.exe (Inno Setup).
+rem Sestaví Cherrytop.exe (PyInstaller) a instalátor Cherrytop-Setup-<verze>.exe (Inno Setup).
 rem Verze je v version.py; build.bat se na novou zeptá a zapíše ji tam.
 rem Použití:  build.bat                 – zeptá se na verzi
 rem           build.bat 1.2.0           – verzi nastaví bez ptaní
@@ -35,7 +35,7 @@ rem číselná část (1.0.0 z 1.0.0-beta.1) – údaje o verzi v .exe a instal�
 for /f "delims=" %%v in ('%PY% version.py --cislo') do set "VERZE_CISLO=%%v"
 
 echo ============================================
-echo   kupcake.studio %VERZE% – sestavení
+echo   Cherrytop %VERZE% – sestavení
 echo ============================================
 
 echo.
@@ -56,33 +56,33 @@ rem chybějící PyInstaller se doinstaluje v připnuté verzi z requirements.tx
 "%PY%" -m PyInstaller --version >nul 2>&1 || "%PY%" -m pip install --disable-pip-version-check pyinstaller==6.22.3 || goto :chyba
 
 echo.
-echo [2/3] PyInstaller – dist\KupcakeStudio\KupcakeStudio.exe (může trvat několik minut)
-"%PY%" -m PyInstaller KupcakeStudio.spec --noconfirm --clean --log-level WARN || goto :chyba
+echo [2/3] PyInstaller – dist\Cherrytop\Cherrytop.exe (může trvat několik minut)
+"%PY%" -m PyInstaller Cherrytop.spec --noconfirm --clean --log-level WARN || goto :chyba
 
 echo.
 echo [3/3] Instalátor
 if not defined ISCC (
-    echo Přeskočeno – chybí Inno Setup. Aplikace je ve složce dist\KupcakeStudio.
+    echo Přeskočeno – chybí Inno Setup. Aplikace je ve složce dist\Cherrytop.
     goto :konec
 )
 rem podmínky použití pro stránku instalátoru: prostý text z TERMS.cs.md
 "%PY%" nastroje\podminky_txt.py || goto :chyba
 rem staré části téže verze pryč – jinak by zbyla třeba -3.bin z dřívějšího většího sestavení
-del /q "dist\KupcakeStudio-Setup-%VERZE%-*.bin" 2>nul
-"%ISCC%" /Qp /DAppVersion=%VERZE% /DAppVersionNum=%VERZE_CISLO% "installer\KupcakeStudio.iss" || goto :chyba
+del /q "dist\Cherrytop-Setup-%VERZE%-*.bin" 2>nul
+"%ISCC%" /Qp /DAppVersion=%VERZE% /DAppVersionNum=%VERZE_CISLO% "installer\Cherrytop.iss" || goto :chyba
 rem kontrolní součty SHA-256 instalátoru i všech jeho částí .bin v jednom souboru (ke zveřejnění u vydání)
-powershell -NoProfile -Command "Get-ChildItem 'dist\KupcakeStudio-Setup-%VERZE%.exe','dist\KupcakeStudio-Setup-%VERZE%-*.bin' | Sort-Object Name | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower() + '  ' + $_.Name } | Out-File -Encoding ascii 'dist\KupcakeStudio-Setup-%VERZE%.sha256'" || goto :chyba
-rem malý stahovací instalátor KupcakeStudio-Setup.exe: stáhne části výše z GitHub Releases (tag v%VERZE%)
+powershell -NoProfile -Command "Get-ChildItem 'dist\Cherrytop-Setup-%VERZE%.exe','dist\Cherrytop-Setup-%VERZE%-*.bin' | Sort-Object Name | ForEach-Object { (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower() + '  ' + $_.Name } | Out-File -Encoding ascii 'dist\Cherrytop-Setup-%VERZE%.sha256'" || goto :chyba
+rem malý stahovací instalátor Cherrytop-Setup.exe: stáhne části výše z GitHub Releases (tag v%VERZE%)
 rem a volitelně AI modely – seznam částí a modelů s SHA-256 připraví nastroje\web_instalator.py
 echo.
-echo Stahovací instalátor – dist\KupcakeStudio-Setup.exe
+echo Stahovací instalátor – dist\Cherrytop-Setup.exe
 "%PY%" nastroje\web_instalator.py %VERZE% || goto :chyba
-"%ISCC%" /Qp /DAppVersion=%VERZE% /DAppVersionNum=%VERZE_CISLO% "installer\KupcakeStudio-Web.iss" || goto :chyba
+"%ISCC%" /Qp /DAppVersion=%VERZE% /DAppVersionNum=%VERZE_CISLO% "installer\Cherrytop-Web.iss" || goto :chyba
 echo.
 echo Hotovo – na GitHub Releases nahraj všechny tyto soubory:
-dir /b "dist\KupcakeStudio-Setup.exe" "dist\KupcakeStudio-Setup-%VERZE%.exe" "dist\KupcakeStudio-Setup-%VERZE%-*.bin" "dist\KupcakeStudio-Setup-%VERZE%.sha256"
+dir /b "dist\Cherrytop-Setup.exe" "dist\Cherrytop-Setup-%VERZE%.exe" "dist\Cherrytop-Setup-%VERZE%-*.bin" "dist\Cherrytop-Setup-%VERZE%.sha256"
 echo.
-type "dist\KupcakeStudio-Setup-%VERZE%.sha256"
+type "dist\Cherrytop-Setup-%VERZE%.sha256"
 goto :konec
 
 :chyba

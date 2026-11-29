@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Pevné revize a SHA-256 modelů, které aplikace stahuje. VYGENEROVÁNO nastroje/vytvor_manifest.py –
 neupravovat ručně. Každý stažený soubor se proti tomuto seznamu ověří (stahovani.py)."""

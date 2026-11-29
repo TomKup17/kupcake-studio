@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Samokontrola sestavené aplikace: KupcakeStudio.exe --selftest <video> <protokol.txt>
+"""Samokontrola sestavené aplikace: Cherrytop.exe --selftest <video> <protokol.txt>
 
 Ověří, že build obsahuje vše potřebné (rozhraní, dokování, jazyky, fonty, ikony, licence, přepis na GPU,
 časovou osu, přehrávač a export) a výsledek zapíše do protokolu. Nastavení uživatele nepoužívá ani
@@ -120,13 +120,13 @@ class Selftest:
             return QTimer.singleShot(0, self.dalsi)
         zacatek = time.monotonic()
         self.w.otevri(self.video, "cs")
-        # překrytí s cupcakem: viditelné, průběh dojde do konce a nikdy necouvá, fáze se hlásí
+        # překrytí s třešní: viditelné, průběh dojde do konce a nikdy necouvá, fáze se hlásí
         prekryti, prubeh, faze = self.w.prekryti.isVisible(), [], []
         self.w.uloha.progress.connect(prubeh.append)
         self.w.uloha.faze.connect(faze.append)
 
         def hotovo():
-            self.kontrola("překrytí s cupcakem a průběhem", lambda: (
+            self.kontrola("překrytí s třešní a průběhem", lambda: (
                 prekryti and bool(prubeh) and max(prubeh) >= 0.99
                 and all(b >= a - 1e-6 for a, b in zip(prubeh, prubeh[1:])) and "prepis" in faze,
                 f"hlášení průběhu {len(prubeh)}, fáze: {', '.join(dict.fromkeys(faze))}"))

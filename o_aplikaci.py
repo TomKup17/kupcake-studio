@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Okno „O aplikaci“: ztlumí aplikaci (jako ostatní překryvná okna) a uprostřed ukáže kartu – animovaný cupcake,
+"""Okno „O aplikaci“: ztlumí aplikaci (jako ostatní překryvná okna) a uprostřed ukáže kartu – animovanou třešeň,
 logo, verze a datum sestavení, popis, autor, odkazy (Instagram, TikTok, web, GitHub – adresy v links.py),
 Co je nového (CHANGELOG.md), Licence (GPL-3.0 + ADDITIONAL_PERMISSION.md + THIRD_PARTY_LICENSES.md),
 Podmínky použití (TERMS.cs.md / TERMS.md) a kopírování informací o systému.
@@ -13,7 +13,7 @@ from PySide6.QtGui import QColor, QDesktopServices, QGuiApplication, QPainter
 from PySide6.QtWidgets import (QDialog, QFrame, QHBoxLayout, QLabel, QPushButton, QStackedWidget, QTextBrowser,
                                QToolButton, QVBoxLayout, QWidget)
 
-import kupcake
+import tresen
 import links
 import theme
 from cesty import APP_DIR
@@ -158,8 +158,8 @@ class OAplikaci(QDialog):
         lay = QVBoxLayout(s)
         lay.setContentsMargins(28, 18, 28, 20)
         lay.setSpacing(6)
-        self.cupcake = kupcake.CupcakeAnimace(104)  # třešnička jemně poskakuje
-        lay.addWidget(self.cupcake, 0, Qt.AlignHCenter)
+        self.znacka = tresen.Animace(104)  # třešeň jemně poskakuje
+        lay.addWidget(self.znacka, 0, Qt.AlignHCenter)
         logo = QLabel(theme.logo_html(22, tecka_barva=None))
         logo.setTextFormat(Qt.RichText)
         lay.addWidget(logo, 0, Qt.AlignHCenter)

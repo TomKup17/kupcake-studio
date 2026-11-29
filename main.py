@@ -1,6 +1,6 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""kupcake.studio – automatické titulky (přepis, editor, přehrávač s živými titulky, styly, export)."""
+"""Cherrytop – automatické titulky (přepis, editor, přehrávač s živými titulky, styly, export)."""
 import json
 import logging
 import sys
@@ -21,7 +21,7 @@ from PySide6.QtWidgets import (
 import cesty
 import i18n
 import kolecko
-import kupcake
+import tresen
 import theme
 from i18n import prekladej, t
 from cesty import APP_ID, FONTY_DIR, IKONA, MUTEX, NASTAVENI_DIR, NAZEV, STYL_SOUBOR, VERZE
@@ -169,7 +169,7 @@ class SouhlasSeStazenim(QObject):
 
 class DropZona(QWidget):
     """Prázdný náhled před nahráním videa: tmavý přechod s nádechem modré/fialové a pár nenápadných
-    hvězdiček (jako pozadí webu iamtom.kup), uprostřed animovaný cupcake, výzva a „CREATIVE AI · VIDEO · SUBTITLES“."""
+    hvězdiček (jako pozadí webu iamtom.kup), uprostřed animovaná třešeň, výzva a „CREATIVE AI · VIDEO · SUBTITLES“."""
     HESLO = (("CREATIVE ", None), ("AI", "akce"), (" · VIDEO · SUBTITLES", None))
 
     def __init__(self):
@@ -183,13 +183,13 @@ class DropZona(QWidget):
         self.hvezdy = [(nahoda.random(), nahoda.random(), nahoda.uniform(0.5, 1.3), nahoda.randint(35, 120))
                        for _ in range(70)]
         prekladej(self.update)
-        # animovaný cupcake nad výzvou (vlastní malý widget – překresluje se jen jeho plocha)
-        self.cupcake = kupcake.CupcakeAnimace(96, self)
-        self.cupcake.setAttribute(Qt.WA_TransparentForMouseEvents)  # klik projde na plochu
+        # animovaná třešeň nad výzvou (vlastní malý widget – překresluje se jen jeho plocha)
+        self.znacka = tresen.Animace(96, self)
+        self.znacka.setAttribute(Qt.WA_TransparentForMouseEvents)  # klik projde na plochu
 
     def resizeEvent(self, e):
-        s = self.cupcake.width()
-        self.cupcake.move(int(self.width() / 2 - s / 2), int(self.height() / 2 - 70 - s))
+        s = self.znacka.width()
+        self.znacka.move(int(self.width() / 2 - s / 2), int(self.height() / 2 - 70 - s))
         super().resizeEvent(e)
 
     def nastav_aktivni(self, ano):
@@ -647,7 +647,7 @@ class Okno(QMainWindow):
 
         radek_stavu = QHBoxLayout()
         radek_stavu.setSpacing(6)
-        self.nacitani = kupcake.CupcakeAnimace(26)  # animovaný cupcake = právě probíhá přepis / export
+        self.nacitani = tresen.Animace(26)  # animovaná třešeň = právě probíhá přepis / export
         self.nacitani.hide()
         radek_stavu.addWidget(self.nacitani)
         self.stav = QLabel()
@@ -789,7 +789,7 @@ class Okno(QMainWindow):
             "snap", "smycka", "sledovat", "znacka", "|", "oddalit", "priblizit", "na_sirku", "na_vyber", "vyssi")])
         self._obnov_undo_tlacitka()
         from prekryti import Prekryti
-        self.prekryti = Prekryti(self)  # velká obrazovka zpracování s plnícím se cupcakem
+        self.prekryti = Prekryti(self)  # velká obrazovka zpracování s plnící se třešní
         self.prekryti.zrusit.connect(self.zrus_ulohu)
         from notifikace import Notifikace
         self.notifikace = Notifikace(self)  # „Export dokončen“ v rohu okna
@@ -908,7 +908,7 @@ class Okno(QMainWindow):
 
     def _vytvor_menu(self):
         mb = self.menuBar()
-        # „• kupcake.studio“ + malý cupcake v záhlaví, stejný princip jako logo webu; odkaz drží okno –
+        # „• Cherrytop“ + malá třešeň na titulku v záhlaví, stejný princip jako logo webu; odkaz drží okno –
         # setCornerWidget v PySide vlastnictví nepřebírá a lokální proměnná by logo hned smazala
         self.logo = QWidget()
         self.logo.setObjectName("logo")
@@ -919,8 +919,8 @@ class Okno(QMainWindow):
         self.tecka_loga = theme.PulzujiciTecka()
         text = QLabel(theme.logo_html(11, tecka_barva=None))
         text.setTextFormat(Qt.RichText)
-        cupcake = QLabel()
-        cupcake.setPixmap(kupcake.pixmapa(18))
+        znacka = QLabel()
+        znacka.setPixmap(tresen.pixmapa(18))
         lay.addWidget(self.tecka_loga)
         lay.addWidget(text)
         if "-" in VERZE:  # předběžná verze (1.0.0-beta.1) – nenápadný štítek BETA vedle loga
@@ -933,7 +933,7 @@ class Okno(QMainWindow):
         self.logo.installEventFilter(self)
         prekladej(lambda: self.logo.setToolTip(t("akce.o_aplikaci", nazev=NAZEV)))
         lay.addSpacing(3)
-        lay.addWidget(cupcake)
+        lay.addWidget(znacka)
         mb.setCornerWidget(self.logo, Qt.TopLeftCorner)
         for nazev, polozky in self.AKCE.items():
             m = mb.addMenu("")
@@ -2544,8 +2544,8 @@ class Okno(QMainWindow):
 
     # ---------- společné ----------
     def spust(self, fn, hotovo, nazev, prekryti=False, hotovo_po_animaci=False, zruseno=None, nakonec=None):
-        """Spustí fn ve vlákně. prekryti=True = velká obrazovka zpracování s cupcakem (přepis, export),
-        jinak jen malý cupcake a tenká linka průběhu u stavového řádku. hotovo_po_animaci = hotovo() až po
+        """Spustí fn ve vlákně. prekryti=True = velká obrazovka zpracování s třešní (přepis, export),
+        jinak jen malá třešeň a tenká linka průběhu u stavového řádku. hotovo_po_animaci = hotovo() až po
         rozplynutí překrytí (export ukazuje zprávu); jinak hned, ať se pod překrytím připraví editor.
         nakonec = úklid ve vlákně po skončení práce (i po chybě a zrušení), viz uvolni_po_praci."""
         self.uloha = Uloha(fn, nakonec)
@@ -2560,7 +2560,7 @@ class Okno(QMainWindow):
         self.tecka_loga.pulzuj(True)
         self.bar.setValue(0)
         if prekryti:
-            self.bar.hide()  # záložní ukazatel – během překrytí ho nahrazuje cupcake
+            self.bar.hide()  # záložní ukazatel – během překrytí ho nahrazuje plnící se třešeň
             self.uloha.progress.connect(self.prekryti.nastav_prubeh)
             self.uloha.faze.connect(lambda k: self.prekryti.nastav_fazi(t(f"faze.{k}")))
 
@@ -2774,7 +2774,7 @@ def main():
         _mutex = ctypes.windll.kernel32.CreateMutexW(None, False, MUTEX)  # noqa: F841
     cesty.priprav()
     import logy
-    logy.nastav()  # log do %LOCALAPPDATA%\KupcakeStudio\logs + zachytávání nečekaných chyb
+    logy.nastav()  # log do %LOCALAPPDATA%\Cherrytop\logs + zachytávání nečekaných chyb
     app = QApplication(sys.argv)
     app.setApplicationName(NAZEV)
     app.setApplicationVersion(VERZE)

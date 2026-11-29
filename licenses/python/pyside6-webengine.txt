@@ -1,7 +1,7 @@
 PySide6_WebEngine 6.12.0.140
 Licence: LGPL-3.0-only (balíček nabízí LGPL-3.0-only OR GPL-2.0-only OR GPL-3.0-only)
 Web: https://pyside.org
-Poznámka: Balíček nese jen odkaz na komerční licenci Qt. kupcake.studio používá Qt for Python pod LGPL v3; níže je standardní znění GNU LGPL v3, které navazuje na GNU GPL v3 (soubor LICENSE v kořeni projektu). Zdrojové kódy: THIRD_PARTY_LICENSES.md, oddíl Zdrojové kódy přibalených programů.
+Poznámka: Balíček nese jen odkaz na komerční licenci Qt. Cherrytop používá Qt for Python pod LGPL v3; níže je standardní znění GNU LGPL v3, které navazuje na GNU GPL v3 (soubor LICENSE v kořeni projektu). Zdrojové kódy: THIRD_PARTY_LICENSES.md, oddíl Zdrojové kódy přibalených programů.
 
 ==============================================================================
 znění licence

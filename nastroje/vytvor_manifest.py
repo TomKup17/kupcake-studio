@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Vytvoří manifest_modelu.py: pevná revize (commit) a SHA-256 každého souboru modelů, které aplikace stahuje.
 
@@ -21,8 +21,8 @@ from zarovnani import MMS, MODELY, SOUBORY as SOUBORY_ZAROVNANI  # noqa: E402
 
 from model import MODELY as WHISPER  # noqa: E402  – přesnosti přepisu: {klíč: (repo, soubory)}
 DEMUCS_URL = "https://dl.fbaipublicfiles.com/demucs/hybrid_transformer/955717e8-8726e21a.th"
-MODELY_APLIKACE = Path(os.environ["LOCALAPPDATA"]) / "KupcakeStudio" / "models"
-UA = {"User-Agent": "kupcake.studio-manifest"}
+MODELY_APLIKACE = Path(os.environ["LOCALAPPDATA"]) / "Cherrytop" / "models"
+UA = {"User-Agent": "Cherrytop-manifest"}
 
 
 def stahni(url):
@@ -75,7 +75,7 @@ except ImportError:
     demucs = {"url": DEMUCS_URL, "velikost": len(data), "sha256": sha}
 print("Demucs htdemucs:", demucs["velikost"], demucs["sha256"], flush=True)
 
-radky = ['# kupcake.studio – Copyright (C) 2026 Tomáš Kupec', '# SPDX-License-Identifier: GPL-3.0-only',
+radky = ['# Cherrytop – Copyright (C) 2026 Tomáš Kupec', '# SPDX-License-Identifier: GPL-3.0-only',
          '"""Pevné revize a SHA-256 modelů, které aplikace stahuje. VYGENEROVÁNO nastroje/vytvor_manifest.py –',
          'neupravovat ručně. Každý stažený soubor se proti tomuto seznamu ověří (stahovani.py)."""', "",
          "# repo → {revize: commit, soubory: {jméno: (velikost v B, SHA-256)}}", "HUGGINGFACE = {"]

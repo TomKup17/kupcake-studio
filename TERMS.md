@@ -1,14 +1,14 @@
-# kupcake.studio – Terms of Use
+# Cherrytop – Terms of Use
 
 **English** | [Čeština](TERMS.cs.md)
 
 Last updated: 28 November 2026
 
-These terms apply to the kupcake.studio app. By installing or using the app you agree to them.
+These terms apply to the Cherrytop app. By installing or using the app you agree to them.
 
 ## 1. Who provides the app
 
-kupcake.studio is provided by **Tomáš Kupec (iamtom.kup)**.
+Cherrytop is provided by **Tomáš Kupec (kupcake.studio)**.
 Contact: <https://tomkup.cz> or [GitHub Issues](https://github.com/TomKup17/kupcake-studio/issues).
 
 ## 2. Price and licence
@@ -19,7 +19,7 @@ study, modify and share it under that licence.
 
 The app also contains third-party programs and libraries (for example FFmpeg, mpv, Qt, PyTorch and the NVIDIA
 and Intel runtime libraries). Each of them has its own licence, listed in `THIRD_PARTY_LICENSES.md`; the
-NVIDIA, Intel and Microsoft libraries are proprietary and are not covered by the GPL. The name kupcake.studio
+NVIDIA, Intel and Microsoft libraries are proprietary and are not covered by the GPL. The name Cherrytop
 and its logo are not part of the code licence.
 
 The NVIDIA libraries (CUDA, cuDNN) are provided by NVIDIA under its own licence agreements; their full texts
@@ -86,7 +86,7 @@ Privacy.
 ## 8. Third-party trademarks
 
 ProRes (Apple), TikTok, Instagram, YouTube, DaVinci Resolve, Premiere (Adobe), CapCut, NVIDIA, CUDA and other
-names are trademarks of their respective owners. They are used only to describe compatibility. kupcake.studio
+names are trademarks of their respective owners. They are used only to describe compatibility. Cherrytop
 is **not affiliated with, endorsed by or sponsored by** any of these companies.
 
 ## 9. Governing law

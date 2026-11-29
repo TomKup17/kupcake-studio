@@ -1,17 +1,17 @@
 # Licence knihoven třetích stran
 
-kupcake.studio používá níže uvedené programy, knihovny, modely a písma. Plná znění licencí jsou ve složce
-`licenses/` (v nainstalované aplikaci `%LOCALAPPDATA%\Programs\KupcakeStudio\_internal\licenses`).
+Cherrytop používá níže uvedené programy, knihovny, modely a písma. Plná znění licencí jsou ve složce
+`licenses/` (v nainstalované aplikaci `%LOCALAPPDATA%\Programs\Cherrytop\_internal\licenses`).
 Údaje o verzích odpovídají obsahu instalátoru 1.0.0-beta (ověřeno proti složce `_internal` a `.venv`).
 
 *This file is in Czech. Component names, versions, licence identifiers and links are language-neutral;
 the source-code offer is repeated in English in the section "Zdrojové kódy přibalených programů".*
 
-**Vlastní kód kupcake.studio** je pod licencí GNU GPL verze 3 (`GPL-3.0-only`), Copyright (C) 2026 Tomáš Kupec –
+**Vlastní kód Cherrytop** je pod licencí GNU GPL verze 3 (`GPL-3.0-only`), Copyright (C) 2026 Tomáš Kupec –
 soubory [LICENSE](LICENSE) a [ADDITIONAL_PERMISSION.md](ADDITIONAL_PERMISSION.md). **Součásti uvedené
 v tomto souboru pod tuto licenci nespadají** – každá se šíří pod vlastní licencí svého autora. Platí to
 zejména pro proprietární knihovny NVIDIA (CUDA, cuDNN) a Intel (oneMKL, OpenMP) a běhové knihovny Microsoft
-(oddíl 4): ty **nejsou pod GPL** a řídí se podmínkami svých výrobců. Název kupcake.studio a logo také nejsou
+(oddíl 4): ty **nejsou pod GPL** a řídí se podmínkami svých výrobců. Název Cherrytop a logo také nejsou
 součástí licence kódu.
 
 Obsah: [1. Programy a knihovny pod GPL a LGPL](#1-programy-a-knihovny-pod-gpl-a-lgpl) ·
@@ -68,7 +68,7 @@ samostatným programem FFmpeg (oddíl výše).
 ## 2. Zdrojové kódy přibalených programů
 
 Ke každému programu a knihovně pod GPL nebo LGPL, které jsou v instalátoru v binární podobě, je tady přesná
-verze a odkaz na odpovídající zdrojový kód. Zdrojový kód samotné aplikace kupcake.studio je v repozitáři
+verze a odkaz na odpovídající zdrojový kód. Zdrojový kód samotné aplikace Cherrytop je v repozitáři
 https://github.com/TomKup17/kupcake-studio (stejné místo jako instalátor).
 
 | Program | Binární sestavení v instalátoru | Zdrojový kód |
@@ -119,7 +119,7 @@ se nepřibaluje.
 ## 4. Proprietární knihovny (nejsou pod GPL)
 
 Tyto knihovny jsou v aplikaci jen v binární podobě, bez zdrojového kódu, a **nejsou pod GPL ani pod jinou
-svobodnou licencí**. Smí se šířit a používat jen za podmínek svých výrobců. Vlastní kód kupcake.studio k jejich
+svobodnou licencí**. Smí se šířit a používat jen za podmínek svých výrobců. Vlastní kód Cherrytop k jejich
 spojení s programem uděluje dodatečné svolení podle čl. 7 GPLv3 – viz
 [ADDITIONAL_PERMISSION.md](ADDITIONAL_PERMISSION.md).
 
@@ -156,7 +156,7 @@ sestavení – spustit po každé změně závislostí a po sestavení.
 ## 6. Modely (nepřibalují se – stahují se po souhlasu)
 
 Modely nejsou součástí instalátoru. Aplikace je stáhne až po potvrzení uživatele přímo ze serverů Hugging Face
-a Meta do `%LOCALAPPDATA%\KupcakeStudio\models` (přesné revize a kontrolní součty: `manifest_modelu.py`).
+a Meta do `%LOCALAPPDATA%\Cherrytop\models` (přesné revize a kontrolní součty: `manifest_modelu.py`).
 
 | Model | K čemu | Licence | Zdroj |
 |---|---|---|---|
@@ -194,5 +194,5 @@ Ostatní ikony rozhraní (`ikony/*.svg`) jsou vlastní.
 
 | Nástroj | Verze | Licence | Poznámka |
 |---|---|---|---|
-| PyInstaller (zavaděč v `KupcakeStudio.exe`) | 6.22.3 | GPL-2.0-or-later s výjimkou, která dovoluje šířit zabalené aplikace pod libovolnou licencí | `licenses/python/pyinstaller.txt` |
+| PyInstaller (zavaděč v `Cherrytop.exe`) | 6.22.3 | GPL-2.0-or-later s výjimkou, která dovoluje šířit zabalené aplikace pod libovolnou licencí | `licenses/python/pyinstaller.txt` |
 | Inno Setup (instalátor) | 6 | licence Inno Setup (volná, s uvedením autora) | https://jrsoftware.org/files/is/license.txt – Copyright (C) 1997-2026 Jordan Russell, portions Copyright (C) 2000-2026 Martijn Laan |

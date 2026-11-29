@@ -1,7 +1,7 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Podklady pro malý stahovací instalátor (installer\\KupcakeStudio-Web.iss) – spouští ho build.bat po sestavení
-plného instalátoru. Vytvoří dva soubory, které KupcakeStudio-Web.iss vkládá (#include):
+"""Podklady pro malý stahovací instalátor (installer\\Cherrytop-Web.iss) – spouští ho build.bat po sestavení
+plného instalátoru. Vytvoří dva soubory, které Cherrytop-Web.iss vkládá (#include):
 
   build\\web_casti.iss    – části plného instalátoru (.exe, -1.bin, -2.bin…) s velikostí a SHA-256 z dist\\*.sha256
                            a velikost nainstalované aplikace (kvůli kontrole místa na disku),
@@ -10,7 +10,7 @@ plného instalátoru. Vytvoří dva soubory, které KupcakeStudio-Web.iss vklád
                            ty soubory, které by aplikace stáhla sama; uloží se tam, kde je aplikace hledá.
 
 Použití:  python nastroje\\web_instalator.py <verze> [<název> <složka s instalátorem>]
-          (název a složka jen pro test, výchozí KupcakeStudio a dist)
+          (název a složka jen pro test, výchozí Cherrytop a dist)
 Nic nestahuje. Seznamy modelů čte z model.py a zarovnani.py jako text (bez importu – žádné vedlejší účinky).
 """
 import ast
@@ -21,7 +21,7 @@ KOREN = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(KOREN))
 from manifest_modelu import DEMUCS, HUGGINGFACE  # noqa: E402  (čistá data)
 
-TECH = "KupcakeStudio"
+TECH = "Cherrytop"
 DIST = KOREN / "dist"
 VYSTUP = KOREN / "build"
 

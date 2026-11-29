@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Přesné časování slov po přepisu.
 
@@ -9,7 +9,7 @@
 2. Dorovnání začátku slova k nástupu zvuku – až o 60 ms dřív (onset podle náběhu energie).
 3. Dočištění: slova se nepřekrývají, každé je vidět aspoň MIN_ZOBRAZENI, mezi slovy je MIN_MEZERA.
 
-Modely se stahují při prvním použití do %LOCALAPPDATA%\\KupcakeStudio\\models\\zarovnani.
+Modely se stahují při prvním použití do %LOCALAPPDATA%\\Cherrytop\\models\\zarovnani.
 Licence modelů: THIRD_PARTY_LICENSES.md (MMS je CC BY-NC 4.0 – jen nekomerčně, proto je ve výchozím stavu vypnutý).
 """
 import logging

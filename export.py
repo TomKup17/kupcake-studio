@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Export přes FFmpeg: video s vypálenými titulky (H.264 / H.265 / MOV ProRes), průhledné titulky
 (MOV ProRes 4444 s alfa kanálem) a titulky jako soubor (SRT / VTT / ASS – zapisuje je main.py).

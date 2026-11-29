@@ -1,11 +1,13 @@
-# kupcake.studio
+# Cherrytop
 
 **English** | [Čeština](README.cs.md)
 
-An app by iamtom.kup. The display name is always written `kupcake.studio`; the technical name
-(files, folders) is `KupcakeStudio`. Earlier working names: Spellcast, tkStudio.
+An app by kupcake.studio, the creative studio of Tomáš Kupec (iamtom.kup). The name is always written
+`Cherrytop`, in the app and in files and folders alike. Earlier working names: Spellcast, tkStudio,
+kupcake.studio (up to 1.0.0-beta.6; that name now belongs to the studio, and the repository keeps its
+address `kupcake-studio`).
 
-> **Name and logo:** the name **kupcake.studio**, the cupcake logo and icon and the iamtom.kup brand
+> **Name and logo:** the name **Cherrytop**, its logo and icon (a cherry on a caption), the cupcake logo and icon of kupcake.studio and the kupcake.studio and iamtom.kup brands
 > **are not covered by the code licence** – they must not be used for modified versions or other projects
 > without the author's consent. **The official version is only available from the author's website
 > [tomkup.cz](https://tomkup.cz) and from this repository** (Releases); installers from other sources may have been modified. Report security issues as described in
@@ -28,11 +30,11 @@ ticking **"I understand"** (it shows again only for a new major version, e.g. th
 - **How to report a bug:** Help → Report a bug / Feedback (or the link in the welcome window). When the app
   shows an error window, click **"Copy report"** and paste it into your message – it contains the version,
   the system and the error trace, not your videos. A description of the steps that led to the error helps
-  too, as does the log from `%LOCALAPPDATA%\KupcakeStudio\logs`.
+  too, as does the log from `%LOCALAPPDATA%\Cherrytop\logs`.
 
 ## No warranty
 
-kupcake.studio is free and **provided as is, without any warranty** – express or implied, including the
+Cherrytop is free and **provided as is, without any warranty** – express or implied, including the
 warranty of merchantability or fitness for a particular purpose. The author is not liable for damage caused
 by using it, to the extent permitted by law. See sections 15 and 16 of the
 [GNU GPL v3](https://www.gnu.org/licenses/gpl-3.0.html) licence (full text in [LICENSE](LICENSE)).
@@ -49,9 +51,9 @@ that the app never talks to the internet, though – it connects in exactly thes
 
 | When | Where | What is sent | How to turn it off |
 |---|---|---|---|
-| **Checking for a new version** – 5 s after start, at most once every 24 h | `api.github.com` (GitHub, Microsoft) | a normal HTTPS request for the list of releases; header `User-Agent: kupcake.studio/<version>`. Like any server, GitHub sees your IP address. Nothing else. | Settings → **Check for new versions** |
+| **Checking for a new version** – 5 s after start, at most once every 24 h | `api.github.com` (GitHub, Microsoft) | a normal HTTPS request for the list of releases; header `User-Agent: Cherrytop/<version>`. Like any server, GitHub sees your IP address. Nothing else. | Settings → **Check for new versions** |
 | **Downloading a model** – only after your consent in a dialog (name, size, source), the first time a given transcription accuracy, timing language or voice separation is used | `huggingface.co` (+ its CDN `*.hf.co`, `*.huggingface.co`); Demucs from `dl.fbaipublicfiles.com` (Meta) | an HTTPS request for the specific model files + `User-Agent` as above. The server sees your IP address and **which model** you download (so e.g. that you are timing a Czech video). No video, audio or text. | don't give consent (transcription then won't run, or runs without that step) |
-| **Installing with the small installer** `KupcakeStudio-Setup.exe` (not the app itself) – only while it runs | `github.com` (the installer parts of the same release); the AI models you tick on its options page from `huggingface.co` / `dl.fbaipublicfiles.com` | HTTPS requests for those files; the servers see your IP address and which files you download. Each file is checked against its SHA-256. | use the full installer (`.exe` + `.bin` parts), or untick the models – the app then asks before downloading them |
+| **Installing with the small installer** `Cherrytop-Setup.exe` (not the app itself) – only while it runs | `github.com` (the installer parts of the same release); the AI models you tick on its options page from `huggingface.co` / `dl.fbaipublicfiles.com` | HTTPS requests for those files; the servers see your IP address and which files you download. Each file is checked against its SHA-256. | use the full installer (`.exe` + `.bin` parts), or untick the models – the app then asks before downloading them |
 | **Links** – Help → Report a bug, buttons in About, "Download" for a new version | **your browser** opens the page from `links.py`, or the release page on `github.com` | nothing – a page just opens; the app itself **never downloads or runs an installer** | click only when you want to |
 
 What the app also does so that nothing "leaks" on its own:
@@ -69,11 +71,11 @@ What the app also does so that nothing "leaks" on its own:
 
 What stays only on your disk (and what you should know before sending it to anyone):
 
-- the **log** `%LOCALAPPDATA%\KupcakeStudio\logs\kupcake.log` – progress and errors; it may contain the
+- the **log** `%LOCALAPPDATA%\Cherrytop\logs\cherrytop.log` – progress and errors; it may contain the
   **names and paths of your videos and projects** and FFmpeg error texts; no transcripts or subtitle content,
 - the **error report** ("Copy report") – app version, Windows version, CPU, graphics card and driver,
   error text; paths into your profile are replaced with `%LOCALAPPDATA%`, so it doesn't contain your user name,
-- **settings** `%APPDATA%\KupcakeStudio\aplikace.ini` – among other things the list of recent projects (paths)
+- **settings** `%APPDATA%\Cherrytop\aplikace.ini` – among other things the list of recent projects (paths)
   and the last export options; **`.kupcake` projects** – the absolute path to the video, the transcript
   (words with times) and the subtitles.
 
@@ -160,7 +162,7 @@ fully returned even with freeing: the measuring process held 1.7–2.1 GB after 
 transcription on the CPU) until it ended – PyTorch and CTranslate2 keep part of the memory.
 
 **Disk.** The app takes 7.1 GB, models as in the table above. While working the app writes only small
-temporary files (`%LOCALAPPDATA%\KupcakeStudio\tmp`) and a log; it keeps the video's audio in RAM (about 4 MB
+temporary files (`%LOCALAPPDATA%\Cherrytop\tmp`) and a log; it keeps the video's audio in RAM (about 4 MB
 per minute). An export can be large: ProRes from a three-minute 1080p video is 4.6 GB.
 
 **What the app does not do** (verified in the code and in `installer/*.iss`):
@@ -239,7 +241,7 @@ What to try:
 ## Installation
 
 **Recommended – one file:** from the author's website **[tomkup.cz](https://tomkup.cz)** or from this
-repository's **Releases** (the official version isn't distributed anywhere else), download **`KupcakeStudio-Setup.exe`** (about 2 MB) and run it. On its options page you can
+repository's **Releases** (the official version isn't distributed anywhere else), download **`Cherrytop-Setup.exe`** (about 2 MB) and run it. On its options page you can
 tick the AI models to download right away (speech model 2.9 GB, precise timing about 1.2 GB per language,
 voice separation 80 MB). It then downloads the full installer parts below from the same release (about
 3.1 GB), checks their SHA-256, installs the app with them and downloads the ticked models, each checked
@@ -249,28 +251,28 @@ rights. Models you don't tick are downloaded by the app later, after asking you.
 **Full installer – without internet during installation:**
 
 1. From this repository's **Releases**, download
-   **all** installer files into one folder: `KupcakeStudio-Setup-<version>.exe` and its parts
-   `KupcakeStudio-Setup-<version>-1.bin`, `-2.bin`… GitHub only allows files up to 2 GB, so the installer
+   **all** installer files into one folder: `Cherrytop-Setup-<version>.exe` and its parts
+   `Cherrytop-Setup-<version>-1.bin`, `-2.bin`… GitHub only allows files up to 2 GB, so the installer
    is split; it won't run without the `.bin` parts. Size: about **3.1 GB** in total, about **6.9 GB** after
    installation (it includes PyTorch with CUDA, FFmpeg and mpv), plus a speech model of **1.5–3.1 GB**
    on the first transcription, depending on the chosen accuracy.
-2. Optionally verify the checksums – they must match the `KupcakeStudio-Setup-<version>.sha256` file in the
-   release: `Get-FileHash .\KupcakeStudio-Setup-* -Algorithm SHA256` (PowerShell in the download folder).
-3. Run `KupcakeStudio-Setup-<version>.exe` – it installs **without administrator rights**, for you only
-   (`%LOCALAPPDATA%\Programs\KupcakeStudio`).
+2. Optionally verify the checksums – they must match the `Cherrytop-Setup-<version>.sha256` file in the
+   release: `Get-FileHash .\Cherrytop-Setup-* -Algorithm SHA256` (PowerShell in the download folder).
+3. Run `Cherrytop-Setup-<version>.exe` – it installs **without administrator rights**, for you only
+   (`%LOCALAPPDATA%\Programs\Cherrytop`).
 
 **Windows SmartScreen:** the installer isn't digitally signed yet, so Windows may show "Windows protected
 your PC" on first launch. Click **More info → Run anyway**. Only do this for a file downloaded from this
 repository's Releases with a matching SHA-256.
 
-**Uninstalling:** Settings → Apps → kupcake.studio. The uninstaller asks whether to also delete the
+**Uninstalling:** Settings → Apps → Cherrytop. The uninstaller asks whether to also delete the
 downloaded models and settings; `.kupcake` projects and exported videos always stay.
 
 ## Licence
 
 Copyright (C) 2026 Tomáš Kupec
 
-The kupcake.studio source code is free software under the **GNU General Public License, version 3 only**
+The Cherrytop source code is free software under the **GNU General Public License, version 3 only**
 (`GPL-3.0-only`) – full text in [LICENSE](LICENSE). Every source file carries the copyright line and the
 `SPDX-License-Identifier: GPL-3.0-only` header.
 
@@ -286,7 +288,7 @@ Additional permission (also in [ADDITIONAL_PERMISSION.md](ADDITIONAL_PERMISSION.
   is in [licenses/PYTHON_PACKAGES.md](licenses/PYTHON_PACKAGES.md),
 - in particular the **NVIDIA** (CUDA, cuDNN) and **Intel** (oneMKL, OpenMP) runtime libraries. They are
   proprietary, they are **not under the GPL** and may be used and redistributed only under their own licences,
-- the **name kupcake.studio and the logo** (see the note at the top of this page).
+- the **name Cherrytop and the logo** (see the note at the top of this page).
 
 **Source code of the bundled programs:** exact versions and links to the source code of FFmpeg, mpv, the
 FFmpeg inside PyAV, Qt, Qt-ADS and LAME are in
@@ -301,7 +303,7 @@ the licence notice.
 
 ProRes, TikTok, Instagram, YouTube, DaVinci Resolve, Premiere, CapCut, NVIDIA and other product names
 mentioned here are trademarks of their respective owners. They are used only to describe compatibility;
-kupcake.studio is not affiliated with, endorsed by or sponsored by any of them. The H.264, H.265 and AAC
+Cherrytop is not affiliated with, endorsed by or sponsored by any of them. The H.264, H.265 and AAC
 codecs may be subject to patent licences in some countries.
 
 ## Features (version 1.0.0-beta.6)
@@ -309,7 +311,7 @@ codecs may be subject to patent licences in some countries.
 - `.kupcake` projects (File → Save project, Ctrl+S / Ctrl+O, Recent projects, double-click the file),
   unsaved-changes warning (also when closing during export), automatic save every 2 minutes and recovery after a crash (`projekt.py`),
 - speech transcription on the GPU with per-word timing, speech language detected automatically or chosen
-  manually (100 languages); during transcription and export a full-screen overlay with a filling cupcake,
+  manually (100 languages); during transcription and export a full-screen overlay with the app mark filling up,
   real progress, time estimate and a Cancel button (`prekryti.py`, progress also on the Windows taskbar),
 - frees graphics card memory after transcription (Settings → Free graphics card memory after transcription)
   and says in advance what transcription and export will load; measured numbers are in
@@ -335,7 +337,7 @@ codecs may be subject to patent licences in some countries.
   burned-in subtitles (H.264/H.265 via NVENC or the CPU, MOV ProRes), subtitles as SRT/VTT/ASS, transparent
   subtitles (ProRes 4444 with alpha), presets for TikTok/Reels and YouTube, a video range, loudness
   normalisation,
-- look in the brand colours with a cupcake in the logo and an animation while working (see below).
+- look in the brand colours with the cherry-on-a-caption mark in the logo and an animation while working (see below).
 
 ## Look
 
@@ -359,22 +361,25 @@ The video area is a native window (mpv draws into it); `prehravac.py` therefore 
 they would stay in the old place when a panel is moved. Don't use graphics effects (`QGraphicsEffect`) –
 glow is drawn in `paint()`/`paintEvent`.
 
-The cupcake (icon, logo, animation) is drawn by **`kupcake.py`** – one drawing for everything, the chosen
-variant is in `kupcake.VARIANTA`. `CupcakeAnimace` (the cherry bounces, blue sparkles flash around it,
-1.2 s loop) sits next to the status text during transcription and export, in the empty preview and in About.
-Icon: `python ikona/ikona.py nahledy` (drafts in `icon_drafts/`), `python ikona/ikona.py export C`
-→ `kupcake.ico`.
+The app mark – an orange cherry sitting on a line of captions, with one word highlighted in blue – is drawn
+by **`tresen.py`**: one drawing for the icon, the logo and the animation; at 16 and 24 px it is simplified
+to a cherry above a single bar. `tresen.Animace` (the cherry bounces, blue sparkles flash around it,
+1.2 s loop) sits next to the status text during transcription and export, in the empty preview, on the
+welcome card and in About. Icon: `python ikona/ikona.py nahledy` (draft in `icon_drafts/`),
+`python ikona/ikona.py export` → `cherrytop.ico`.
+The cupcake in `kupcake.py` and `kupcake.ico` is the mark of the studio, kupcake.studio; the app no longer
+shows it, `tresen.py` only reuses its colours, sparkles and animation.
 
 The list of changes by version is in [CHANGELOG.md](CHANGELOG.md) (in Czech).
 
 ## How the app is made
 
-I design kupcake.studio, decide how it works and looks, direct its development and test it myself. The code
+I design Cherrytop, decide how it works and looks, direct its development and test it myself. The code
 is written with the help of an AI assistant (Claude Code).
 
 ## Development
 
-- **`run_dev.bat`** – runs kupcake.studio straight from the source code. Just save changes in the `.py`
+- **`run_dev.bat`** – runs Cherrytop straight from the source code. Just save changes in the `.py`
   files and start the app again, nothing is built. The console window shows any errors.
   You can pass a video directly: `run_dev.bat video.mp4`.
 - The version run from source and the installed version share the same settings and model.
@@ -402,10 +407,10 @@ is written with the help of an AI assistant (Claude Code).
 2. Run **`build.bat`** and enter the new version as `X.Y.Z` when asked
    (e.g. `1.0.1` – fixes, `1.1.0` – new features). Enter keeps the current one.
    Without asking: `build.bat 1.0.1`.
-3. Wait about 10 minutes. The result in the `dist` folder: **`KupcakeStudio-Setup-X.Y.Z.exe`**, the parts
-   `KupcakeStudio-Setup-X.Y.Z-1.bin`, `-2.bin` (each under 2 GB), `KupcakeStudio-Setup-X.Y.Z.sha256`
-   with the checksums of all files, and the small installer **`KupcakeStudio-Setup.exe`**
-   (`installer\KupcakeStudio-Web.iss`, data from `nastroje\web_instalator.py`). It downloads the parts from
+3. Wait about 10 minutes. The result in the `dist` folder: **`Cherrytop-Setup-X.Y.Z.exe`**, the parts
+   `Cherrytop-Setup-X.Y.Z-1.bin`, `-2.bin` (each under 2 GB), `Cherrytop-Setup-X.Y.Z.sha256`
+   with the checksums of all files, and the small installer **`Cherrytop-Setup.exe`**
+   (`installer\Cherrytop-Web.iss`, data from `nastroje\web_instalator.py`). It downloads the parts from
    the release with tag `vX.Y.Z` and checks them against the checksums of this very build – so it only works
    with the files from the same `build.bat` run. `build.bat` lists all five at the end.
 4. Run the installer – it installs over the old version (also over Spellcast and tkStudio). Settings and the
@@ -414,12 +419,12 @@ is written with the help of an AI assistant (Claude Code).
 6. Push the changes to GitHub: `git add -A`, `git commit -m "Version X.Y.Z"`, `git push`.
 7. On GitHub: **Releases → Draft a new release**, tag **`vX.Y.Z`** (the update check uses it to recognise
    a new version), description from `CHANGELOG.md`, and attach **all** files from step 3 (all five,
-   including `KupcakeStudio-Setup.exe`). Mark beta versions
+   including `Cherrytop-Setup.exe`). Mark beta versions
    (`1.0.0-beta.2`) as **Set as a pre-release** – they are offered only to beta users, stable versions
    won't get them.
 
 The version number lives only in **`version.py`** – `build.bat` writes it there and from there it goes into
-the app (About), into `KupcakeStudio.exe` (Properties → Details) and into the installer name.
+the app (About), into `Cherrytop.exe` (Properties → Details) and into the installer name.
 
 ## Languages
 
@@ -460,19 +465,19 @@ Third-party library licences: `THIRD_PARTY_LICENSES.md` and the `licenses` folde
 
 | What | Where |
 |---|---|
-| Installed app | `%LOCALAPPDATA%\Programs\KupcakeStudio` (since 1.6 without admin rights; up to 1.5 `C:\Program Files\KupcakeStudio`) |
-| Settings (saved style) | `%APPDATA%\KupcakeStudio\styl.json` |
-| Interface and speech language | `%APPDATA%\KupcakeStudio\aplikace.ini` |
-| Window layout / saved layouts | `%APPDATA%\KupcakeStudio\rozlozeni.ini`, `rozvrzeni_vlastni.ini` |
-| Speech model (~3 GB, downloaded on the first transcription) | `%LOCALAPPDATA%\KupcakeStudio\models` |
+| Installed app | `%LOCALAPPDATA%\Programs\Cherrytop` (since 1.6 without admin rights; up to 1.5 `C:\Program Files\Cherrytop`) |
+| Settings (saved style) | `%APPDATA%\Cherrytop\styl.json` |
+| Interface and speech language | `%APPDATA%\Cherrytop\aplikace.ini` |
+| Window layout / saved layouts | `%APPDATA%\Cherrytop\rozlozeni.ini`, `rozvrzeni_vlastni.ini` |
+| Speech model (~3 GB, downloaded on the first transcription) | `%LOCALAPPDATA%\Cherrytop\models` |
 | Precise-timing models (~1.2 GB per language) and Demucs | `…\models\zarovnani`, `…\models\demucs` |
-| Temporary files | `%LOCALAPPDATA%\KupcakeStudio\tmp` |
+| Temporary files | `%LOCALAPPDATA%\Cherrytop\tmp` |
 
 On first launch, settings, layout, style and the downloaded model are moved automatically from the
 `tkStudio` and `Spellcast` folders (`cesty.migruj_stara_data`; if both exist, the newer tkStudio wins);
 the `.migrace` marker in the settings makes sure it happens only once.
 
-The installer has a fixed `AppId` (in `installer\KupcakeStudio.iss`) – **never change it**, otherwise a new
+The installer has a fixed `AppId` (in `installer\Cherrytop.iss`) – **never change it**, otherwise a new
 version would install next to the old one instead of over it. Thanks to it, a new version also replaces an
 installed Spellcast or tkStudio (it removes the old folder, shortcuts and context menu entry).
 

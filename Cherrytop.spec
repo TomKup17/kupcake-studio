@@ -1,11 +1,11 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-# PyInstaller konfigurace pro KupcakeStudio.exe (spouští ji build.bat)
-#   .venv\Scripts\python.exe -m PyInstaller KupcakeStudio.spec --noconfirm
-# Výsledek: dist\KupcakeStudio\KupcakeStudio.exe – režim onedir (rychlý start), bez konzole, s ikonou.
+# PyInstaller konfigurace pro Cherrytop.exe (spouští ji build.bat)
+#   .venv\Scripts\python.exe -m PyInstaller Cherrytop.spec --noconfirm
+# Výsledek: dist\Cherrytop\Cherrytop.exe – režim onedir (rychlý start), bez konzole, s ikonou.
 # Přibalí: FFmpeg + ffprobe (z PATH), libmpv, CUDA knihovny (cuBLAS, cuDNN), PyTorch s CUDA (přesné časování,
 # Demucs), fonty, ikony. Modely (Whisper, wav2vec2, Demucs) se NEpřibalují – aplikace je při prvním použití
-# připraví do %LOCALAPPDATA%\KupcakeStudio\models.
+# připraví do %LOCALAPPDATA%\Cherrytop\models.
 import shutil
 import sys
 from pathlib import Path
@@ -25,9 +25,9 @@ datas = [
     ("fonty_ui", "fonty_ui"),  # Inter + JetBrains Mono pro rozhraní (OFL)
     ("locales", "locales"),    # překlady rozhraní (cs, en, de, es, sk…)
     ("ikony", "ikony"),
-    ("assets", "assets"),      # splash screen: assets/splash/cupcake.png (+ README)
+    ("assets", "assets"),      # splash screen: nepovinný assets/splash/cherrytop.png (+ README)
     ("mpv", "mpv"),
-    ("kupcake.ico", "."),
+    ("cherrytop.ico", "."),
     ("licenses", "licenses"),  # plná znění licencí třetích stran (QtAds LGPL 2.1…)
     ("THIRD_PARTY_LICENSES.md", "."),
     ("LICENSE", "."),            # GPL-3.0 – O aplikaci → Licence
@@ -104,7 +104,7 @@ exe = EXE(
     [],
     exclude_binaries=True,
     name=cesty.TECH_NAZEV,
-    icon=str(koren / "kupcake.ico"),
+    icon=str(koren / "cherrytop.ico"),
     version=verze,
     console=False,  # --windowed
     upx=False,

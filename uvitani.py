@@ -1,8 +1,8 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Úvodní okno při prvním spuštění (beta): upozornění, odkazy na licenci a podmínky použití a souhlas „Rozumím“.
 
-Překryvná karta ve stylu aplikace (ztlumené pozadí, cupcake, štítek BETA). Tlačítko Začít se aktivuje až po
+Překryvná karta ve stylu aplikace (ztlumené pozadí, třešeň, štítek BETA). Tlačítko Začít se aktivuje až po
 zaškrtnutí „Rozumím“; potvrzení se uloží do nastavení. Znovu se okno ukáže jen při první spuštění nové hlavní
 verze – klíč je hlavní číslo verze a příznak předběžné verze (1.0.0-beta.1 a beta.2 → „1-beta“, 1.0.0 → „1“).
 Zavření bez potvrzení (Alt+F4) aplikaci ukončí – bez souhlasu se nepokračuje.
@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (QCheckBox, QDialog, QFrame, QHBoxLayout, QLabel, 
                                QStackedWidget, QTextBrowser, QVBoxLayout, QWidget)
 
 import i18n
-import kupcake
+import tresen
 import links
 import theme
 from i18n import t
@@ -67,7 +67,7 @@ class Uvitani(QDialog):
         lay = QVBoxLayout(s)
         lay.setContentsMargins(32, 24, 32, 22)
         lay.setSpacing(8)
-        lay.addWidget(kupcake.CupcakeAnimace(96), 0, Qt.AlignHCenter)
+        lay.addWidget(tresen.Animace(96), 0, Qt.AlignHCenter)
         radek = QHBoxLayout()
         radek.addStretch(1)
         logo = QLabel(theme.logo_html(20, tecka_barva=None))

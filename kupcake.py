@@ -1,6 +1,9 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
-"""Cupcake značky kupcake.studio: kresba (SVG) pro ikonu, logo i animaci.
+"""Cupcake – značka studia kupcake.studio: kresba (SVG) pro ikonu, logo i animaci.
+
+Aplikace Cherrytop má vlastní značku, třešeň na titulku (tresen.py); odsud si bere barvy, vykreslení,
+jiskřičky a animaci.
 
 Kreslený styl – zaoblené tvary, výrazné obrysy, plochá barva s jedním jemným odleskem. Poleva modrá
 #00B4FF, třešnička oranžová #FF6A00, světlé detaily #F2EFEA. Na košíčku tři svislé proužky.
@@ -124,11 +127,13 @@ JISKRY = ((0.16, 0.30, 0.00), (0.86, 0.22, 0.33), (0.80, 0.62, 0.62), (0.12, 0.6
 class Kresba:
     """Předkreslené vrstvy (tělo, třešnička) pro danou velikost – snímek animace je jen skládání pixmap."""
 
-    def __init__(self, velikost, varianta=VARIANTA):
+    def __init__(self, velikost, varianta=VARIANTA, kresli=None):
+        """kresli(casti) -> SVG jedné vrstvy bez pozadí; výchozí je cupcake, jinou kresbu dodá tresen.py."""
         self.n = velikost
         dpr = 2
-        self.telo = vykresli(svg(varianta, 256, False, ("telo",)), velikost * dpr)
-        self.tresen = vykresli(svg(varianta, 256, False, ("tresen",)), velikost * dpr)
+        kresli = kresli or (lambda casti: svg(varianta, 256, False, casti))
+        self.telo = vykresli(kresli(("telo",)), velikost * dpr)
+        self.tresen = vykresli(kresli(("tresen",)), velikost * dpr)
         for pix in (self.telo, self.tresen):
             pix.setDevicePixelRatio(dpr)
 
@@ -166,13 +171,14 @@ def _jiskra(stred, r):
 
 
 class CupcakeAnimace(QWidget):
-    """Animovaný cupcake (přepis, export, prázdný náhled, O aplikaci). Běží jen, když je vidět."""
+    """Animovaná značka: horní vrstva (třešnička) poskakuje, kolem probliknou jiskřičky. Běží jen, když je
+    vidět. V aplikaci se používá s kresbou třešně (tresen.Animace)."""
 
-    def __init__(self, velikost=24, parent=None):
+    def __init__(self, velikost=24, parent=None, kresba=None):
         super().__init__(parent)
         self.setFixedSize(velikost, velikost)
         self.setAttribute(Qt.WA_TranslucentBackground)
-        self.kresba = Kresba(velikost)
+        self.kresba = kresba or Kresba(velikost)
         self.hodiny = QElapsedTimer()
         self.casovac = QTimer(self)
         self.casovac.setInterval(16)

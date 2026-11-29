@@ -1,8 +1,8 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Logy a zachytávání chyb.
 
-- Log do %LOCALAPPDATA%\\KupcakeStudio\\logs\\kupcake.log s rotací (4 × 1 MB, tedy nejvýš ~4 MB).
+- Log do %LOCALAPPDATA%\\Cherrytop\\logs\\cherrytop.log s rotací (4 × 1 MB, tedy nejvýš ~4 MB).
 - Každá nezachycená výjimka (hlavní vlákno, vlákna na pozadí) se zapíše do logu a uživatel dostane
   srozumitelnou hlášku s tlačítkem „Zkopírovat hlášení“ (verze, systém, chyba) – aplikace běží dál.
 - Varování a chyby Qt jdou také do logu.
@@ -16,7 +16,7 @@ from logging.handlers import RotatingFileHandler
 from cesty import DATA_DIR
 
 LOG_DIR = DATA_DIR / "logs"
-LOG_SOUBOR = LOG_DIR / "kupcake.log"
+LOG_SOUBOR = LOG_DIR / "cherrytop.log"
 MAX_BAJTU, ZALOH = 1_000_000, 3
 log = logging.getLogger("kupcake")
 _most = None
@@ -35,7 +35,7 @@ def nastav():
             konzole.setFormatter(logging.Formatter("%(levelname)s: %(message)s"))
             log.addHandler(konzole)
     from version import VERZE
-    log.info("=== kupcake.studio %s spuštěno ===", VERZE)
+    log.info("=== Cherrytop %s spuštěno ===", VERZE)
     sys.excepthook = _vyjimka
     threading.excepthook = lambda a: _vyjimka(a.exc_type, a.exc_value, a.exc_traceback)
     try:

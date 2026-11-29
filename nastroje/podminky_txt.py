@@ -1,4 +1,4 @@
-# kupcake.studio – Copyright (C) 2026 Tomáš Kupec
+# Cherrytop – Copyright (C) 2026 Tomáš Kupec
 # SPDX-License-Identifier: GPL-3.0-only
 """Z TERMS.cs.md udělá prostý text pro stránku s podmínkami v instalátoru: installer\\PODMINKY.txt.
 

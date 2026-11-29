@@ -1,4 +1,4 @@
-# Závislosti aplikace kupcake.studio (Python 3.12, Windows x64). Instalace: .venv\Scripts\python.exe -m pip install -r requirements.txt
+# Závislosti aplikace Cherrytop (Python 3.12, Windows x64). Instalace: .venv\Scripts\python.exe -m pip install -r requirements.txt
 # Všechny verze jsou připnuté přesně – i nepřímé závislosti (dole) – tak, jak je aplikace odzkoušená a sestavená.
 # Novou verzi knihovny měň vědomě: otestuj (selftest), pak uprav číslo tady.
 
